@@ -1,21 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Space_Grotesk, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-pop-display",
-  display: "swap",
-});
-
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-pop-body",
-  display: "swap",
-});
 import CookieConsent from "./components/CookieConsent";
 import { MotionProvider } from "./components/MotionProvider";
 import AppShell from "./components/AppShell";
@@ -131,10 +116,17 @@ export default async function RootLayout({
     <html
       lang="en"
       data-theme-mode={initialThemeMode}
-      className={`h-full antialiased ${spaceGrotesk.variable} ${plusJakartaSans.variable}`}
+      className="h-full antialiased"
       suppressHydrationWarning
     >
-      <head />
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        />
+      </head>
       <body className="min-h-full flex flex-col bg-[var(--background)] text-[var(--foreground)]">
         <Script id="theme-mode-init" strategy="beforeInteractive">
           {`(function(){try{var m=localStorage.getItem('portfolio_theme_mode');if(m==='popart'||m==='spatial'||m==='paper'){document.documentElement.dataset.themeMode=m;}}catch(e){}})();`}

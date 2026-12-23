@@ -3,7 +3,7 @@
 .popart-root {
   background-color: transparent;
   color: #101010;
-  font-family: var(--font-pop-body), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   font-feature-settings: "ss01" 1, "cv01" 1;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
@@ -16,7 +16,7 @@
 .popart-root h5,
 .popart-root h6,
 .pop-display {
-  font-family: var(--font-pop-display), "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   letter-spacing: -0.03em;
 }
 

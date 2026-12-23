@@ -23,7 +23,7 @@ html[data-theme-mode="popart"] {
 html[data-theme-mode="popart"] body {
   background-color: transparent;
   color: #101010;
-  font-family: var(--font-pop-body), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 }
 
 html[data-theme-mode="popart"] h1,
@@ -32,7 +32,7 @@ html[data-theme-mode="popart"] h3,
 html[data-theme-mode="popart"] h4,
 html[data-theme-mode="popart"] h5,
 html[data-theme-mode="popart"] h6 {
-  font-family: var(--font-pop-display), "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   letter-spacing: -0.03em;
 }
 
