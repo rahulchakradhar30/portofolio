@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
+import PopScubaDiver from "./PopScubaDiver";
 
 interface BubbleSpec {
   left: string;
@@ -256,7 +257,46 @@ export default function PopOceanBackdrop() {
       aria-hidden="true"
       className="pop-ocean fixed top-0 left-0 right-0 h-[100lvh] z-[-1] pointer-events-none overflow-hidden select-none"
     >
-      {/* ─── 31 GLOSSY RISING BUBBLES (bottom rocks → past top navbar!) ─── */}
+      {/* ─── WHISPER-FAINT SUNLIT CAUSTIC RAYS (pure #FFFFFF stays bright!) ─── */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div
+          className="pop-sun-ray absolute -top-[12%] left-[8%] h-[130vh] w-[14vw] min-w-[90px] max-w-[210px] origin-top bg-[#2457FF]/[0.032]"
+          style={{ transform: "rotate(-22deg)", animationDuration: "18s" }}
+        />
+        <div
+          className="pop-sun-ray absolute -top-[12%] left-[32%] h-[130vh] w-[10vw] min-w-[64px] max-w-[150px] origin-top bg-[#FFD83D]/[0.045]"
+          style={{ transform: "rotate(-18deg)", animationDuration: "23s", animationDelay: "-7s" }}
+        />
+        <div
+          className="pop-sun-ray absolute -top-[12%] left-[58%] h-[130vh] w-[12vw] min-w-[76px] max-w-[180px] origin-top bg-[#2457FF]/[0.025]"
+          style={{ transform: "rotate(-24deg)", animationDuration: "21s", animationDelay: "-12s" }}
+        />
+      </div>
+
+      {/* ─── SUSPENDED MICRO-PLANKTON / WATER SHIMMER SPECKS ─── */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden opacity-40">
+        {[
+          { left: "12%", top: "28%", dur: "9s", delay: "-2s" },
+          { left: "26%", top: "54%", dur: "12s", delay: "-6s" },
+          { left: "41%", top: "22%", dur: "10s", delay: "-4s" },
+          { left: "57%", top: "66%", dur: "13s", delay: "-8s" },
+          { left: "71%", top: "38%", dur: "11s", delay: "-1s" },
+          { left: "84%", top: "61%", dur: "14s", delay: "-9s" },
+          { left: "19%", top: "74%", dur: "10.5s", delay: "-5s" },
+          { left: "64%", top: "16%", dur: "12.5s", delay: "-3s" },
+        ].map((sp, i) => (
+          <span
+            key={i}
+            className="pop-plankton absolute h-[3px] w-[3px] rounded-full bg-[#2457FF]/45"
+            style={{ left: sp.left, top: sp.top, animationDuration: sp.dur, animationDelay: sp.delay }}
+          />
+        ))}
+      </div>
+
+      {/* ─── SCROLL-REACTIVE POP ART SCUBA DIVER ─── */}
+      <PopScubaDiver />
+
+      {/* ─── 16 GLOSSY RISING BUBBLES (bottom rocks → past top navbar!) ─── */}
       {BUBBLES.map((b, i) => (
         <div
           key={i}
@@ -528,32 +568,56 @@ export default function PopOceanBackdrop() {
         </svg>
       </div>
 
-      {/* ─── FULL-WIDTH REALISTIC OCEAN ROCKS & PEBBLES (behind plants) ─── */}
+      {/* ─── FULL-WIDTH FACETED OCEAN ROCKS, MOSS, PEBBLES & SHELL (behind plants) ─── */}
       <svg
-        viewBox="0 0 1440 76"
+        viewBox="0 0 1440 88"
         preserveAspectRatio="none"
-        className="absolute bottom-0 left-0 right-0 w-full h-[38px] sm:h-[62px] opacity-[0.34] sm:opacity-[0.42]"
+        className="absolute bottom-0 left-0 right-0 w-full h-[44px] sm:h-[72px] opacity-[0.38] sm:opacity-[0.46]"
         fill="none"
       >
-        {/* Back ridge boulders */}
-        <path d="M-10 76 C12 24, 96 18, 138 44 C170 28, 236 32, 268 76 Z" fill="#D4D4D4" stroke="#101010" strokeWidth="2" />
-        <path d="M298 76 C332 34, 412 28, 456 54 C488 38, 540 44, 566 76 Z" fill="#CFCFCF" stroke="#101010" strokeWidth="2" />
-        <path d="M620 76 C654 42, 740 30, 796 52 C832 36, 898 40, 932 76 Z" fill="#D8D8D8" stroke="#101010" strokeWidth="2" />
-        <path d="M980 76 C1022 28, 1118 22, 1168 48 C1222 18, 1344 18, 1450 56 L1450 76 Z" fill="#C9C9C9" stroke="#101010" strokeWidth="2" />
-        {/* Front smooth rounded river/ocean stones + highlight arcs */}
-        <ellipse cx="74" cy="68" rx="46" ry="20" fill="#B8B8B8" stroke="#101010" strokeWidth="2" />
-        <path d="M46 60 C60 52, 86 52, 98 58" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" opacity="0.7" />
-        <ellipse cx="192" cy="70" rx="34" ry="15" fill="#C4C4C4" stroke="#101010" strokeWidth="2" />
-        <ellipse cx="384" cy="70" rx="42" ry="17" fill="#B5B5B5" stroke="#101010" strokeWidth="2" />
-        <path d="M358 63 C372 56, 396 56, 408 62" stroke="#FFFFFF" strokeWidth="1.8" strokeLinecap="round" opacity="0.7" />
-        <ellipse cx="516" cy="72" rx="28" ry="12" fill="#CACACA" stroke="#101010" strokeWidth="1.8" />
-        <ellipse cx="708" cy="68" rx="48" ry="19" fill="#B9B9B9" stroke="#101010" strokeWidth="2" />
-        <path d="M680 60 C698 52, 722 52, 738 58" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" opacity="0.7" />
-        <ellipse cx="868" cy="71" rx="32" ry="14" fill="#C2C2C2" stroke="#101010" strokeWidth="1.8" />
-        <ellipse cx="1078" cy="68" rx="44" ry="18" fill="#B4B4B4" stroke="#101010" strokeWidth="2" />
-        <path d="M1050 61 C1066 53, 1090 53, 1106 59" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" opacity="0.7" />
-        <ellipse cx="1298" cy="67" rx="58" ry="22" fill="#BDBDBD" stroke="#101010" strokeWidth="2" />
-        <path d="M1264 58 C1286 48, 1316 48, 1336 56" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" opacity="0.7" />
+        {/* Back ridge boulders with two-tone shadow facets */}
+        <path d="M-10 88 C12 28, 96 20, 138 50 C172 30, 238 34, 274 88 Z" fill="#D8D8D8" stroke="#101010" strokeWidth="2.1" />
+        <path d="M84 26 C110 34, 132 54, 142 88 L274 88 C242 36, 174 32, 138 50 Z" fill="#C4C4C4" opacity="0.65" />
+        {/* Moss cap */}
+        <path d="M36 42 C56 26, 86 22, 108 32 C92 34, 68 38, 48 48 Z" fill="#12B886" opacity="0.8" />
+
+        <path d="M294 88 C332 38, 412 30, 458 58 C490 42, 544 48, 572 88 Z" fill="#D2D2D2" stroke="#101010" strokeWidth="2.1" />
+        <path d="M364 42 C398 44, 434 62, 452 88 L572 88 C544 48, 490 42, 458 58 Z" fill="#BDBDBD" opacity="0.6" />
+
+        <path d="M616 88 C654 44, 742 32, 798 56 C836 38, 902 42, 938 88 Z" fill="#DBDBDB" stroke="#101010" strokeWidth="2.1" />
+        <path d="M742 38 C768 44, 788 64, 798 88 L938 88 C902 42, 836 38, 798 56 Z" fill="#C6C6C6" opacity="0.6" />
+        <path d="M668 48 C698 34, 728 32, 756 42 C730 44, 700 46, 678 54 Z" fill="#12B886" opacity="0.72" />
+
+        <path d="M976 88 C1020 30, 1118 24, 1170 52 C1226 20, 1346 20, 1450 58 L1450 88 Z" fill="#CCCCCC" stroke="#101010" strokeWidth="2.1" />
+        <path d="M1260 28 C1224 44, 1200 62, 1192 88 L1450 88 L1450 58 C1392 34, 1320 22, 1260 28 Z" fill="#B8B8B8" opacity="0.58" />
+        <path d="M1238 34 C1268 20, 1308 18, 1340 28 C1308 30, 1272 34, 1248 42 Z" fill="#12B886" opacity="0.78" />
+
+        {/* Front smooth rounded ocean stones + highlight arcs */}
+        <ellipse cx="74" cy="78" rx="48" ry="22" fill="#BDBDBD" stroke="#101010" strokeWidth="2.1" />
+        <path d="M44 69 C60 60, 88 60, 102 67" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" opacity="0.78" />
+        <ellipse cx="192" cy="80" rx="34" ry="15" fill="#C8C8C8" stroke="#101010" strokeWidth="2" />
+        <ellipse cx="384" cy="80" rx="44" ry="18" fill="#B7B7B7" stroke="#101010" strokeWidth="2.1" />
+        <path d="M356 72 C372 64, 398 64, 412 71" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" opacity="0.75" />
+        <ellipse cx="516" cy="82" rx="28" ry="12" fill="#CFCFCF" stroke="#101010" strokeWidth="1.9" />
+        <ellipse cx="708" cy="78" rx="50" ry="20" fill="#BBBBBB" stroke="#101010" strokeWidth="2.1" />
+        <path d="M678 69 C698 60, 724 60, 740 67" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" opacity="0.75" />
+        <ellipse cx="868" cy="81" rx="34" ry="14" fill="#C5C5C5" stroke="#101010" strokeWidth="1.9" />
+        <ellipse cx="1078" cy="78" rx="46" ry="19" fill="#B5B5B5" stroke="#101010" strokeWidth="2.1" />
+        <path d="M1048 70 C1066 61, 1092 61, 1108 68" stroke="#FFFFFF" strokeWidth="2.1" strokeLinecap="round" opacity="0.75" />
+        <ellipse cx="1298" cy="77" rx="60" ry="23" fill="#C0C0C0" stroke="#101010" strokeWidth="2.1" />
+        <path d="M1262 67 C1286 56, 1318 56, 1340 65" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" opacity="0.78" />
+
+        {/* Tiny nestled Pop Art Scallop Shell on center-left rock */}
+        <g transform="translate(556, 56)">
+          <path d="M2 24 C0 10, 12 2, 22 2 C32 2, 44 10, 42 24 Z" fill="#FFD83D" stroke="#101010" strokeWidth="2" strokeLinejoin="round" />
+          <path d="M22 24 L10 8 M22 24 L16 4 M22 24 L22 3 M22 24 L28 4 M22 24 L34 8" stroke="#101010" strokeWidth="1.3" opacity="0.65" />
+        </g>
+
+        {/* Tiny Coral Anemone Tuft on right boulder */}
+        <g transform="translate(950, 52)">
+          <path d="M8 28 C4 18, 2 10, 6 4 M16 28 C14 16, 14 8, 16 2 M24 28 C26 16, 28 8, 26 4 M32 28 C36 18, 38 12, 36 6" stroke="#FF3535" strokeWidth="4.2" strokeLinecap="round" />
+          <path d="M8 28 C4 18, 2 10, 6 4 M16 28 C14 16, 14 8, 16 2 M24 28 C26 16, 28 8, 26 4 M32 28 C36 18, 38 12, 36 6" stroke="#101010" strokeWidth="1.2" strokeLinecap="round" />
+        </g>
       </svg>
 
       {/* ─── FULL-WIDTH LUSH UNDERWATER PLANT FLOOR (Green Bushes + Kelp + Coral + Starfish) ─── */}

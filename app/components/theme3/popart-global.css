@@ -697,6 +697,92 @@ html[data-theme-mode="popart"] .pop-fish-shy {
   animation: pop-starfish-breathe 15s ease-in-out infinite reverse;
 }
 
+/* Scuba Diver articulated kicks, exhaled bubble plume, caustic rays & plankton */
+@keyframes pop-fin-kick {
+  0%, 100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(9deg);
+  }
+}
+
+@keyframes pop-diver-bubble-rise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.7);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.7;
+  }
+  65% {
+    transform: translate3d(var(--diver-bx, -8px), -95px, 0) scale(1.05);
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(calc(var(--diver-bx, -8px) * 1.4), -170px, 0) scale(1.18);
+    opacity: 0;
+  }
+}
+
+@keyframes pop-headlamp-pulse {
+  0%, 100% {
+    opacity: 0.14;
+  }
+  50% {
+    opacity: 0.26;
+  }
+}
+
+@keyframes pop-sun-ray-sway {
+  0%, 100% {
+    opacity: 0.55;
+    translate: 0px 0px;
+  }
+  50% {
+    opacity: 1;
+    translate: 24px 0px;
+  }
+}
+
+@keyframes pop-plankton-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.2;
+  }
+  50% {
+    transform: translate3d(12px, -18px, 0);
+    opacity: 0.65;
+  }
+}
+
+.pop-fin-kick-a {
+  animation: pop-fin-kick 1.9s ease-in-out infinite;
+}
+
+.pop-fin-kick-b {
+  animation: pop-fin-kick 1.9s ease-in-out infinite reverse;
+}
+
+.pop-diver-bubble {
+  animation: pop-diver-bubble-rise 3.6s ease-out infinite;
+  will-change: transform, opacity;
+}
+
+.pop-headlamp-beam {
+  animation: pop-headlamp-pulse 3.8s ease-in-out infinite;
+}
+
+.pop-sun-ray {
+  animation: pop-sun-ray-sway 20s ease-in-out infinite;
+  will-change: opacity, translate;
+}
+
+.pop-plankton {
+  animation: pop-plankton-drift 11s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
 /* Keep decorative spheres, badges, rings & boxes gently alive across the page */
 html[data-theme-mode="popart"] main [class*="rounded-full"][class*="border-"]:not(input),
 html[data-theme-mode="popart"] footer [class*="rounded-full"][class*="border-"],
