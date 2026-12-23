@@ -200,7 +200,13 @@ export default function MessagesTab({ inboxType }: { inboxType: 'contact' | 'hir
       localStorage.removeItem(`reply_draft_${id}`);
       setReplyText("");
     } else {
-      setSendResult({ status: 'failed', message: 'Reply recorded in database, but SMTP email dispatch failed.' });
+      const reason = (res as { emailError?: string; message?: string }).emailError || (res as { message?: string }).message;
+      setSendResult({
+        status: 'failed',
+        message: reason
+          ? `Reply saved, but email failed: ${reason}`
+          : 'Reply recorded in database, but SMTP email dispatch failed.',
+      });
     }
 
     // Update local state for replies

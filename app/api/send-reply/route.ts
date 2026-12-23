@@ -159,6 +159,7 @@ export async function POST(request: NextRequest) {
 
     const safeReplyHtml = escapeHtml(trimmedContent).replace(/\n/g, '<br/>');
     let emailStatus: 'success' | 'failed' = 'success';
+    let emailError: string | undefined;
     let emailId = `msg_${Date.now()}`;
 
     // 4. Nodemailer Dispatch
@@ -191,7 +192,8 @@ export async function POST(request: NextRequest) {
       });
       emailId = emailRes.id;
     } catch (mailError) {
-      console.error('SMTP email dispatch failed:', mailError);
+      emailError = mailError instanceof Error ? mailError.message : String(mailError);
+      console.error('SMTP email dispatch failed:', emailError);
       emailStatus = 'failed';
     }
 
@@ -233,13 +235,18 @@ export async function POST(request: NextRequest) {
         requestType: resolvedType,
         recipient: userEmail,
         emailStatus,
+        ...(emailError ? { emailError } : {}),
       },
     });
 
     return NextResponse.json({
       success: true,
       emailStatus,
-      message: emailStatus === 'success' ? 'Reply sent and logged successfully.' : 'Reply saved to database, but SMTP email dispatch failed.',
+      ...(emailError ? { emailError } : {}),
+      message:
+        emailStatus === 'success'
+          ? 'Reply sent and logged successfully.'
+          : `Reply saved to database, but SMTP email dispatch failed: ${emailError || 'Unknown SMTP error'}`,
       reply: replySnapshot,
     }, { status: 200 });
 
