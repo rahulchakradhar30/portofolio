@@ -97,16 +97,16 @@ export default function PopCertifications({
             )}
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="border-2 border-[#101010] bg-[#FFFFFF] px-3 py-2 text-[10px] font-black uppercase tracking-[0.18em] text-[#101010]">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+            <span className="hidden sm:inline-flex border-2 border-[#101010] bg-[#FFFFFF] px-3 py-2 text-[10px] font-black uppercase tracking-[0.18em] text-[#101010]">
               {primaryCerts.length} Spotlight · {certs.length} Total
             </span>
             <Link
               href="/certifications"
-              className="inline-flex w-fit items-center gap-2 border-2 border-[#101010] bg-[#FFFFFF] px-5 py-2.5 text-xs font-black uppercase tracking-[0.18em] text-[#101010] pop-shadow-sm hover:bg-[#FFD83D] transition-colors"
+              className="inline-flex w-fit items-center gap-1.5 sm:gap-2 border-[1.5px] sm:border-2 border-[#101010] bg-[#FFFFFF] px-2.5 py-1.5 sm:px-5 sm:py-2.5 text-[9px] sm:text-xs font-black uppercase tracking-[0.12em] sm:tracking-[0.18em] text-[#101010] pop-shadow-sm hover:bg-[#FFD83D] transition-colors"
             >
               {siteCopy.certificationsViewMore || "All Certifications"} ({certs.length})
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-3 w-3 sm:h-4 sm:w-4" />
             </Link>
           </div>
         </div>

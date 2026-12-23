@@ -92,14 +92,9 @@
 
 /* Mobile-only full-viewport section rhythm (zero effect on tablet/desktop) */
 @media (max-width: 767px) {
-  html[data-theme-mode="popart"] {
-    scroll-snap-type: y proximity;
-  }
-
   .popart-root section[id],
   .popart-root footer {
     min-height: 100svh;
-    scroll-snap-align: start;
     display: flex;
     flex-direction: column;
     justify-content: center;
