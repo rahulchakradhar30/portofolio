@@ -80,7 +80,7 @@ export function PopAbout({
             {/* Oversized editorial quotation mark accent */}
             <span
               aria-hidden="true"
-              className="pointer-events-none select-none absolute -top-10 -left-3 sm:-top-14 sm:-left-6 font-bold leading-none text-[#FFD83D] text-[8rem] sm:text-[12rem] opacity-65 z-0"
+              className="pointer-events-none select-none absolute -top-8 -left-2 sm:-top-14 sm:-left-6 font-bold leading-none text-[#FFD83D] text-[6.5rem] sm:text-[12rem] opacity-65 z-0"
             >
               &ldquo;
             </span>
@@ -455,7 +455,7 @@ export function PopRoadmap({
                     delay: 0.15 + idx * 0.22,
                     ease: POP_EASE.editorial,
                   }}
-                  className={`relative ml-10 md:ml-0 flex flex-col justify-between border-2 border-[#101010] bg-[#FFFFFF] p-5 sm:p-7 pop-shadow-sm transition-all duration-300 hover:-translate-y-1 ${hoverShadow}`}
+                  className={`relative ml-9 md:ml-0 flex flex-col justify-between border-2 border-[#101010] bg-[#FFFFFF] p-4 sm:p-7 pop-shadow-sm transition-all duration-300 hover:-translate-y-1 ${hoverShadow}`}
                 >
                   {/* Mobile Connector Node */}
                   <span

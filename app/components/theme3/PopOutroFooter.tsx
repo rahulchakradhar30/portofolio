@@ -44,7 +44,7 @@ export default function PopOutroFooter({
       </div>
 
       {/* Cinematic Outro Statement with Continuous Loops & Blur-to-Sharp Reveal */}
-      <div className="relative mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-12 pt-14 pb-12 sm:pt-20 sm:pb-16 md:pt-28 md:pb-24">
+      <div className="relative mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-12 pt-14 pb-28 sm:pt-20 sm:pb-28 md:pt-28 md:pb-24">
         <div
           aria-hidden="true"
           className="popart-halftone-red pointer-events-none absolute top-12 right-8 h-32 w-32 opacity-20 hidden md:block pop-float-y"

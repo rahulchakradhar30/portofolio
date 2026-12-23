@@ -17,8 +17,8 @@ const POP_PALETTE = ["#2457FF", "#FF3535", "#FFD83D"];
 
 /**
  * Antigravity-inspired interactive background cursor field for Theme 03 (White Pop Art).
- * Lightweight 60fps canvas: particles gently float at rest, then radially part,
- * elongate into crisp dashes, and ignite in Pop Art colors around the pointer.
+ * Desktop: 60fps radial mouse-parting halo.
+ * Mobile/Touch: lightweight ambient floating grid + smooth touch/drag ripple wave!
  */
 export default function PopAntigravityCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -32,30 +32,32 @@ export default function PopAntigravityCanvas() {
     const prefersReduced =
       window.matchMedia &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) return;
+
     const isTouch =
       window.matchMedia &&
       window.matchMedia("(pointer: coarse)").matches;
 
-    if (prefersReduced || isTouch) return;
-
     let width = window.innerWidth;
     let height = window.innerHeight;
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let dpr = Math.min(window.devicePixelRatio || 1, isTouch ? 1.5 : 2);
     let particles: Particle[] = [];
     let rafId = 0;
     let time = 0;
+    let touchFadeTimer = 0;
 
     const pointer = {
       x: -9999,
       y: -9999,
       active: false,
-      radius: 175,
+      radius: isTouch ? 130 : 175,
     };
 
     const buildGrid = () => {
       width = window.innerWidth;
       height = window.innerHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, isTouch ? 1.5 : 2);
+      pointer.radius = width < 768 ? 125 : 175;
 
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
@@ -63,7 +65,8 @@ export default function PopAntigravityCanvas() {
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const spacing = width < 768 ? 56 : 46;
+      // Slightly looser grid on mobile for smooth battery-friendly 60fps
+      const spacing = width < 768 ? 58 : 46;
       const cols = Math.ceil(width / spacing) + 1;
       const rows = Math.ceil(height / spacing) + 1;
       const nextParticles: Particle[] = [];
@@ -100,32 +103,51 @@ export default function PopAntigravityCanvas() {
       pointer.y = -9999;
     };
 
+    // Smooth touch/drag wave on mobile without blocking scrolling
+    const handleTouch = (e: TouchEvent) => {
+      const t = e.touches[0];
+      if (!t) return;
+      pointer.x = t.clientX;
+      pointer.y = t.clientY;
+      pointer.active = true;
+      window.clearTimeout(touchFadeTimer);
+      touchFadeTimer = window.setTimeout(() => {
+        pointer.active = false;
+      }, 650);
+    };
+
     const render = () => {
-      time += 0.014;
+      time += isTouch ? 0.018 : 0.014;
       ctx.clearRect(0, 0, width, height);
+
+      // On mobile idle, glide a gentle autonomous shimmer wave across the canvas
+      const autoX = width * 0.5 + Math.sin(time * 0.55) * (width * 0.34);
+      const autoY = height * 0.48 + Math.cos(time * 0.42) * (height * 0.28);
+      const fx = pointer.active ? pointer.x : isTouch ? autoX : -9999;
+      const fy = pointer.active ? pointer.y : isTouch ? autoY : -9999;
+      const isEffectActive = pointer.active || isTouch;
 
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
 
-        // Subtle ambient floating drift at rest
         const driftX = Math.sin(time + p.phase) * 3.5;
         const driftY = Math.cos(time * 0.9 + p.phase) * 3.5;
         const targetX = p.ox + driftX;
         const targetY = p.oy + driftY;
 
-        const dx = p.x - pointer.x;
-        const dy = p.y - pointer.y;
+        const dx = p.x - fx;
+        const dy = p.y - fy;
         const distSq = dx * dx + dy * dy;
-        const rad = pointer.radius;
+        const rad = pointer.active ? pointer.radius : isTouch ? 120 : pointer.radius;
         let energy = 0;
         let angle = 0;
 
-        if (pointer.active && distSq < rad * rad && distSq > 0.01) {
+        if (isEffectActive && distSq < rad * rad && distSq > 0.01) {
           const dist = Math.sqrt(distSq);
           const force = 1 - dist / rad;
-          // Smooth bell curve peak like Antigravity's floating halo
-          energy = Math.sin(force * Math.PI * 0.85);
-          const push = force * 26;
+          const intensity = pointer.active ? 1 : 0.42;
+          energy = Math.sin(force * Math.PI * 0.85) * intensity;
+          const push = force * (pointer.active ? 26 : 10);
           angle = Math.atan2(dy, dx);
           p.vx += (Math.cos(angle) * push - (p.x - targetX)) * 0.09;
           p.vy += (Math.sin(angle) * push - (p.y - targetY)) * 0.09;
@@ -134,7 +156,6 @@ export default function PopAntigravityCanvas() {
           p.vy += (targetY - p.y) * 0.075;
         }
 
-        // Spring damping
         p.vx *= 0.82;
         p.vy *= 0.82;
         p.x += p.vx;
@@ -170,13 +191,18 @@ export default function PopAntigravityCanvas() {
     window.addEventListener("resize", buildGrid, { passive: true });
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
     window.addEventListener("pointerleave", handlePointerLeave, { passive: true });
+    window.addEventListener("touchstart", handleTouch, { passive: true });
+    window.addEventListener("touchmove", handleTouch, { passive: true });
     rafId = window.requestAnimationFrame(render);
 
     return () => {
+      window.clearTimeout(touchFadeTimer);
       window.cancelAnimationFrame(rafId);
       window.removeEventListener("resize", buildGrid);
       window.removeEventListener("pointermove", handlePointerMove);
       window.removeEventListener("pointerleave", handlePointerLeave);
+      window.removeEventListener("touchstart", handleTouch);
+      window.removeEventListener("touchmove", handleTouch);
     };
   }, []);
 

@@ -161,7 +161,7 @@ export default function PopHero({ content, reducedMotion = false }: PopHeroProps
             style={reducedMotion ? undefined : { y: portraitY }}
             className="lg:col-span-4 relative flex justify-center lg:justify-end"
           >
-            <div className="relative w-full max-w-[300px] sm:max-w-[380px]">
+            <div className="relative w-full max-w-[270px] sm:max-w-[380px]">
               {/* Rotating Pop Art Starburst / Seal (scroll + ambient loop) */}
               <motion.div
                 style={reducedMotion ? undefined : { rotate: shapeRotate }}
@@ -225,7 +225,7 @@ export default function PopHero({ content, reducedMotion = false }: PopHeroProps
       </div>
 
       {/* Seamless Infinite Kinetic Pop Marquee Divider */}
-      <div className="border-t-2 border-[#101010] bg-[#101010] py-3.5 text-[#FFFFFF]">
+      <div className="border-t-2 border-[#101010] bg-[#101010] py-2.5 sm:py-3.5 text-[#FFFFFF]">
         <PopMarquee
           items={[
             "AI / ML SYSTEMS",

@@ -17,6 +17,7 @@ import PopProjects from "./PopProjects";
 import PopCertifications from "./PopCertifications";
 import PopContact from "./PopContact";
 import PopOutroFooter from "./PopOutroFooter";
+import PopMobileDock from "./PopMobileDock";
 import { SectionIndexRule } from "./motion/motionPrimitives";
 import "./theme3.css";
 
@@ -171,6 +172,8 @@ export default function Theme3Renderer({ initialSections = [] }: Theme3RendererP
         brandName={brandName}
         reducedMotion={reducedMotion}
       />
+
+      <PopMobileDock />
     </div>
   );
 }

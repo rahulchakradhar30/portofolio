@@ -116,7 +116,7 @@ export default function PopSkills({
       {/* Full-Bleed Horizontal Looping Skill Logo Marquee */}
       {!loading && marqueeSkills.length > 0 && (
         <div
-          className="pop-marquee-wrapper mb-10 md:mb-14 w-full overflow-hidden border-y-2 border-[#101010] bg-[#FFFFFF] py-3.5 select-none"
+          className="pop-marquee-wrapper mb-8 sm:mb-10 md:mb-14 w-full overflow-hidden border-y-2 border-[#101010] bg-[#FFFFFF] py-2.5 sm:py-3.5 select-none"
           style={{ "--marquee-duration": "32s" } as React.CSSProperties}
           aria-hidden="true"
         >
@@ -126,7 +126,7 @@ export default function PopSkills({
                 {marqueeSkills.map((skill, idx) => (
                   <div
                     key={`${copyIdx}-${skill.id}-${idx}`}
-                    className="mx-3 flex shrink-0 items-center gap-2.5 border-2 border-[#101010] bg-[#F3F3F3] px-3.5 py-2 pop-shadow-sm"
+                    className="mx-2 sm:mx-3 flex shrink-0 items-center gap-2 sm:gap-2.5 border-2 border-[#101010] bg-[#F3F3F3] px-2.5 py-1.5 sm:px-3.5 sm:py-2 pop-shadow-sm"
                   >
                     <SkillIcon icon={skill.icon} title={skill.title} className="h-5 w-5 shrink-0" />
                     <span className="whitespace-nowrap text-[11px] font-black uppercase tracking-[0.14em] text-[#101010]">

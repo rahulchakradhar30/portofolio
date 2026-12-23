@@ -107,7 +107,7 @@ export default function PopIntro({
             transition={{ duration: 0.55, ease: POP_EASE.editorial }}
             className="relative z-10 flex w-full max-w-5xl flex-col items-center px-6 text-center select-none"
           >
-            <h2 className="font-bold uppercase leading-[0.95] tracking-[0.04em] text-[#FFFFFF] text-[clamp(2rem,6vw,5.2rem)]">
+            <h2 className="font-bold uppercase leading-[0.95] tracking-[0.04em] text-[#FFFFFF] text-[clamp(1.65rem,8vw,5.2rem)]">
               {displayName}
             </h2>
 
@@ -138,7 +138,7 @@ export default function PopIntro({
             <svg
               viewBox="0 0 1440 80"
               preserveAspectRatio="none"
-              className="block h-[54px] sm:h-[76px] w-full -mt-[1px] shrink-0"
+              className="block h-[42px] sm:h-[76px] w-full -mt-[1px] shrink-0"
             >
               <path d={TORN_EDGE_TOP_WHITE} fill="#FFFFFF" />
               <path d={TORN_EDGE_TOP_GREY} fill="#F3F3F3" />
@@ -164,7 +164,7 @@ export default function PopIntro({
             <svg
               viewBox="0 0 1440 80"
               preserveAspectRatio="none"
-              className="block h-[54px] sm:h-[76px] w-full -mb-[1px] shrink-0"
+              className="block h-[42px] sm:h-[76px] w-full -mb-[1px] shrink-0"
             >
               <path d={TORN_EDGE_BOTTOM_WHITE} fill="#FFFFFF" />
               <path d={TORN_EDGE_BOTTOM_GREY} fill="#F3F3F3" />
