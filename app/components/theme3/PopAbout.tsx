@@ -56,7 +56,9 @@ export function PopAbout({
   const dossierRows = [
     { label: "Focus", value: content?.heroSubtitle?.split("|")[0]?.trim() || "AI / ML Engineering" },
     { label: "Base", value: content?.location || "Bengaluru, India" },
-    { label: "Status", value: "Open for Select Work", highlight: true },
+    ...(content?.availabilityEnabled !== false
+      ? [{ label: "Status", value: content?.availabilityStatus?.trim() || "Open for Select Work", highlight: true }]
+      : []),
   ];
 
   return (

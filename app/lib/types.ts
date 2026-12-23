@@ -193,6 +193,9 @@ export interface PortfolioContent {
   closingHeading?: string;
   closingHighlight?: string;
   closingCtaLabel?: string;
+  // Availability / Work Status (Admin Controlled)
+  availabilityStatus?: string;
+  availabilityEnabled?: boolean;
 }
 
 export type MotionBlurPreset = "off" | "subtle" | "cinematic" | "custom";

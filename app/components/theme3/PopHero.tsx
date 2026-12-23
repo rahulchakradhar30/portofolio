@@ -49,7 +49,11 @@ export default function PopHero({ content, reducedMotion = false }: PopHeroProps
   const siteCopy = getSiteCopy(content);
   const heroCta1 = content?.siteCopy?.heroCTA1?.trim() || siteCopy.heroCTA1 || "Explore";
   const heroCta2 = content?.siteCopy?.heroCTA2?.trim() || siteCopy.headerHireCta || "Hire Me";
-  const statusLabel = content?.siteCopy?.heroBadge?.trim() || "Available for Select Work";
+  const showAvailability = content?.availabilityEnabled !== false;
+  const statusLabel =
+    content?.availabilityStatus?.trim() ||
+    content?.siteCopy?.heroBadge?.trim() ||
+    "Open for Select Work";
 
   return (
     <section
@@ -72,10 +76,12 @@ export default function PopHero({ content, reducedMotion = false }: PopHeroProps
             </span>
           </div>
 
-          <div className="flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.2em] text-[#101010]">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#2457FF] animate-pulse" />
-            {statusLabel}
-          </div>
+          {showAvailability && (
+            <div className="flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.2em] text-[#101010]">
+              <span className="h-2.5 w-2.5 rounded-full bg-[#2457FF] animate-pulse" />
+              {statusLabel}
+            </div>
+          )}
         </div>
 
         {/* Asymmetric 12-Col Editorial Grid */}

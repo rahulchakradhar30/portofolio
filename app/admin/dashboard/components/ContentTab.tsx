@@ -1234,6 +1234,67 @@ export default function ContentTab() {
             </button>
           </div>
 
+          {/* Availability / Work Status Section */}
+          <div className="rounded-xl border border-gray-200 bg-gray-50 p-5 space-y-4">
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <h3 className="text-lg font-bold text-gray-900">Availability / Work Status</h3>
+                <p className="text-sm text-gray-600">
+                  Displayed on the Hero status indicator and inside the About / Manifesto Dossier card.
+                </p>
+              </div>
+              <label className="inline-flex items-center gap-2 text-sm font-semibold text-gray-800 cursor-pointer shrink-0">
+                <input
+                  type="checkbox"
+                  checked={content?.availabilityEnabled !== false}
+                  disabled={!editMode}
+                  onChange={(e) =>
+                    setContent({ ...(content as PortfolioContent), availabilityEnabled: e.target.checked })
+                  }
+                  className="h-4 w-4 accent-violet-600"
+                />
+                Show
+              </label>
+            </div>
+
+            <div>
+              <label className="block text-sm font-semibold text-gray-800 mb-1">
+                Status Text
+              </label>
+              <input
+                type="text"
+                value={content?.availabilityStatus || ""}
+                disabled={!editMode}
+                onChange={(e) =>
+                  setContent({ ...(content as PortfolioContent), availabilityStatus: e.target.value })
+                }
+                placeholder="Open for Select Work"
+                className="w-full rounded-lg border-2 border-gray-300 bg-white px-3 py-2 text-black disabled:opacity-60"
+              />
+              <div className="mt-2.5 flex flex-wrap gap-2">
+                {[
+                  "Open to Work",
+                  "Open for Select Work",
+                  "Available for Freelance",
+                  "Open for Internships",
+                  "Currently Busy",
+                ].map((preset) => (
+                  <button
+                    key={preset}
+                    type="button"
+                    disabled={!editMode}
+                    onClick={() =>
+                      setContent({ ...(content as PortfolioContent), availabilityStatus: preset })
+                    }
+                    className="rounded-full border border-gray-300 bg-white px-3 py-1 text-xs font-semibold text-gray-700 hover:border-violet-500 hover:text-violet-700 disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    {preset}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
           {/* Final Closing Statement / Outro Section */}
           <div className="rounded-xl border border-gray-200 bg-gray-50 p-5 space-y-4">
             <div>
