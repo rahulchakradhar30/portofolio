@@ -37,7 +37,7 @@ const ITEM_META: Record<
 
 const DEFAULT_DOCK_ITEMS: MobileDockItemConfig[] = [
   { id: "home", label: "Home", visible: true },
-  { id: "projects", label: "Work", visible: true },
+  { id: "projects", label: "Projects", visible: true },
   { id: "skills", label: "Skills", visible: true },
   { id: "proof", label: "Proof", visible: true },
   { id: "hire", label: "Hire", visible: true, highlight: true },

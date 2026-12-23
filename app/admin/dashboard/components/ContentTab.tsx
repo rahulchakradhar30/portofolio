@@ -102,7 +102,7 @@ const DEFAULT_MOBILE_DOCK_ITEMS: MobileDockItemConfig[] = [
   { id: "about", label: "About", visible: false },
   { id: "roadmap", label: "Track", visible: false },
   { id: "experience", label: "Exp", visible: false },
-  { id: "projects", label: "Work", visible: true },
+  { id: "projects", label: "Projects", visible: true },
   { id: "skills", label: "Skills", visible: true },
   { id: "certifications", label: "Certs", visible: false },
   { id: "contact", label: "Contact", visible: false },
