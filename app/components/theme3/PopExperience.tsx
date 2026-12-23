@@ -99,11 +99,11 @@ export default function PopExperience({
         />
 
         {/* Editorial Header */}
-        <div className="mb-6 sm:mb-10 md:mb-14 flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-6">
+        <div className="mb-5 sm:mb-10 md:mb-14 flex flex-row sm:items-end justify-between gap-3 sm:gap-6">
           <div>
             <h2
               id="experience-heading"
-              className="font-bold uppercase leading-[0.9] tracking-[-0.035em] text-[#101010] text-[clamp(1.65rem,7.2vw,2.6rem)] sm:text-[clamp(2.2rem,5.2vw,4.8rem)]"
+              className="font-bold uppercase leading-[0.9] tracking-[-0.035em] text-[#101010] text-[clamp(1.4rem,6.5vw,2.4rem)] sm:text-[clamp(2.2rem,5.2vw,4.8rem)]"
             >
               <span>CAREER </span>
               <span className="text-[#FF3535]">
@@ -115,14 +115,14 @@ export default function PopExperience({
                 />
               </span>
             </h2>
-            <p className="mt-3 max-w-xl text-sm sm:text-base font-medium text-[#101010]/70">
+            <p className="mt-1.5 sm:mt-3 max-w-xl text-[11px] sm:text-base font-medium text-[#101010]/70 line-clamp-2 sm:line-clamp-none">
               Roles, engineering ownership, skills gained, and verified credentials.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="inline-flex items-center gap-2 border-2 border-[#101010] bg-[#FFFFFF] px-3.5 py-2 text-[10px] font-black uppercase tracking-[0.18em] pop-shadow-sm">
-              <Briefcase className="h-3.5 w-3.5 text-[#2457FF]" />
+          <div className="flex shrink-0 items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 border-[1.5px] sm:border-2 border-[#101010] bg-[#FFFFFF] px-2.5 py-1 sm:px-3.5 sm:py-2 text-[9px] sm:text-[10px] font-black uppercase tracking-[0.14em] sm:tracking-[0.18em] pop-shadow-sm whitespace-nowrap">
+              <Briefcase className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-[#2457FF]" />
               {items.length} {items.length === 1 ? "Role" : "Roles"}
             </span>
           </div>
@@ -221,15 +221,15 @@ export default function PopExperience({
                           delay: idx * 0.08,
                           ease: POP_EASE.editorial,
                         }}
-                        className={`group border-2 border-[#101010] bg-[#FFFFFF] p-4 sm:p-7 md:p-8 pop-shadow-sm transition-shadow duration-300 ${hoverShadow}`}
+                        className={`group border-[1.5px] sm:border-2 border-[#101010] bg-[#FFFFFF] p-3 sm:p-7 md:p-8 pop-shadow-sm transition-shadow duration-300 ${hoverShadow}`}
                       >
                         {/* Card Top Meta Row */}
-                        <div className="flex flex-col md:flex-row md:items-start justify-between gap-3.5 sm:gap-4 pb-4 sm:pb-5 border-b-2 border-[#101010]/15">
-                          <div className="flex items-start gap-3 sm:gap-4">
+                        <div className="flex flex-col md:flex-row md:items-start justify-between gap-2.5 sm:gap-4 pb-2.5 sm:pb-5 border-b border-[#101010]/15 sm:border-b-2">
+                          <div className="flex items-start gap-2.5 sm:gap-4">
                             {/* Company Logo or Monogram Box */}
                             <div
-                              className="flex h-11 w-11 sm:h-14 sm:w-14 shrink-0 items-center justify-center overflow-hidden border-2 border-[#101010] bg-[#F3F3F3] p-1"
-                              style={{ boxShadow: `4px 4px 0px ${accent}` }}
+                              className="flex h-9 w-9 sm:h-14 sm:w-14 shrink-0 items-center justify-center overflow-hidden border-[1.5px] sm:border-2 border-[#101010] bg-[#F3F3F3] p-1"
+                              style={{ boxShadow: `3px 3px 0px ${accent}` }}
                             >
                               {item.companyLogo ? (
                                 // eslint-disable-next-line @next/next/no-img-element
@@ -239,24 +239,24 @@ export default function PopExperience({
                                   className="h-full w-full object-contain"
                                 />
                               ) : (
-                                <Building2 className="h-5 w-5 sm:h-6 sm:w-6 text-[#101010]" />
+                                <Building2 className="h-4 w-4 sm:h-6 sm:w-6 text-[#101010]" />
                               )}
                             </div>
 
                             <div className="min-w-0">
                               <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                                <h3 className="text-lg sm:text-2xl md:text-3xl font-bold uppercase leading-tight tracking-[-0.025em] text-[#101010] group-hover:text-[#2457FF] transition-colors break-words">
+                                <h3 className="text-sm sm:text-2xl md:text-3xl font-bold uppercase leading-tight tracking-[-0.02em] text-[#101010] group-hover:text-[#2457FF] transition-colors break-words">
                                   {item.role}
                                 </h3>
                                 {item.isCurrent && (
-                                  <span className="inline-flex items-center gap-1.5 border-2 border-[#101010] bg-[#FFD83D] px-2.5 py-0.5 text-[9px] font-black uppercase tracking-[0.2em] text-[#101010]">
+                                  <span className="inline-flex items-center gap-1 border border-[#101010] sm:border-2 bg-[#FFD83D] px-1.5 sm:px-2.5 py-0.5 text-[8px] sm:text-[9px] font-black uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#101010]">
                                     <span className="h-1.5 w-1.5 rounded-full bg-[#FF3535] pop-pulse-scale" />
                                     Current
                                   </span>
                                 )}
                               </div>
 
-                              <p className="mt-1 text-xs sm:text-sm font-black uppercase tracking-[0.14em] text-[#2457FF]">
+                              <p className="mt-0.5 sm:mt-1 text-[10px] sm:text-sm font-black uppercase tracking-[0.1em] sm:tracking-[0.14em] text-[#2457FF]">
                                 {item.companyName}
                                 {item.employmentType ? ` · ${item.employmentType}` : ""}
                                 {item.workMode ? ` · ${item.workMode}` : ""}
@@ -265,20 +265,20 @@ export default function PopExperience({
                           </div>
 
                           {/* Date & Location Cluster */}
-                          <div className="flex flex-wrap md:flex-col md:items-end gap-2 shrink-0">
+                          <div className="flex flex-wrap items-center md:flex-col md:items-end gap-1.5 sm:gap-2 shrink-0">
                             <span
-                              className="inline-flex items-center gap-1.5 border-2 border-[#101010] px-3 py-1 text-[10px] font-black uppercase tracking-[0.16em]"
+                              className="inline-flex items-center gap-1 border border-[#101010] sm:border-2 px-2 py-0.5 sm:px-3 sm:py-1 text-[8.5px] sm:text-[10px] font-black uppercase tracking-[0.12em] sm:tracking-[0.16em]"
                               style={{
                                 backgroundColor: accent,
                                 color: getPopAccentText(accent),
                               }}
                             >
-                              <Calendar className="h-3 w-3 shrink-0" />
+                              <Calendar className="h-2.5 w-2.5 sm:h-3 sm:w-3 shrink-0" />
                               {dateRange}
                             </span>
                             {item.location && (
-                              <span className="inline-flex items-center gap-1 text-xs font-bold text-[#101010]/65">
-                                <MapPin className="h-3.5 w-3.5 text-[#FF3535]" />
+                              <span className="inline-flex items-center gap-1 text-[10px] sm:text-xs font-bold text-[#101010]/65">
+                                <MapPin className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-[#FF3535]" />
                                 {item.location}
                               </span>
                             )}
@@ -287,7 +287,7 @@ export default function PopExperience({
 
                         {/* Short Description */}
                         {item.shortDescription && (
-                          <p className="mt-5 max-w-4xl text-sm sm:text-base font-medium leading-relaxed text-[#101010]/80">
+                          <p className="mt-2.5 sm:mt-5 max-w-4xl text-[11px] sm:text-base font-medium leading-snug sm:leading-relaxed text-[#101010]/80 line-clamp-3 sm:line-clamp-none">
                             {item.shortDescription}
                           </p>
                         )}
@@ -335,8 +335,8 @@ export default function PopExperience({
 
                         {/* Connected Skills Gained (Resolved from Central Skills System) */}
                         {resolvedSkills.length > 0 && (
-                          <div className="mt-5">
-                            <p className="mb-2 text-[10px] font-black uppercase tracking-[0.2em] text-[#101010]/55">
+                          <div className="mt-3 sm:mt-5">
+                            <p className="mb-1.5 sm:mb-2 text-[8.5px] sm:text-[10px] font-black uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#101010]/55">
                               Skills Gained
                             </p>
                             <div className="flex flex-wrap gap-1.5 sm:gap-2">
@@ -344,7 +344,7 @@ export default function PopExperience({
                                 <Link
                                   key={`skill-${sk.id}`}
                                   href="/skills"
-                                  className="inline-flex items-center gap-1.5 sm:gap-2 border-2 border-[#101010] bg-[#FFD83D]/30 px-2 py-1 sm:px-2.5 sm:py-1.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.08em] sm:tracking-[0.1em] text-[#101010] hover:bg-[#FFD83D] transition-colors"
+                                  className="inline-flex items-center gap-1 sm:gap-2 border border-[#101010] sm:border-2 bg-[#FFD83D]/30 px-1.5 py-0.5 sm:px-2.5 sm:py-1.5 text-[9px] sm:text-[11px] font-bold uppercase tracking-[0.06em] sm:tracking-[0.1em] text-[#101010] hover:bg-[#FFD83D] transition-colors"
                                 >
                                   {sk.icon && (
                                     <SkillIcon icon={sk.icon} title={sk.title} className="h-4 w-4 shrink-0" />
@@ -380,44 +380,44 @@ export default function PopExperience({
 
                         {/* Card Footer Actions (Details, Linked Project, Linked Certification, Company) */}
                         {(hasMore || item.companyUrl || item.relatedProjectId || item.relatedCertificationId) && (
-                          <div className="mt-5 sm:mt-6 pt-4 border-t-2 border-[#101010]/15 flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-2.5 sm:gap-3">
-                            <div className="w-full sm:w-auto">
-                              {hasMore && (
+                          <div className="mt-3.5 sm:mt-6 pt-2.5 sm:pt-4 border-t border-[#101010]/15 sm:border-t-2 flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-1.5 sm:gap-3">
+                            {hasMore && (
+                              <div className="w-full sm:w-auto">
                                 <button
                                   type="button"
                                   onClick={() => toggleExpand(item.id)}
-                                  className="inline-flex w-full sm:w-auto min-h-[42px] sm:min-h-0 items-center justify-center gap-1.5 border-2 border-[#101010] bg-[#F3F3F3] px-3.5 py-2 text-[10px] font-black uppercase tracking-[0.16em] hover:bg-[#FFD83D] transition-colors cursor-pointer"
+                                  className="inline-flex w-full sm:w-auto min-h-[34px] sm:min-h-0 items-center justify-center gap-1 border-[1.5px] sm:border-2 border-[#101010] bg-[#F3F3F3] px-2.5 sm:px-3.5 py-1.5 sm:py-2 text-[9px] sm:text-[10px] font-black uppercase tracking-[0.12em] sm:tracking-[0.16em] hover:bg-[#FFD83D] transition-colors cursor-pointer"
                                 >
                                   {isExpanded ? (
                                     <>
-                                      Hide Details <ChevronUp className="h-3.5 w-3.5" />
+                                      Hide <ChevronUp className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                                     </>
                                   ) : (
                                     <>
-                                      Role Details <ChevronDown className="h-3.5 w-3.5" />
+                                      Details <ChevronDown className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                                     </>
                                   )}
                                 </button>
-                              )}
-                            </div>
+                              </div>
+                            )}
 
-                            <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 w-full sm:w-auto">
+                            <div className="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center gap-1.5 sm:gap-2 w-full sm:w-auto">
                               {item.relatedCertificationId && (
                                 <Link
                                   href={`/certifications/${item.relatedCertificationId}`}
-                                  className="inline-flex w-full sm:w-auto min-h-[42px] sm:min-h-0 items-center justify-center gap-1.5 border-2 border-[#101010] bg-[#FF3535] px-3.5 py-2 text-[10px] font-black uppercase tracking-[0.14em] text-[#FFFFFF] hover:bg-[#101010] transition-colors"
+                                  className="inline-flex min-h-[34px] sm:min-h-0 items-center justify-center gap-1 border-[1.5px] sm:border-2 border-[#101010] bg-[#FF3535] px-2.5 sm:px-3.5 py-1.5 sm:py-2 text-[9px] sm:text-[10px] font-black uppercase tracking-[0.1em] sm:tracking-[0.14em] text-[#FFFFFF] hover:bg-[#101010] transition-colors"
                                 >
-                                  <Award className="h-3.5 w-3.5 shrink-0" />
-                                  <span className="truncate">{relatedCert ? relatedCert.title : "View Certificate"}</span>
+                                  <Award className="h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0" />
+                                  <span className="truncate">{relatedCert ? relatedCert.title : "Certificate"}</span>
                                 </Link>
                               )}
                               {item.relatedProjectId && (
                                 <Link
                                   href={`/projects/${item.relatedProjectId}`}
-                                  className="inline-flex w-full sm:w-auto min-h-[42px] sm:min-h-0 items-center justify-center gap-1.5 border-2 border-[#101010] bg-[#101010] px-3.5 py-2 text-[10px] font-black uppercase tracking-[0.14em] text-[#FFFFFF] hover:bg-[#2457FF] transition-colors"
+                                  className="inline-flex min-h-[34px] sm:min-h-0 items-center justify-center gap-1 border-[1.5px] sm:border-2 border-[#101010] bg-[#101010] px-2.5 sm:px-3.5 py-1.5 sm:py-2 text-[9px] sm:text-[10px] font-black uppercase tracking-[0.1em] sm:tracking-[0.14em] text-[#FFFFFF] hover:bg-[#2457FF] transition-colors"
                                 >
-                                  <span className="truncate">{relatedProject ? relatedProject.title : "Related Project"}</span>
-                                  <ArrowRight className="h-3.5 w-3.5 shrink-0" />
+                                  <span className="truncate">{relatedProject ? relatedProject.title : "Project"}</span>
+                                  <ArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0" />
                                 </Link>
                               )}
                               {item.companyUrl && (
@@ -425,9 +425,9 @@ export default function PopExperience({
                                   href={item.companyUrl}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="inline-flex w-full sm:w-auto min-h-[42px] sm:min-h-0 items-center justify-center gap-1 border-2 border-[#101010] bg-[#FFFFFF] px-3.5 py-2 text-[10px] font-black uppercase tracking-[0.16em] hover:bg-[#FFD83D] transition-colors"
+                                  className="inline-flex min-h-[34px] sm:min-h-0 items-center justify-center gap-1 border-[1.5px] sm:border-2 border-[#101010] bg-[#FFFFFF] px-2.5 sm:px-3.5 py-1.5 sm:py-2 text-[9px] sm:text-[10px] font-black uppercase tracking-[0.12em] sm:tracking-[0.16em] hover:bg-[#FFD83D] transition-colors"
                                 >
-                                  Company <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
+                                  Company <ArrowUpRight className="h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0" />
                                 </a>
                               )}
                             </div>
