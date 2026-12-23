@@ -23,6 +23,11 @@ import ThemeBackground from "./components/ThemeBackground";
 import { PortfolioContentProvider } from "./components/PortfolioContentProvider";
 import { NavigationProvider } from "./components/NavigationContext";
 import { SITE_URL, SITE_NAME, PRIMARY_NAME, NAME_VARIATIONS, getGlobalJsonLdGraph } from "@/app/lib/seoSchemas";
+import serverFirebaseHelpers from "@/app/lib/firebaseServer";
+import { getActiveThemeMode } from "@/app/lib/themeResolver";
+import type { PortfolioContent } from "@/app/lib/types";
+
+export const dynamic = "force-dynamic";
 
 // Explicit viewport export — required by Next.js 14+ for themeColor and other viewport controls
 export const viewport: Viewport = {
@@ -104,21 +109,36 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   const globalJsonLd = getGlobalJsonLdGraph();
+  let initialContent: PortfolioContent | null = null;
+  try {
+    const raw = (await serverFirebaseHelpers.getPortfolioContent()) as PortfolioContent | null;
+    if (raw) {
+      initialContent = JSON.parse(JSON.stringify(raw)) as PortfolioContent;
+    }
+  } catch (err) {
+    console.error("RootLayout: failed to preload portfolio content:", err);
+  }
+  const initialThemeMode = getActiveThemeMode(initialContent?.themeConfig);
 
   return (
-    <html lang="en" className={`h-full antialiased ${spaceGrotesk.variable} ${plusJakartaSans.variable}`} suppressHydrationWarning>
+    <html
+      lang="en"
+      data-theme-mode={initialThemeMode}
+      className={`h-full antialiased ${spaceGrotesk.variable} ${plusJakartaSans.variable}`}
+      suppressHydrationWarning
+    >
       <body className="min-h-full flex flex-col bg-[var(--background)] text-[var(--foreground)]">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(globalJsonLd) }}
         />
-        <PortfolioContentProvider>
+        <PortfolioContentProvider initialContent={initialContent}>
           <MotionProvider>
             <ThemeBackground />
             <DevtoolsGuard />

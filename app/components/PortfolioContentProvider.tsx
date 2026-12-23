@@ -20,12 +20,14 @@ const PortfolioContentContext = createContext<PortfolioContentContextType>({
 export function PortfolioContentProvider({
   children,
   overrideContent,
+  initialContent,
 }: {
   children: React.ReactNode;
   overrideContent?: PortfolioContent | null;
+  initialContent?: PortfolioContent | null;
 }) {
-  const [content, setContent] = useState<PortfolioContent | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [content, setContent] = useState<PortfolioContent | null>(initialContent ?? null);
+  const [loading, setLoading] = useState(!initialContent);
   const [error, setError] = useState<Error | null>(null);
   const [, startTransition] = useTransition();
 
