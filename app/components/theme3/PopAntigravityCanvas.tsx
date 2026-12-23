@@ -161,27 +161,47 @@ export default function PopAntigravityCanvas() {
         p.x += p.vx;
         p.y += p.vy;
 
-        ctx.save();
-        ctx.translate(p.x, p.y);
+        const speed = Math.hypot(p.vx, p.vy);
 
-        if (energy > 0.08) {
-          ctx.rotate(angle);
-          const len = 3 + energy * 11;
-          const thick = 2 + energy * 1.4;
+        if (energy > 0.05 || speed > 0.35) {
+          const glow = Math.max(energy, Math.min(1, speed / 4.5));
+          const dotRadius = 1.8 + glow * 2.9;
+
+          // Lightweight GPU-friendly directional motion blur (soft fading trail dots)
+          if (speed > 0.25) {
+            const trailSteps = 3;
+            for (let t = trailSteps; t >= 1; t--) {
+              const tx = p.x - p.vx * (t * 0.85);
+              const ty = p.y - p.vy * (t * 0.85);
+              const tScale = 1 - t * 0.18;
+              ctx.fillStyle = p.color;
+              ctx.globalAlpha = (0.14 + glow * 0.22) * (1 - t / (trailSteps + 1));
+              ctx.beginPath();
+              ctx.arc(tx, ty, dotRadius * tScale, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+
+          // Soft ambient motion halo around active dot
           ctx.fillStyle = p.color;
-          ctx.globalAlpha = Math.min(0.95, 0.25 + energy * 0.72);
+          ctx.globalAlpha = Math.min(0.26, 0.08 + glow * 0.18);
           ctx.beginPath();
-          ctx.roundRect(-len / 2, -thick / 2, len, thick, thick / 2);
+          ctx.arc(p.x, p.y, dotRadius * 2.15, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Crisp core dot
+          ctx.fillStyle = p.color;
+          ctx.globalAlpha = Math.min(0.95, 0.35 + glow * 0.6);
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, dotRadius, 0, Math.PI * 2);
           ctx.fill();
         } else {
           ctx.fillStyle = "#101010";
           ctx.globalAlpha = 0.13;
           ctx.beginPath();
-          ctx.arc(0, 0, 1.5, 0, Math.PI * 2);
+          ctx.arc(p.x, p.y, 1.5, 0, Math.PI * 2);
           ctx.fill();
         }
-
-        ctx.restore();
       }
 
       rafId = window.requestAnimationFrame(render);

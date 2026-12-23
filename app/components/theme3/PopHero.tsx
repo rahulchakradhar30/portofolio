@@ -224,8 +224,8 @@ export default function PopHero({ content, reducedMotion = false }: PopHeroProps
         </div>
       </div>
 
-      {/* Seamless Infinite Kinetic Pop Marquee Divider */}
-      <div className="border-t-2 border-[#101010] bg-[#101010] py-2.5 sm:py-3.5 text-[#FFFFFF]">
+      {/* Seamless Infinite Kinetic Pop Marquee Divider — angled crime-scene tape */}
+      <div className="relative z-20 -mx-8 sm:-mx-12 w-[calc(100%+4rem)] sm:w-[calc(100%+6rem)] my-4 sm:my-6 -rotate-[1.6deg] border-y-2 border-[#101010] bg-[#101010] py-2 sm:py-3.5 text-[#FFFFFF] pop-shadow-sm">
         <PopMarquee
           items={[
             "AI / ML SYSTEMS",

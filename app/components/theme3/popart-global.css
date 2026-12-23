@@ -431,14 +431,14 @@ html[data-theme-mode="popart"] main .paper-button,
 html[data-theme-mode="popart"] main .paper-button-primary,
 html[data-theme-mode="popart"] main section a[class*="border-"],
 html[data-theme-mode="popart"] main section button[class*="border-"],
-html[data-theme-mode="popart"] main [class*="pop-shadow-sm"]:not(article):not(.pop-marquee-wrapper div) {
+html[data-theme-mode="popart"] main [class*="pop-shadow-sm"]:not(article):not(.pop-marquee-wrapper):not([class*="rotate-"]):not(.pop-marquee-wrapper div) {
   animation: pop-zg-badge 5.3s ease-in-out infinite;
 }
 
 html[data-theme-mode="popart"] main .paper-chip:nth-of-type(2n),
 html[data-theme-mode="popart"] main section a[class*="border-"]:nth-of-type(2n),
 html[data-theme-mode="popart"] main section button[class*="border-"]:nth-of-type(2n),
-html[data-theme-mode="popart"] main [class*="pop-shadow-sm"]:nth-of-type(2n):not(article):not(.pop-marquee-wrapper div) {
+html[data-theme-mode="popart"] main [class*="pop-shadow-sm"]:nth-of-type(2n):not(article):not(.pop-marquee-wrapper):not([class*="rotate-"]):not(.pop-marquee-wrapper div) {
   animation-duration: 6.5s;
   animation-delay: -2.4s;
 }
