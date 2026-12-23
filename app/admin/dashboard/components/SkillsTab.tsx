@@ -274,7 +274,9 @@ export default function SkillsTab() {
               onChange={(e) => setFormData({ ...formData, featured: e.target.checked })}
               className="w-4 h-4 accent-violet-600"
             />
-            <span className="text-sm text-gray-700 font-medium">Feature this skill on homepage</span>
+            <span className="text-sm text-gray-700 font-medium">
+              Show on homepage immediately (without clicking &ldquo;View More&rdquo;)
+            </span>
           </label>
           <button onClick={handleAddSkill} className="paper-button-primary w-full px-4 py-3 font-semibold">
             {editingSkillId ? "Update Skill" : "Add Skill"}
