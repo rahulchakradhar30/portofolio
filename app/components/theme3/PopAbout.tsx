@@ -93,8 +93,8 @@ export function PopAbout({
                 <PopTypewriterText
                   text={heading}
                   cursorColor="#2457FF"
-                  speedMs={34}
-                  startDelayMs={80}
+                  maxDurationMs={1100}
+                  startDelayMs={60}
                   repeatIntervalMs={11000}
                   reserveSpace
                   reducedMotion={reducedMotion}
@@ -112,8 +112,8 @@ export function PopAbout({
                   <PopTypewriterText
                     text={body1}
                     cursorColor="#FF3535"
-                    speedMs={16}
-                    startDelayMs={350}
+                    maxDurationMs={1400}
+                    startDelayMs={100}
                     repeatIntervalMs={14000}
                     reserveSpace
                     reducedMotion={reducedMotion}

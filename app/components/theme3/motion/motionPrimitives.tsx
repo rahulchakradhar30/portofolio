@@ -396,6 +396,7 @@ interface PopTypewriterTextProps {
   className?: string;
   cursorColor?: string;
   speedMs?: number;
+  maxDurationMs?: number;
   startDelayMs?: number;
   repeatIntervalMs?: number;
   reserveSpace?: boolean;
@@ -405,14 +406,15 @@ interface PopTypewriterTextProps {
 
 /**
  * Scroll-triggered typewriter animation with a crisp Pop Art block cursor.
- * Supports optional repeatIntervalMs to replay gently while visible and
- * reserveSpace to prevent layout shift while typing.
+ * Supports optional maxDurationMs (caps total typing time), repeatIntervalMs,
+ * and reserveSpace (prevents layout shift while typing).
  */
 export function PopTypewriterText({
   text,
   className = "",
   cursorColor = "#FF3535",
   speedMs = 55,
+  maxDurationMs,
   startDelayMs = 120,
   repeatIntervalMs = 0,
   reserveSpace = false,
@@ -436,6 +438,12 @@ export function PopTypewriterText({
     let repeatId: number | undefined;
     let cancelled = false;
 
+    const totalLen = Math.max(1, text.length);
+    const tickMs = maxDurationMs ? 16 : speedMs;
+    const stepSize = maxDurationMs
+      ? Math.max(1, Math.ceil((totalLen * tickMs) / maxDurationMs))
+      : 1;
+
     const runType = (delay: number) => {
       if (cancelled) return;
       if (intervalId !== undefined) window.clearInterval(intervalId);
@@ -445,7 +453,7 @@ export function PopTypewriterText({
         if (cancelled) return;
         let current = 0;
         intervalId = window.setInterval(() => {
-          current += 1;
+          current = Math.min(text.length, current + stepSize);
           setDisplayedCount(current);
           if (current >= text.length && intervalId !== undefined) {
             window.clearInterval(intervalId);
@@ -454,7 +462,7 @@ export function PopTypewriterText({
               repeatId = window.setTimeout(() => runType(120), repeatIntervalMs);
             }
           }
-        }, speedMs);
+        }, tickMs);
       }, delay);
     };
 
@@ -466,7 +474,7 @@ export function PopTypewriterText({
       if (intervalId !== undefined) window.clearInterval(intervalId);
       if (repeatId !== undefined) window.clearTimeout(repeatId);
     };
-  }, [shouldStart, text, speedMs, startDelayMs, repeatIntervalMs, reducedMotion]);
+  }, [shouldStart, text, speedMs, maxDurationMs, startDelayMs, repeatIntervalMs, reducedMotion]);
 
   const visibleText = text.slice(0, displayedCount);
   const isDone = displayedCount >= text.length;
