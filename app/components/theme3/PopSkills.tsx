@@ -91,11 +91,6 @@ export default function PopSkills({
                 </span>
               )}
             </h2>
-            {siteCopy.skillsSubtitle && (
-              <p className="mt-3 max-w-xl text-sm sm:text-base font-medium text-[#101010]/70">
-                {siteCopy.skillsSubtitle}
-              </p>
-            )}
           </div>
 
           <div className="flex flex-wrap items-center gap-2 sm:gap-3">
@@ -116,7 +111,7 @@ export default function PopSkills({
       {/* Full-Bleed Horizontal Looping Skill Logo Marquee */}
       {!loading && marqueeSkills.length > 0 && (
         <div
-          className="pop-marquee-wrapper mb-8 sm:mb-10 md:mb-14 w-full overflow-hidden border-y-2 border-[#101010] bg-[#FFFFFF] py-2.5 sm:py-3.5 select-none"
+          className="pop-marquee-wrapper mb-5 sm:mb-10 md:mb-14 w-full overflow-hidden border-y-[1.5px] sm:border-y-2 border-[#101010] bg-[#FFFFFF] py-1.5 sm:py-3.5 select-none"
           style={{ "--marquee-duration": "32s" } as React.CSSProperties}
           aria-hidden="true"
         >
@@ -126,10 +121,10 @@ export default function PopSkills({
                 {marqueeSkills.map((skill, idx) => (
                   <div
                     key={`${copyIdx}-${skill.id}-${idx}`}
-                    className="mx-2 sm:mx-3 flex shrink-0 items-center gap-2 sm:gap-2.5 border-2 border-[#101010] bg-[#F3F3F3] px-2.5 py-1.5 sm:px-3.5 sm:py-2 pop-shadow-sm"
+                    className="mx-1.5 sm:mx-3 flex shrink-0 items-center gap-1.5 sm:gap-2.5 border-[1.5px] sm:border-2 border-[#101010] bg-[#F3F3F3] px-2 py-1 sm:px-3.5 sm:py-2 pop-shadow-sm"
                   >
-                    <SkillIcon icon={skill.icon} title={skill.title} className="h-5 w-5 shrink-0" />
-                    <span className="whitespace-nowrap text-[11px] font-black uppercase tracking-[0.14em] text-[#101010]">
+                    <SkillIcon icon={skill.icon} title={skill.title} className="h-3.5 w-3.5 sm:h-5 sm:w-5 shrink-0" />
+                    <span className="whitespace-nowrap text-[9px] sm:text-[11px] font-black uppercase tracking-[0.11em] sm:tracking-[0.14em] text-[#101010]">
                       {skill.title}
                     </span>
                   </div>
@@ -151,8 +146,8 @@ export default function PopSkills({
             {siteCopy.skillsEmpty || "No skills published yet."}
           </div>
         ) : (
-          /* Compact 3-col Bento on mobile (#1 spans 2, fits cleanly in ONE screen!) */
-          <div className="grid grid-cols-3 lg:grid-cols-3 gap-2 sm:gap-6">
+          /* Spacious 2-col Bento on mobile (#1 spans full width) — Desktop locked: 3-col */
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
             {primarySkills.map((skill, idx) => {
               const isHeroSkill = idx === 0 && primarySkills.length >= 2;
               const accent = getPopAccent(idx);
@@ -179,33 +174,35 @@ export default function PopSkills({
                         delay: (idx % 3) * 0.08,
                         ease: POP_EASE.editorial,
                       }}
-                      className={`group flex h-full flex-col justify-between border-[1.5px] sm:border-2 border-[#101010] p-2 sm:p-7 pop-shadow-sm transition-shadow duration-300 ${hoverShadow} ${
-                        isHeroSkill ? "bg-[#FFFFFF] pop-shadow-blue" : "bg-[#FFFFFF]"
+                      className={`group flex h-full flex-col justify-between border-[1.5px] sm:border-2 border-[#101010] p-3.5 sm:p-7 pop-shadow-sm transition-shadow duration-300 ${hoverShadow} ${
+                        isHeroSkill
+                          ? "min-h-[156px] sm:min-h-0 bg-[#FFFFFF] pop-shadow-blue"
+                          : "min-h-[132px] sm:min-h-0 bg-[#FFFFFF]"
                       }`}
                     >
                       <div>
-                        <div className="flex items-start justify-between gap-1.5 sm:gap-4 mb-2 sm:mb-5">
-                          <div className="flex items-center gap-1.5 sm:gap-3.5 min-w-0">
+                        <div className="flex items-start justify-between gap-2 sm:gap-4 mb-3 sm:mb-5">
+                          <div className="flex items-center gap-2 sm:gap-3.5 min-w-0">
                             <div
-                              className={`flex shrink-0 items-center justify-center border-[1.5px] sm:border-2 border-[#101010] bg-[#FFFFFF] p-1 sm:p-2 ${
-                                isHeroSkill ? "h-9 w-9 sm:h-16 sm:w-16" : "h-7 w-7 sm:h-12 sm:w-12"
+                              className={`flex shrink-0 items-center justify-center border-[1.5px] sm:border-2 border-[#101010] bg-[#FFFFFF] p-1.5 sm:p-2 ${
+                                isHeroSkill ? "h-11 w-11 sm:h-16 sm:w-16" : "h-9 w-9 sm:h-12 sm:w-12"
                               }`}
                               style={{ boxShadow: `3px 3px 0px ${accent}` }}
                             >
                               <SkillIcon
                                 icon={skill.icon}
                                 title={skill.title}
-                                className={isHeroSkill ? "h-6 w-6 sm:h-10 sm:w-10" : "h-4 w-4 sm:h-7 sm:w-7"}
+                                className={isHeroSkill ? "h-7 w-7 sm:h-10 sm:w-10" : "h-5 w-5 sm:h-7 sm:w-7"}
                               />
                             </div>
                             <div className="flex flex-col gap-0.5 sm:gap-1 min-w-0">
                               {isHeroSkill && (
-                                <span className="inline-flex w-fit items-center gap-0.5 sm:gap-1 border border-[#101010] sm:border-2 bg-[#FFD83D] px-1.5 sm:px-2.5 py-0.5 text-[7px] sm:text-[10px] font-black uppercase tracking-[0.1em] sm:tracking-[0.18em] text-[#101010]">
-                                  <Star className="h-2 w-2 sm:h-3 sm:w-3 fill-[#101010]" />
+                                <span className="inline-flex w-fit items-center gap-1 border border-[#101010] sm:border-2 bg-[#FFD83D] px-2 sm:px-2.5 py-0.5 text-[8px] sm:text-[10px] font-black uppercase tracking-[0.12em] sm:tracking-[0.18em] text-[#101010]">
+                                  <Star className="h-2.5 w-2.5 sm:h-3 sm:w-3 fill-[#101010]" />
                                   Top
                                 </span>
                               )}
-                              <span className="text-[8px] sm:text-[10px] font-black uppercase tracking-[0.14em] sm:tracking-[0.2em] text-[#101010]/45">
+                              <span className="text-[9px] sm:text-[10px] font-black uppercase tracking-[0.14em] sm:tracking-[0.2em] text-[#101010]/45">
                                 {idx < 9 ? `0${idx + 1}` : idx + 1}
                               </span>
                             </div>
@@ -216,23 +213,23 @@ export default function PopSkills({
                             suffix="%"
                             reducedMotion={reducedMotion}
                             className={`font-bold tracking-[-0.03em] text-[#101010] shrink-0 ${
-                              isHeroSkill ? "text-lg sm:text-5xl" : "text-xs sm:text-2xl"
+                              isHeroSkill ? "text-2xl sm:text-5xl" : "text-base sm:text-2xl"
                             }`}
                           />
                         </div>
 
                         <h3
                           className={`font-bold uppercase tracking-[-0.02em] text-[#101010] group-hover:text-[#2457FF] transition-colors leading-tight break-words ${
-                            isHeroSkill ? "text-sm sm:text-4xl" : "text-[10px] sm:text-xl"
+                            isHeroSkill ? "text-base sm:text-4xl" : "text-xs sm:text-xl"
                           }`}
                         >
                           {skill.title}
                         </h3>
                         {skill.description && (
                           <p
-                            className={`mt-1 sm:mt-2.5 leading-snug sm:leading-relaxed text-[#101010]/75 ${
+                            className={`mt-1.5 sm:mt-2.5 leading-relaxed text-[#101010]/75 ${
                               isHeroSkill
-                                ? "text-[10px] sm:text-base line-clamp-2 sm:line-clamp-none max-w-2xl"
+                                ? "text-[11px] sm:text-base line-clamp-2 sm:line-clamp-none max-w-2xl"
                                 : "hidden sm:block sm:text-sm sm:line-clamp-2"
                             }`}
                           >
@@ -242,8 +239,8 @@ export default function PopSkills({
                       </div>
 
                       {/* Brutalist Progress Bar */}
-                      <div className="mt-2.5 sm:mt-6">
-                        <div className={`w-full border border-[#101010] sm:border-2 bg-[#F3F3F3] overflow-hidden ${isHeroSkill ? "h-2 sm:h-4" : "h-1.5 sm:h-3"}`}>
+                      <div className="mt-3.5 sm:mt-6">
+                        <div className={`w-full border border-[#101010] sm:border-2 bg-[#F3F3F3] overflow-hidden ${isHeroSkill ? "h-2.5 sm:h-4" : "h-2 sm:h-3"}`}>
                           <motion.div
                             initial={reducedMotion ? { scaleX: pct / 100 } : { scaleX: 0 }}
                             whileInView={{ scaleX: pct / 100 }}

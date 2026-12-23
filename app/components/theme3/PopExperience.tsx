@@ -115,9 +115,6 @@ export default function PopExperience({
                 />
               </span>
             </h2>
-            <p className="mt-1.5 sm:mt-3 max-w-xl text-[11px] sm:text-base font-medium text-[#101010]/70 line-clamp-2 sm:line-clamp-none">
-              Roles, engineering ownership, skills gained, and verified credentials.
-            </p>
           </div>
 
           <div className="flex shrink-0 items-center gap-2">

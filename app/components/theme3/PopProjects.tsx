@@ -88,11 +88,6 @@ export default function PopProjects({
                 </span>
               )}
             </h2>
-            {siteCopy.projectsSubtitle && (
-              <p className="mt-3 max-w-xl text-sm sm:text-base font-medium text-[#101010]/70">
-                {siteCopy.projectsSubtitle}
-              </p>
-            )}
           </div>
 
           <div className="flex flex-wrap items-center gap-2 sm:gap-3">
@@ -113,7 +108,7 @@ export default function PopProjects({
       {/* Full-Bleed Horizontal Looping Project Showcase Marquee */}
       {!loading && marqueeProjects.length > 0 && (
         <div
-          className="pop-marquee-wrapper mb-8 sm:mb-10 md:mb-14 w-full overflow-hidden border-y-2 border-[#101010] bg-[#FFFFFF] py-2.5 sm:py-3.5 select-none"
+          className="pop-marquee-wrapper mb-5 sm:mb-10 md:mb-14 w-full overflow-hidden border-y-[1.5px] sm:border-y-2 border-[#101010] bg-[#FFFFFF] py-1.5 sm:py-3.5 select-none"
           style={{ "--marquee-duration": "34s" } as React.CSSProperties}
           aria-hidden="true"
         >
@@ -125,17 +120,17 @@ export default function PopProjects({
                   return (
                     <div
                       key={`${copyIdx}-${project.id}-${idx}`}
-                      className="mx-2 sm:mx-3 flex shrink-0 items-center gap-2 sm:gap-2.5 border-2 border-[#101010] bg-[#F3F3F3] px-2.5 py-1.5 sm:px-3.5 sm:py-2 pop-shadow-sm"
+                      className="mx-1.5 sm:mx-3 flex shrink-0 items-center gap-1.5 sm:gap-2.5 border-[1.5px] sm:border-2 border-[#101010] bg-[#F3F3F3] px-2 py-1 sm:px-3.5 sm:py-2 pop-shadow-sm"
                     >
                       <span
-                        className="h-2.5 w-2.5 rounded-full border border-[#101010] shrink-0"
+                        className="h-1.5 w-1.5 sm:h-2.5 sm:w-2.5 rounded-full border border-[#101010] shrink-0"
                         style={{ backgroundColor: accent }}
                       />
-                      <span className="whitespace-nowrap text-[11px] font-black uppercase tracking-[0.14em] text-[#101010]">
+                      <span className="whitespace-nowrap text-[9px] sm:text-[11px] font-black uppercase tracking-[0.11em] sm:tracking-[0.14em] text-[#101010]">
                         {project.title}
                       </span>
                       {project.category && (
-                        <span className="whitespace-nowrap text-[9px] font-bold uppercase tracking-[0.14em] text-[#101010]/55">
+                        <span className="whitespace-nowrap text-[8px] sm:text-[9px] font-bold uppercase tracking-[0.11em] sm:tracking-[0.14em] text-[#101010]/55">
                           / {project.category}
                         </span>
                       )}
@@ -161,20 +156,18 @@ export default function PopProjects({
             </p>
           </div>
         ) : (
-          /* Mobile: Left Big Spotlight (7 cols, 2 rows) + Right 2 Stacked Small (5 cols) — Desktop locked: 6/3/3 */
-          <div className="grid grid-cols-12 md:grid-cols-2 lg:grid-cols-12 gap-2 sm:gap-6">
+          /* Mobile: Spacious 2-col editorial (#1 full-width + #2/#3 side-by-side) — Desktop locked: 6/3/3 */
+          <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-12 gap-3 sm:gap-6">
             {primaryProjects.map((project, idx) => {
               const isHeroProject = idx === 0;
               const colSpan =
                 primaryProjects.length === 1
-                  ? "col-span-12 lg:col-span-12"
+                  ? "col-span-2 lg:col-span-12"
                   : primaryProjects.length === 2
-                  ? idx === 0
-                    ? "col-span-7 md:col-span-1 lg:col-span-7"
-                    : "col-span-5 md:col-span-1 lg:col-span-5"
+                  ? "col-span-2 sm:col-span-1 md:col-span-1 lg:col-span-6"
                   : idx === 0
-                  ? "col-span-7 row-span-2 md:col-span-2 md:row-span-1 lg:col-span-6"
-                  : "col-span-5 md:col-span-1 lg:col-span-3";
+                  ? "col-span-2 md:col-span-2 lg:col-span-6"
+                  : "col-span-1 md:col-span-1 lg:col-span-3";
               const accent = getPopAccent(idx);
               const shadowClass =
                 idx % 3 === 0
@@ -224,7 +217,7 @@ export default function PopProjects({
                         <Link
                           href={`/projects/${project.id}`}
                           className={`relative block w-full overflow-hidden border-b-2 border-[#101010] bg-[#F3F3F3] ${
-                            isHeroProject ? "aspect-[4/3] sm:aspect-[16/9]" : "aspect-[16/10]"
+                            isHeroProject ? "aspect-[16/10] sm:aspect-[16/9]" : "aspect-[4/3] sm:aspect-[16/10]"
                           }`}
                         >
                           {project.image ? (
@@ -232,12 +225,12 @@ export default function PopProjects({
                               src={project.image}
                               alt={project.title}
                               fill
-                              sizes={isHeroProject ? "(max-width: 768px) 100vw, 66vw" : "(max-width: 768px) 100vw, 33vw"}
+                              sizes={isHeroProject ? "(max-width: 768px) 100vw, 66vw" : "(max-width: 768px) 50vw, 33vw"}
                               className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                             />
                           ) : (
                             <div
-                              className="flex h-full w-full items-center justify-center p-8 font-black text-4xl uppercase tracking-tighter"
+                              className="flex h-full w-full items-center justify-center p-6 sm:p-8 font-black text-3xl sm:text-4xl uppercase tracking-tighter"
                               style={{
                                 backgroundColor: accent,
                                 color: getPopAccentText(accent),
@@ -247,9 +240,9 @@ export default function PopProjects({
                             </div>
                           )}
 
-                          <div className="absolute top-3 left-3 flex flex-wrap items-center gap-2">
+                          <div className="absolute top-2 left-2 sm:top-3 sm:left-3 flex flex-wrap items-center gap-1 sm:gap-2">
                             <span
-                              className="border-2 border-[#101010] px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.18em]"
+                              className="border border-[#101010] sm:border-2 px-1.5 sm:px-2.5 py-0.5 sm:py-1 text-[8px] sm:text-[10px] font-black uppercase tracking-[0.14em] sm:tracking-[0.18em]"
                               style={{
                                 backgroundColor: accent,
                                 color: getPopAccentText(accent),
@@ -257,12 +250,12 @@ export default function PopProjects({
                             >
                               {idx < 9 ? `0${idx + 1}` : idx + 1}
                             </span>
-                            <span className="inline-flex items-center gap-1 border-2 border-[#101010] bg-[#FFD83D] px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.16em] text-[#101010]">
-                              <Star className="h-3 w-3 fill-[#101010]" />
+                            <span className="inline-flex items-center gap-1 border border-[#101010] sm:border-2 bg-[#FFD83D] px-1.5 sm:px-2.5 py-0.5 sm:py-1 text-[8px] sm:text-[10px] font-black uppercase tracking-[0.12em] sm:tracking-[0.16em] text-[#101010]">
+                              <Star className="h-2.5 w-2.5 sm:h-3 sm:w-3 fill-[#101010]" />
                               {isHeroProject ? "Primary Spotlight" : `Spotlight 0${idx + 1}`}
                             </span>
                             {project.category && (
-                              <span className="border-2 border-[#101010] bg-[#FFFFFF] px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.16em] text-[#101010]">
+                              <span className="hidden sm:inline-block border-2 border-[#101010] bg-[#FFFFFF] px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.16em] text-[#101010]">
                                 {project.category}
                               </span>
                             )}
@@ -271,20 +264,20 @@ export default function PopProjects({
                       </motion.div>
 
                       {/* Editorial Body */}
-                      <div className="flex flex-1 flex-col justify-between p-2 sm:p-7">
+                      <div className="flex flex-1 flex-col justify-between p-3 sm:p-7">
                         <div>
                           <Link href={`/projects/${project.id}`}>
                             <h3
-                              className={`font-bold uppercase leading-[1.05] tracking-[-0.025em] text-[#101010] group-hover:text-[#2457FF] transition-colors break-words ${
-                                isHeroProject ? "text-sm sm:text-4xl" : "text-[10px] sm:text-2xl"
+                              className={`font-bold uppercase leading-[1.08] tracking-[-0.025em] text-[#101010] group-hover:text-[#2457FF] transition-colors break-words ${
+                                isHeroProject ? "text-base sm:text-4xl" : "text-xs sm:text-2xl line-clamp-2"
                               }`}
                             >
                               {project.title}
                             </h3>
                           </Link>
                           <p
-                            className={`mt-1.5 sm:mt-3 leading-snug sm:leading-relaxed text-[#101010]/75 ${
-                              isHeroProject ? "text-[10px] sm:text-base line-clamp-3 max-w-2xl" : "hidden sm:block sm:text-sm sm:line-clamp-2"
+                            className={`mt-1.5 sm:mt-3 leading-relaxed text-[#101010]/75 ${
+                              isHeroProject ? "text-xs sm:text-base line-clamp-2 sm:line-clamp-3 max-w-2xl" : "hidden sm:block sm:text-sm sm:line-clamp-2"
                             }`}
                           >
                             {project.description}
@@ -304,25 +297,25 @@ export default function PopProjects({
                           )}
                         </div>
 
-                        <div className="mt-6 pt-5 border-t-2 border-[#101010] flex flex-wrap items-center justify-between gap-3">
+                        <div className="mt-3 pt-2.5 sm:mt-6 sm:pt-5 border-t-2 border-[#101010] flex flex-wrap items-center justify-between gap-2 sm:gap-3">
                           <Link
                             href={`/projects/${project.id}`}
-                            className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-[0.18em] text-[#101010] hover:text-[#FF3535] transition-colors"
+                            className="inline-flex items-center gap-1 sm:gap-1.5 text-[10px] sm:text-xs font-black uppercase tracking-[0.14em] sm:tracking-[0.18em] text-[#101010] hover:text-[#FF3535] transition-colors"
                           >
                             Case Study
-                            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                            <ArrowRight className="h-3 w-3 sm:h-4 sm:w-4 transition-transform group-hover:translate-x-1" />
                           </Link>
 
-                          <div className="flex items-center gap-2">
+                          <div className="flex items-center gap-1.5 sm:gap-2">
                             {project.github && (
                               <a
                                 href={project.github}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 aria-label={`${project.title} source code`}
-                                className="flex h-9 w-9 items-center justify-center border-2 border-[#101010] bg-[#F3F3F3] hover:bg-[#101010] hover:text-[#FFFFFF] transition-colors"
+                                className="flex h-7 w-7 sm:h-9 sm:w-9 items-center justify-center border-[1.5px] sm:border-2 border-[#101010] bg-[#F3F3F3] hover:bg-[#101010] hover:text-[#FFFFFF] transition-colors"
                               >
-                                <Code2 className="h-4 w-4" />
+                                <Code2 className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                               </a>
                             )}
                             {project.demo && (
@@ -330,10 +323,10 @@ export default function PopProjects({
                                 href={project.demo}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex h-9 items-center gap-1 border-2 border-[#101010] bg-[#101010] px-3 text-[10px] font-black uppercase tracking-[0.16em] text-[#FFFFFF] hover:bg-[#2457FF] transition-colors"
+                                className="inline-flex h-7 sm:h-9 items-center gap-1 border-[1.5px] sm:border-2 border-[#101010] bg-[#101010] px-2 sm:px-3 text-[9px] sm:text-[10px] font-black uppercase tracking-[0.12em] sm:tracking-[0.16em] text-[#FFFFFF] hover:bg-[#2457FF] transition-colors"
                               >
                                 Live
-                                <ArrowUpRight className="h-3.5 w-3.5" />
+                                <ArrowUpRight className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                               </a>
                             )}
                           </div>

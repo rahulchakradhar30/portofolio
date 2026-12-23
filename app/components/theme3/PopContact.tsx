@@ -164,12 +164,6 @@ export default function PopContact({
                 )}
               </h2>
 
-              <PopReveal delay={0.1} blur reducedMotion={reducedMotion}>
-                <p className="mt-5 text-base sm:text-lg font-medium leading-relaxed text-[#101010]/75 max-w-md border-l-4 border-[#FF3535] pl-4">
-                  {introBody}
-                </p>
-              </PopReveal>
-
               {/* Trust / Response Indicators */}
               <div className="mt-7 flex flex-wrap gap-2.5">
                 {trustBadges.map((badge, idx) => {

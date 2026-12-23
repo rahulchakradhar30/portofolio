@@ -90,11 +90,6 @@ export default function PopCertifications({
                 </span>
               )}
             </h2>
-            {siteCopy.certificationsSubtitle && (
-              <p className="mt-3 max-w-xl text-sm sm:text-base font-medium text-[#101010]/70">
-                {siteCopy.certificationsSubtitle}
-              </p>
-            )}
           </div>
 
           <div className="flex flex-wrap items-center gap-2 sm:gap-3">
@@ -115,7 +110,7 @@ export default function PopCertifications({
       {/* Full-Bleed Horizontal Looping Credentials Marquee */}
       {!loading && marqueeCerts.length > 0 && (
         <div
-          className="pop-marquee-wrapper mb-8 sm:mb-10 md:mb-14 w-full overflow-hidden border-y-2 border-[#101010] bg-[#FFFFFF] py-2.5 sm:py-3.5 select-none"
+          className="pop-marquee-wrapper mb-5 sm:mb-10 md:mb-14 w-full overflow-hidden border-y-[1.5px] sm:border-y-2 border-[#101010] bg-[#FFFFFF] py-1.5 sm:py-3.5 select-none"
           style={{ "--marquee-duration": "36s" } as React.CSSProperties}
           aria-hidden="true"
         >
@@ -127,14 +122,14 @@ export default function PopCertifications({
                   return (
                     <div
                       key={`${copyIdx}-${cert.id}-${idx}`}
-                      className="mx-2 sm:mx-3 flex shrink-0 items-center gap-2 sm:gap-2.5 border-2 border-[#101010] bg-[#F3F3F3] px-2.5 py-1.5 sm:px-3.5 sm:py-2 pop-shadow-sm"
+                      className="mx-1.5 sm:mx-3 flex shrink-0 items-center gap-1.5 sm:gap-2.5 border-[1.5px] sm:border-2 border-[#101010] bg-[#F3F3F3] px-2 py-1 sm:px-3.5 sm:py-2 pop-shadow-sm"
                     >
-                      <Award className="h-4 w-4 shrink-0" style={{ color: accent === "#FFD83D" ? "#101010" : accent }} />
-                      <span className="whitespace-nowrap text-[11px] font-black uppercase tracking-[0.14em] text-[#101010]">
+                      <Award className="h-3 w-3 sm:h-4 sm:w-4 shrink-0" style={{ color: accent === "#FFD83D" ? "#101010" : accent }} />
+                      <span className="whitespace-nowrap text-[9px] sm:text-[11px] font-black uppercase tracking-[0.11em] sm:tracking-[0.14em] text-[#101010]">
                         {cert.title}
                       </span>
                       {cert.issuer && (
-                        <span className="whitespace-nowrap text-[9px] font-bold uppercase tracking-[0.14em] text-[#101010]/55">
+                        <span className="whitespace-nowrap text-[8px] sm:text-[9px] font-bold uppercase tracking-[0.11em] sm:tracking-[0.14em] text-[#101010]/55">
                           · {cert.issuer}
                         </span>
                       )}
@@ -158,20 +153,18 @@ export default function PopCertifications({
             {siteCopy.certificationsEmpty || "No certifications published yet."}
           </div>
         ) : (
-          /* Mobile: Left Big Spotlight (7 cols, 2 rows) + Right 2 Stacked Small (5 cols) — Desktop locked: 6/3/3 */
-          <div className="grid grid-cols-12 md:grid-cols-2 lg:grid-cols-12 gap-2 sm:gap-6">
+          /* Mobile: Spacious 2-col editorial (#1 full-width + #2/#3 side-by-side) — Desktop locked: 6/3/3 */
+          <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-12 gap-3 sm:gap-6">
             {primaryCerts.map((cert, idx) => {
               const isHeroCert = idx === 0;
               const colSpan =
                 primaryCerts.length === 1
-                  ? "col-span-12 lg:col-span-12"
+                  ? "col-span-2 lg:col-span-12"
                   : primaryCerts.length === 2
-                  ? idx === 0
-                    ? "col-span-7 md:col-span-1 lg:col-span-7"
-                    : "col-span-5 md:col-span-1 lg:col-span-5"
+                  ? "col-span-2 sm:col-span-1 md:col-span-1 lg:col-span-6"
                   : idx === 0
-                  ? "col-span-7 row-span-2 md:col-span-2 md:row-span-1 lg:col-span-6"
-                  : "col-span-5 md:col-span-1 lg:col-span-3";
+                  ? "col-span-2 md:col-span-2 lg:col-span-6"
+                  : "col-span-1 md:col-span-1 lg:col-span-3";
               const accent = getPopAccent(idx);
               const shadowClass =
                 idx % 3 === 0
@@ -208,7 +201,7 @@ export default function PopCertifications({
                       <Link
                         href={`/certifications/${cert.id}`}
                         className={`relative block w-full overflow-hidden border-b-2 border-[#101010] bg-[#FFFFFF] ${
-                          isHeroCert ? "aspect-[4/3] sm:aspect-[16/9]" : "aspect-[16/10]"
+                          isHeroCert ? "aspect-[16/10] sm:aspect-[16/9]" : "aspect-[4/3] sm:aspect-[16/10]"
                         }`}
                       >
                         {cert.image ? (
@@ -216,7 +209,7 @@ export default function PopCertifications({
                             src={cert.image}
                             alt={cert.title}
                             fill
-                            sizes={isHeroCert ? "(max-width: 768px) 100vw, 66vw" : "(max-width: 768px) 100vw, 33vw"}
+                            sizes={isHeroCert ? "(max-width: 768px) 100vw, 66vw" : "(max-width: 768px) 50vw, 33vw"}
                             className="object-cover transition-transform duration-500 group-hover:scale-105"
                           />
                         ) : (
@@ -227,13 +220,13 @@ export default function PopCertifications({
                               color: getPopAccentText(accent),
                             }}
                           >
-                            <Award className={isHeroCert ? "h-20 w-20" : "h-12 w-12"} />
+                            <Award className={isHeroCert ? "h-16 w-16 sm:h-20 sm:w-20" : "h-10 w-10 sm:h-12 sm:w-12"} />
                           </div>
                         )}
 
-                        <div className="absolute top-3 left-3 flex flex-wrap items-center gap-2">
+                        <div className="absolute top-2 left-2 sm:top-3 sm:left-3 flex flex-wrap items-center gap-1 sm:gap-2">
                           <span
-                            className="border-2 border-[#101010] px-2.5 py-0.5 text-[10px] font-black uppercase tracking-[0.18em]"
+                            className="border border-[#101010] sm:border-2 px-1.5 sm:px-2.5 py-0.5 text-[8px] sm:text-[10px] font-black uppercase tracking-[0.14em] sm:tracking-[0.18em]"
                             style={{
                               backgroundColor: accent,
                               color: getPopAccentText(accent),
@@ -241,17 +234,17 @@ export default function PopCertifications({
                           >
                             {idx < 9 ? `0${idx + 1}` : idx + 1}
                           </span>
-                          <span className="inline-flex items-center gap-1 border-2 border-[#101010] bg-[#FFD83D] px-2.5 py-0.5 text-[10px] font-black uppercase tracking-[0.16em] text-[#101010]">
-                            <Star className="h-3 w-3 fill-[#101010]" />
+                          <span className="inline-flex items-center gap-1 border border-[#101010] sm:border-2 bg-[#FFD83D] px-1.5 sm:px-2.5 py-0.5 text-[8px] sm:text-[10px] font-black uppercase tracking-[0.12em] sm:tracking-[0.16em] text-[#101010]">
+                            <Star className="h-2.5 w-2.5 sm:h-3 sm:w-3 fill-[#101010]" />
                             {isHeroCert ? "Primary Spotlight" : `Spotlight 0${idx + 1}`}
                           </span>
                         </div>
                       </Link>
 
-                      <div className="flex flex-1 flex-col justify-between p-2 sm:p-6">
+                      <div className="flex flex-1 flex-col justify-between p-3 sm:p-6">
                         <div>
-                          <div className="flex items-center justify-between gap-1 sm:gap-2 mb-1 sm:mb-2">
-                            <span className="text-[7px] sm:text-[10px] font-black uppercase tracking-[0.1em] sm:tracking-[0.18em] text-[#2457FF] truncate">
+                          <div className="flex items-center justify-between gap-1.5 sm:gap-2 mb-1 sm:mb-2">
+                            <span className="text-[9px] sm:text-[10px] font-black uppercase tracking-[0.12em] sm:tracking-[0.18em] text-[#2457FF] truncate">
                               {cert.issuer}
                             </span>
                             <span className="hidden sm:inline text-[10px] font-bold text-[#101010]/55 shrink-0">
@@ -260,25 +253,25 @@ export default function PopCertifications({
                           </div>
                           <h3
                             className={`font-bold uppercase leading-snug tracking-[-0.02em] text-[#101010] group-hover:text-[#2457FF] transition-colors break-words ${
-                              isHeroCert ? "text-xs sm:text-3xl" : "text-[9px] sm:text-xl line-clamp-2"
+                              isHeroCert ? "text-base sm:text-3xl" : "text-xs sm:text-xl line-clamp-2"
                             }`}
                           >
                             {cert.title}
                           </h3>
                           {isHeroCert && cert.description && (
-                            <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-[#101010]/70 line-clamp-2 max-w-2xl">
+                            <p className="mt-2 sm:mt-2.5 text-xs sm:text-base leading-relaxed text-[#101010]/70 line-clamp-2 max-w-2xl">
                               {cert.description}
                             </p>
                           )}
                         </div>
 
-                        <div className="mt-5 pt-4 border-t-2 border-[#101010]/15">
+                        <div className="mt-3 pt-2.5 sm:mt-5 sm:pt-4 border-t-2 border-[#101010]/15">
                           <Link
                             href={`/certifications/${cert.id}`}
-                            className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-[0.16em] text-[#101010] hover:text-[#FF3535] transition-colors"
+                            className="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-black uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#101010] hover:text-[#FF3535] transition-colors"
                           >
                             Inspect Credential
-                            <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                            <ArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5 transition-transform group-hover:translate-x-1" />
                           </Link>
                         </div>
                       </div>
