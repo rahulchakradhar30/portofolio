@@ -576,6 +576,7 @@ export interface ExperienceItem {
   skills?: string[];
   technologies?: string[];
   relatedProjectId?: string;
+  relatedCertificationId?: string;
   companyUrl?: string;
   order: number;
   visible: boolean;

@@ -19,12 +19,13 @@ import {
   Save,
 } from "lucide-react";
 import { adminAPI } from "@/app/lib/adminAPI";
-import type { ExperienceItem, Skill, Project } from "@/app/lib/types";
+import type { Certification, ExperienceItem, Skill, Project } from "@/app/lib/types";
 
 export default function ExperienceTab() {
   const [experiences, setExperiences] = useState<ExperienceItem[]>([]);
   const [skills, setSkills] = useState<Skill[]>([]);
   const [projects, setProjects] = useState<Project[]>([]);
+  const [certifications, setCertifications] = useState<Certification[]>([]);
   const [loading, setLoading] = useState(true);
   const [actionMessage, setActionMessage] = useState<{ text: string; type: "success" | "error" } | null>(null);
 
@@ -51,6 +52,7 @@ export default function ExperienceTab() {
   const [formSkills, setFormSkills] = useState<string[]>([]);
   const [formTechnologies, setFormTechnologies] = useState<string[]>([]);
   const [formRelatedProjectId, setFormRelatedProjectId] = useState("");
+  const [formRelatedCertificationId, setFormRelatedCertificationId] = useState("");
   const [formCompanyUrl, setFormCompanyUrl] = useState("");
   const [formVisible, setFormVisible] = useState(true);
 
@@ -58,15 +60,17 @@ export default function ExperienceTab() {
   const loadData = useCallback(async () => {
     setLoading(true);
     try {
-      const [expRes, skillRes, projRes] = await Promise.all([
+      const [expRes, skillRes, projRes, certRes] = await Promise.all([
         adminAPI.getExperiences(),
         adminAPI.getSkills(),
         adminAPI.getProjects(),
+        adminAPI.getCertifications(),
       ]);
 
       if (expRes.success) setExperiences(expRes.experiences || []);
       if (skillRes.success) setSkills(skillRes.skills || []);
       if (projRes.success) setProjects(projRes.projects || []);
+      if (certRes.success) setCertifications(certRes.certifications || []);
     } catch {
       showToast("Failed to load experience entries.", "error");
     } finally {
@@ -103,6 +107,7 @@ export default function ExperienceTab() {
     setFormSkills([]);
     setFormTechnologies([]);
     setFormRelatedProjectId("");
+    setFormRelatedCertificationId("");
     setFormCompanyUrl("");
     setFormVisible(true);
     setIsEditing(true);
@@ -128,6 +133,7 @@ export default function ExperienceTab() {
     setFormSkills(Array.isArray(item.skills) ? [...item.skills] : []);
     setFormTechnologies(Array.isArray(item.technologies) ? [...item.technologies] : []);
     setFormRelatedProjectId(item.relatedProjectId || "");
+    setFormRelatedCertificationId(item.relatedCertificationId || "");
     setFormCompanyUrl(item.companyUrl || "");
     setFormVisible(item.visible !== false);
     setIsEditing(true);
@@ -189,6 +195,7 @@ export default function ExperienceTab() {
       skills: formSkills,
       technologies: formTechnologies,
       relatedProjectId: formRelatedProjectId,
+      relatedCertificationId: formRelatedCertificationId,
       companyUrl: formCompanyUrl.trim(),
       visible: formVisible,
     };
@@ -873,6 +880,25 @@ export default function ExperienceTab() {
                   {projects.map((p) => (
                     <option key={p.id} value={p.id}>
                       {p.title} ({p.category})
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {/* Related Certification Picker */}
+              <div>
+                <label className="block text-xs font-bold uppercase text-[var(--foreground)] opacity-80 mb-1">
+                  Associate Related Certification (Optional)
+                </label>
+                <select
+                  value={formRelatedCertificationId}
+                  onChange={(e) => setFormRelatedCertificationId(e.target.value)}
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border-color,rgba(0,0,0,0.15))] bg-[var(--surface-soft)] text-sm focus:outline-none focus:border-[var(--accent)]"
+                >
+                  <option value="">-- No Related Certification --</option>
+                  {certifications.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.title} ({c.issuer})
                     </option>
                   ))}
                 </select>

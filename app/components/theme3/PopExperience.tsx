@@ -1,11 +1,12 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
   ArrowUpRight,
+  Award,
   Briefcase,
   Building2,
   Calendar,
@@ -13,7 +14,8 @@ import {
   ChevronUp,
   MapPin,
 } from "lucide-react";
-import type { ExperienceItem } from "@/app/lib/types";
+import type { Certification, ExperienceItem, Project, Skill } from "@/app/lib/types";
+import SkillIcon from "../SkillIcon";
 import { POP_EASE, POP_VIEWPORT } from "./motion/transitions";
 import {
   PopTiltCard,
@@ -32,22 +34,50 @@ export default function PopExperience({
   reducedMotion = false,
 }: PopExperienceProps) {
   const [items, setItems] = useState<ExperienceItem[]>([]);
+  const [skills, setSkills] = useState<Skill[]>([]);
+  const [projects, setProjects] = useState<Project[]>([]);
+  const [certifications, setCertifications] = useState<Certification[]>([]);
   const [loading, setLoading] = useState(true);
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
-    fetch("/api/experiences")
-      .then((res) => (res.ok ? res.json() : { experiences: [] }))
-      .then((data) => {
-        const list = Array.isArray(data.experiences) ? data.experiences : [];
+    Promise.all([
+      fetch("/api/experiences").then((r) => (r.ok ? r.json() : { experiences: [] })),
+      fetch("/api/admin/skills").then((r) => (r.ok ? r.json() : { skills: [] })),
+      fetch("/api/admin/projects").then((r) => (r.ok ? r.json() : { projects: [] })),
+      fetch("/api/admin/certifications").then((r) => (r.ok ? r.json() : { certifications: [] })),
+    ])
+      .then(([expData, skillData, projData, certData]) => {
+        const list = Array.isArray(expData.experiences) ? expData.experiences : [];
         const visible = list
           .filter((e: ExperienceItem) => e.visible !== false)
           .sort((a: ExperienceItem, b: ExperienceItem) => (a.order ?? 0) - (b.order ?? 0));
         setItems(visible);
+        setSkills(Array.isArray(skillData.skills) ? skillData.skills : []);
+        setProjects(Array.isArray(projData.projects) ? projData.projects : []);
+        setCertifications(Array.isArray(certData.certifications) ? certData.certifications : []);
       })
       .catch(() => setItems([]))
       .finally(() => setLoading(false));
   }, []);
+
+  const skillMap = useMemo(() => {
+    const map = new Map<string, Skill>();
+    skills.forEach((s) => map.set(s.id, s));
+    return map;
+  }, [skills]);
+
+  const projectMap = useMemo(() => {
+    const map = new Map<string, Project>();
+    projects.forEach((p) => map.set(p.id, p));
+    return map;
+  }, [projects]);
+
+  const certMap = useMemo(() => {
+    const map = new Map<string, Certification>();
+    certifications.forEach((c) => map.set(c.id, c));
+    return map;
+  }, [certifications]);
 
   if (!loading && items.length === 0) return null;
 
@@ -86,7 +116,7 @@ export default function PopExperience({
               </span>
             </h2>
             <p className="mt-3 max-w-xl text-sm sm:text-base font-medium text-[#101010]/70">
-              Roles, engineering ownership, and impact across organizations and projects.
+              Roles, engineering ownership, skills gained, and verified credentials.
             </p>
           </div>
 
@@ -130,6 +160,29 @@ export default function PopExperience({
                 const hasMore =
                   Boolean(item.detailedDescription && item.detailedDescription !== item.shortDescription) ||
                   Boolean(item.achievements && item.achievements.length > 0);
+
+                // Resolve linked Skills & Technologies IDs against the Central Skills System
+                const resolvedSkills = (item.skills || []).map((idOrName) => {
+                  const found = skillMap.get(idOrName);
+                  return found
+                    ? { id: found.id, title: found.title, icon: found.icon }
+                    : { id: idOrName, title: idOrName, icon: undefined };
+                });
+
+                const resolvedTechs = (item.technologies || []).map((idOrName) => {
+                  const found = skillMap.get(idOrName);
+                  return found
+                    ? { id: found.id, title: found.title, icon: found.icon }
+                    : { id: idOrName, title: idOrName, icon: undefined };
+                });
+
+                const relatedProject = item.relatedProjectId
+                  ? projectMap.get(item.relatedProjectId)
+                  : undefined;
+                const relatedCert = item.relatedCertificationId
+                  ? certMap.get(item.relatedCertificationId)
+                  : undefined;
+
                 const hoverShadow =
                   idx % 3 === 0
                     ? "hover:shadow-[9px_9px_0px_#2457FF]"
@@ -280,29 +333,60 @@ export default function PopExperience({
                           )}
                         </AnimatePresence>
 
-                        {/* Tech Chips */}
-                        {(item.technologies || []).length > 0 && (
-                          <div className="mt-5 flex flex-wrap gap-1.5">
-                            {item.technologies!.map((tech) => (
-                              <span
-                                key={tech}
-                                className="border border-[#101010] bg-[#F3F3F3] px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.14em]"
-                              >
-                                {tech}
-                              </span>
-                            ))}
+                        {/* Connected Skills Gained (Resolved from Central Skills System) */}
+                        {resolvedSkills.length > 0 && (
+                          <div className="mt-5">
+                            <p className="mb-2 text-[10px] font-black uppercase tracking-[0.2em] text-[#101010]/55">
+                              Skills Gained
+                            </p>
+                            <div className="flex flex-wrap gap-2">
+                              {resolvedSkills.map((sk) => (
+                                <Link
+                                  key={`skill-${sk.id}`}
+                                  href="/skills"
+                                  className="inline-flex items-center gap-2 border-2 border-[#101010] bg-[#FFD83D]/30 px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-[#101010] hover:bg-[#FFD83D] transition-colors"
+                                >
+                                  {sk.icon && (
+                                    <SkillIcon icon={sk.icon} title={sk.title} className="h-4 w-4 shrink-0" />
+                                  )}
+                                  <span>{sk.title}</span>
+                                </Link>
+                              ))}
+                            </div>
                           </div>
                         )}
 
-                        {/* Card Footer Actions */}
-                        {(hasMore || item.companyUrl || item.relatedProjectId) && (
+                        {/* Connected Technologies Used */}
+                        {resolvedTechs.length > 0 && (
+                          <div className="mt-4">
+                            <p className="mb-2 text-[10px] font-black uppercase tracking-[0.2em] text-[#101010]/55">
+                              Technologies Used
+                            </p>
+                            <div className="flex flex-wrap gap-1.5">
+                              {resolvedTechs.map((tech) => (
+                                <span
+                                  key={`tech-${tech.id}`}
+                                  className="inline-flex items-center gap-1.5 border border-[#101010] bg-[#F3F3F3] px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.14em]"
+                                >
+                                  {tech.icon && (
+                                    <SkillIcon icon={tech.icon} title={tech.title} className="h-3.5 w-3.5 shrink-0" />
+                                  )}
+                                  <span>{tech.title}</span>
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+
+                        {/* Card Footer Actions (Details, Linked Project, Linked Certification, Company) */}
+                        {(hasMore || item.companyUrl || item.relatedProjectId || item.relatedCertificationId) && (
                           <div className="mt-6 pt-4 border-t-2 border-[#101010]/15 flex flex-wrap items-center justify-between gap-3">
                             <div>
                               {hasMore && (
                                 <button
                                   type="button"
                                   onClick={() => toggleExpand(item.id)}
-                                  className="inline-flex items-center gap-1.5 border-2 border-[#101010] bg-[#F3F3F3] px-3.5 py-1.5 text-[10px] font-black uppercase tracking-[0.16em] hover:bg-[#FFD83D] transition-colors cursor-pointer"
+                                  className="inline-flex items-center gap-1.5 border-2 border-[#101010] bg-[#F3F3F3] px-3.5 py-2 text-[10px] font-black uppercase tracking-[0.16em] hover:bg-[#FFD83D] transition-colors cursor-pointer"
                                 >
                                   {isExpanded ? (
                                     <>
@@ -318,13 +402,22 @@ export default function PopExperience({
                             </div>
 
                             <div className="flex flex-wrap items-center gap-2">
+                              {item.relatedCertificationId && (
+                                <Link
+                                  href={`/certifications/${item.relatedCertificationId}`}
+                                  className="inline-flex items-center gap-1.5 border-2 border-[#101010] bg-[#FF3535] px-3.5 py-2 text-[10px] font-black uppercase tracking-[0.14em] text-[#FFFFFF] hover:bg-[#101010] transition-colors"
+                                >
+                                  <Award className="h-3.5 w-3.5 shrink-0" />
+                                  {relatedCert ? relatedCert.title : "View Certificate"}
+                                </Link>
+                              )}
                               {item.relatedProjectId && (
                                 <Link
                                   href={`/projects/${item.relatedProjectId}`}
-                                  className="inline-flex items-center gap-1.5 border-2 border-[#101010] bg-[#101010] px-3.5 py-1.5 text-[10px] font-black uppercase tracking-[0.16em] text-[#FFFFFF] hover:bg-[#2457FF] transition-colors"
+                                  className="inline-flex items-center gap-1.5 border-2 border-[#101010] bg-[#101010] px-3.5 py-2 text-[10px] font-black uppercase tracking-[0.14em] text-[#FFFFFF] hover:bg-[#2457FF] transition-colors"
                                 >
-                                  Related Project
-                                  <ArrowRight className="h-3.5 w-3.5" />
+                                  {relatedProject ? relatedProject.title : "Related Project"}
+                                  <ArrowRight className="h-3.5 w-3.5 shrink-0" />
                                 </Link>
                               )}
                               {item.companyUrl && (
@@ -332,7 +425,7 @@ export default function PopExperience({
                                   href={item.companyUrl}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-1 border-2 border-[#101010] bg-[#FFFFFF] px-3.5 py-1.5 text-[10px] font-black uppercase tracking-[0.16em] hover:bg-[#FFD83D] transition-colors"
+                                  className="inline-flex items-center gap-1 border-2 border-[#101010] bg-[#FFFFFF] px-3.5 py-2 text-[10px] font-black uppercase tracking-[0.16em] hover:bg-[#FFD83D] transition-colors"
                                 >
                                   Company <ArrowUpRight className="h-3.5 w-3.5" />
                                 </a>
