@@ -2,8 +2,8 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, ChevronDown, ChevronUp } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 import type { Skill } from "@/app/lib/types";
 import { prioritizeFeatured } from "@/app/lib/contentOrdering";
 import { usePortfolioContent } from "../PortfolioContentProvider";
@@ -24,7 +24,6 @@ export default function PopSkills({
 }: PopSkillsProps) {
   const [skills, setSkills] = useState<Skill[]>([]);
   const [loading, setLoading] = useState(true);
-  const [expanded, setExpanded] = useState(false);
 
   const { content } = usePortfolioContent();
   const siteCopy = getSiteCopy(content);
@@ -41,24 +40,11 @@ export default function PopSkills({
       .finally(() => setLoading(false));
   }, []);
 
-  // Split into Admin-selected featured (shown immediately) vs remaining (behind View More)
-  const { primarySkills, extraSkills } = useMemo(() => {
+  // Show Admin-selected featured skills on homepage (fallback to top 6 if none marked featured)
+  const primarySkills = useMemo(() => {
     const ordered = prioritizeFeatured(skills);
     const featured = ordered.filter((s) => Boolean(s.featured));
-
-    if (featured.length > 0) {
-      const featuredIds = new Set(featured.map((s) => s.id));
-      return {
-        primarySkills: featured,
-        extraSkills: ordered.filter((s) => !featuredIds.has(s.id)),
-      };
-    }
-
-    // Fallback when admin hasn't marked any skill as Featured yet
-    return {
-      primarySkills: ordered.slice(0, 6),
-      extraSkills: ordered.slice(6),
-    };
+    return featured.length > 0 ? featured : ordered.slice(0, 6);
   }, [skills]);
 
   return (
@@ -202,92 +188,6 @@ export default function PopSkills({
                 );
               })}
             </div>
-
-            {/* Expandable Secondary Skills (Behind View More) */}
-            <AnimatePresence initial={false}>
-              {expanded && extraSkills.length > 0 && (
-                <motion.div
-                  key="extra-skills-drawer"
-                  initial={reducedMotion ? false : { opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: "auto" }}
-                  exit={reducedMotion ? undefined : { opacity: 0, height: 0 }}
-                  transition={{ duration: 0.45, ease: POP_EASE.editorial }}
-                  className="overflow-hidden"
-                >
-                  <div className="mt-8 pt-8 border-t-2 border-dashed border-[#101010]/30">
-                    <div className="mb-5 text-[10px] font-black uppercase tracking-[0.22em] text-[#101010]/60">
-                      More Capabilities ({extraSkills.length})
-                    </div>
-                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-                      {extraSkills.map((skill, idx) => {
-                        const accent = getPopAccent(idx + primarySkills.length);
-                        const pct = Math.max(0, Math.min(100, Number(skill.proficiency) || 0));
-
-                        return (
-                          <motion.article
-                            key={skill.id}
-                            initial={reducedMotion ? false : { opacity: 0, y: 16 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{
-                              duration: 0.38,
-                              delay: Math.min(idx * 0.04, 0.25),
-                              ease: POP_EASE.editorial,
-                            }}
-                            className="flex flex-col justify-between border-2 border-[#101010] bg-[#FFFFFF] p-3.5 sm:p-4 pop-shadow-sm"
-                          >
-                            <div className="flex items-center justify-between gap-2 mb-3">
-                              <div
-                                className="flex h-9 w-9 items-center justify-center border-2 border-[#101010] bg-[#FFFFFF] p-1 shrink-0"
-                                style={{ boxShadow: `2px 2px 0px ${accent}` }}
-                              >
-                                <SkillIcon icon={skill.icon} title={skill.title} className="h-5 w-5" />
-                              </div>
-                              <span className="text-sm font-bold text-[#101010]">
-                                {pct}%
-                              </span>
-                            </div>
-
-                            <h3 className="text-sm sm:text-base font-bold uppercase tracking-[-0.015em] text-[#101010] leading-tight">
-                              {skill.title}
-                            </h3>
-
-                            <div className="mt-3 h-2 w-full border border-[#101010] bg-[#F3F3F3] overflow-hidden">
-                              <div
-                                className="h-full"
-                                style={{ width: `${pct}%`, backgroundColor: accent }}
-                              />
-                            </div>
-                          </motion.article>
-                        );
-                      })}
-                    </div>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-
-            {/* View More / Show Less Toggle Button */}
-            {extraSkills.length > 0 && (
-              <div className="mt-10 flex justify-center">
-                <button
-                  type="button"
-                  onClick={() => setExpanded((prev) => !prev)}
-                  className="inline-flex min-h-[48px] items-center gap-2.5 border-2 border-[#101010] bg-[#101010] px-7 py-3 text-xs font-black uppercase tracking-[0.2em] text-[#FFFFFF] pop-shadow-yellow hover:bg-[#2457FF] transition-colors cursor-pointer"
-                >
-                  {expanded ? (
-                    <>
-                      Show Less
-                      <ChevronUp className="h-4 w-4" />
-                    </>
-                  ) : (
-                    <>
-                      View More Skills (+{extraSkills.length})
-                      <ChevronDown className="h-4 w-4" />
-                    </>
-                  )}
-                </button>
-              </div>
-            )}
           </>
         )}
       </div>
