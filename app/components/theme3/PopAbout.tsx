@@ -235,27 +235,31 @@ export function PopAbout({
               </div>
 
               {/* Dossier Footer Actions */}
-              <div className="flex flex-wrap items-center gap-3 border-t-2 border-[#101010] bg-[#FFFFFF] p-4 sm:p-5">
+              <div
+                className={`grid gap-3 border-t-2 border-[#101010] bg-[#FFFFFF] p-4 sm:p-5 ${
+                  content?.resumeUrl ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-1"
+                }`}
+              >
                 {content?.resumeUrl && (
-                  <MagneticButton reducedMotion={reducedMotion} className="flex-1 min-w-[140px]">
+                  <MagneticButton reducedMotion={reducedMotion} strength={0.14} className="w-full !block">
                     <a
                       href={content.resumeUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex w-full min-h-[44px] items-center justify-center gap-2 border-2 border-[#101010] bg-[#101010] px-4 py-2.5 text-[11px] font-black uppercase tracking-[0.16em] text-[#FFFFFF] hover:bg-[#2457FF] transition-colors"
+                      className="inline-flex w-full min-h-[44px] items-center justify-center gap-2 border-2 border-[#101010] bg-[#101010] px-4 py-2.5 text-[11px] font-black uppercase tracking-[0.16em] text-[#FFFFFF] hover:bg-[#2457FF] transition-colors whitespace-nowrap"
                     >
-                      <FileText className="h-3.5 w-3.5" />
+                      <FileText className="h-3.5 w-3.5 shrink-0" />
                       Download CV
                     </a>
                   </MagneticButton>
                 )}
-                <MagneticButton reducedMotion={reducedMotion} className="flex-1 min-w-[140px]">
+                <MagneticButton reducedMotion={reducedMotion} strength={0.14} className="w-full !block">
                   <Link
                     href="/hire"
-                    className="inline-flex w-full min-h-[44px] items-center justify-center gap-1.5 border-2 border-[#101010] bg-[#FFD83D] px-4 py-2.5 text-[11px] font-black uppercase tracking-[0.16em] text-[#101010] hover:bg-[#FF3535] hover:text-[#FFFFFF] transition-colors"
+                    className="inline-flex w-full min-h-[44px] items-center justify-center gap-1.5 border-2 border-[#101010] bg-[#FFD83D] px-4 py-2.5 text-[11px] font-black uppercase tracking-[0.16em] text-[#101010] hover:bg-[#FF3535] hover:text-[#FFFFFF] transition-colors whitespace-nowrap"
                   >
                     Work With Me
-                    <ArrowUpRight className="h-3.5 w-3.5" />
+                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
                   </Link>
                 </MagneticButton>
               </div>
