@@ -105,7 +105,7 @@ export default function PopHero({ content, reducedMotion = false }: PopHeroProps
                 <span className="block whitespace-nowrap sm:whitespace-normal">{firstLine}</span>
               </MaskLineReveal>
               <div className="mt-1.5 sm:mt-2 flex flex-wrap items-baseline gap-x-4 max-w-full">
-                <span className="inline-block max-w-full bg-[#2457FF] px-2.5 sm:px-4 py-0.5 sm:py-1 text-[#FFFFFF] border-2 border-[#101010] pop-shadow-sm text-[clamp(1.9rem,9.2vw,3.8rem)] sm:text-inherit">
+                <span className="inline-block max-w-full bg-[#2457FF] px-2.5 sm:px-4 py-0.5 sm:py-1 !text-[#FFFFFF] border-2 border-[#101010] pop-shadow-sm text-[clamp(1.9rem,9.2vw,3.8rem)] sm:text-[1em]">
                   <PopTypewriterText
                     text={secondLine}
                     cursorColor="#FFD83D"
