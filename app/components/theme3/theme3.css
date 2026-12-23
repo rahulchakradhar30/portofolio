@@ -70,6 +70,26 @@
   box-shadow: 8px 8px 0px #ffd83d;
 }
 
+.popart-root a,
+.popart-root button {
+  touch-action: manipulation;
+}
+
+@media (max-width: 639px) {
+  .pop-shadow-md {
+    box-shadow: 5px 5px 0px #101010;
+  }
+  .pop-shadow-blue {
+    box-shadow: 5px 5px 0px #2457ff;
+  }
+  .pop-shadow-red {
+    box-shadow: 5px 5px 0px #ff3535;
+  }
+  .pop-shadow-yellow {
+    box-shadow: 5px 5px 0px #ffd83d;
+  }
+}
+
 /* Seamless GPU-composited marquee loops */
 @keyframes pop-marquee-left {
   0% {

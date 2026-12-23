@@ -36,7 +36,7 @@ export default function PopExperience({
   return (
     <section
       id="experience"
-      className="relative w-full bg-[#FFFFFF] py-20 md:py-28 border-b-2 border-[#101010]"
+      className="relative w-full bg-[#FFFFFF] py-14 sm:py-20 md:py-28 border-b-2 border-[#101010]"
     >
       <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-12">
         <SectionIndexRule

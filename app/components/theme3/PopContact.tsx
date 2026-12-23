@@ -84,12 +84,12 @@ export default function PopContact({
   };
 
   const inputCls =
-    "w-full border-2 border-[#101010] bg-[#FFFFFF] px-4 py-3 text-sm font-bold text-[#101010] placeholder:text-[#101010]/40 focus:outline-none focus:bg-[#FFD83D]/15 focus:shadow-[4px_4px_0px_#2457FF] transition-all";
+    "w-full border-2 border-[#101010] bg-[#FFFFFF] px-4 py-3 text-base sm:text-sm font-bold text-[#101010] placeholder:text-[#101010]/40 focus:outline-none focus:bg-[#FFD83D]/15 focus:shadow-[4px_4px_0px_#2457FF] transition-all";
 
   return (
     <section
       id="contact"
-      className="relative w-full bg-[#FFFFFF] py-20 md:py-28 border-b-2 border-[#101010]"
+      className="relative w-full bg-[#FFFFFF] py-14 sm:py-20 md:py-28 border-b-2 border-[#101010]"
     >
       <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-12">
         <SectionIndexRule

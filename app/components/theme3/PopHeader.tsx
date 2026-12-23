@@ -79,7 +79,7 @@ export default function PopHeader({
           style={reducedMotion ? { scaleX: 0 } : { scaleX }}
         />
 
-        <div className="mx-auto flex h-16 md:h-20 max-w-[1600px] items-center justify-end lg:justify-between px-4 sm:px-6 lg:px-12">
+        <div className="mx-auto flex h-14 sm:h-16 md:h-20 max-w-[1600px] items-center justify-end lg:justify-between px-4 sm:px-6 lg:px-12">
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-1 -ml-3.5" aria-label="Primary navigation">
             {navSections.map((sec) => {
@@ -132,7 +132,7 @@ export default function PopHeader({
               type="button"
               onClick={() => setMenuOpen((prev) => !prev)}
               aria-label={menuOpen ? "Close menu" : "Open menu"}
-              className="flex h-10 w-10 items-center justify-center border-2 border-[#101010] bg-[#FFFFFF] text-[#101010] hover:bg-[#FFD83D] transition-colors lg:hidden cursor-pointer"
+              className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center border-2 border-[#101010] bg-[#FFFFFF] text-[#101010] hover:bg-[#FFD83D] transition-colors lg:hidden cursor-pointer"
             >
               {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>

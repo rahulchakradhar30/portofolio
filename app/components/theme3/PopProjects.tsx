@@ -40,7 +40,7 @@ export default function PopProjects({
   return (
     <section
       id="projects"
-      className="relative w-full bg-[#FFFFFF] py-20 md:py-28 border-b-2 border-[#101010]"
+      className="relative w-full bg-[#FFFFFF] py-14 sm:py-20 md:py-28 border-b-2 border-[#101010]"
     >
       <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-12">
         <SectionIndexRule
@@ -190,7 +190,7 @@ export default function PopProjects({
                       </motion.div>
 
                       {/* Editorial Body */}
-                      <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
+                      <div className="flex flex-1 flex-col justify-between p-4 sm:p-7">
                         <div>
                           <Link href={`/projects/${project.id}`}>
                             <h3 className="text-2xl sm:text-3xl font-black uppercase leading-[1.02] tracking-[-0.03em] text-[#101010] group-hover:text-[#2457FF] transition-colors">

@@ -36,7 +36,7 @@ export default function PopSkills({
   return (
     <section
       id="skills"
-      className="relative w-full bg-[#F3F3F3] py-20 md:py-28 border-b-2 border-[#101010]"
+      className="relative w-full bg-[#F3F3F3] py-14 sm:py-20 md:py-28 border-b-2 border-[#101010]"
     >
       <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-12">
         <SectionIndexRule
@@ -72,7 +72,7 @@ export default function PopSkills({
         </div>
 
         {loading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
             {[0, 1, 2, 3].map((n) => (
               <div
                 key={n}
@@ -81,7 +81,7 @@ export default function PopSkills({
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
             {visible.map((skill, idx) => {
               const accent = getPopAccent(idx);
               const pct = Math.max(0, Math.min(100, Number(skill.proficiency) || 0));
@@ -98,7 +98,7 @@ export default function PopSkills({
                     ease: POP_EASE.editorial,
                   }}
                   whileHover={reducedMotion ? undefined : { y: -5 }}
-                  className="group flex flex-col justify-between border-2 border-[#101010] bg-[#FFFFFF] p-5 pop-shadow-sm"
+                  className="group flex flex-col justify-between border-2 border-[#101010] bg-[#FFFFFF] p-3.5 sm:p-5 pop-shadow-sm"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-3 mb-4">

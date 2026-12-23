@@ -61,9 +61,9 @@ export default function PopHero({ content, reducedMotion = false }: PopHeroProps
       <div className="popart-swiss-grid pointer-events-none absolute inset-0" />
 
       {/* Main Asymmetric Hero Canvas */}
-      <div className="relative z-10 mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-12 pt-10 pb-12 md:pt-14 md:pb-20 lg:pt-16">
+      <div className="relative z-10 mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-12 pt-6 pb-10 md:pt-14 md:pb-20 lg:pt-16">
         {/* Top Metadata Strip */}
-        <div className="mb-8 md:mb-12 flex flex-wrap items-center justify-between gap-4 border-b-2 border-[#101010] pb-4">
+        <div className="mb-6 md:mb-12 flex flex-wrap items-center justify-between gap-2.5 sm:gap-4 border-b-2 border-[#101010] pb-3.5 sm:pb-4">
           <div className="flex flex-wrap items-center gap-3">
             <span className="inline-flex items-center gap-2 border-2 border-[#101010] bg-[#FFD83D] px-3 py-1 text-[10px] sm:text-[11px] font-black uppercase tracking-[0.2em]">
               <Sparkles className="h-3.5 w-3.5" />
@@ -96,13 +96,13 @@ export default function PopHero({ content, reducedMotion = false }: PopHeroProps
 
             <h1
               id="hero-heading"
-              className="relative font-bold uppercase leading-[0.9] tracking-[-0.035em] text-[#101010] text-[clamp(2.9rem,8.4vw,8.4rem)]"
+              className="relative font-bold uppercase leading-[0.9] tracking-[-0.035em] text-[#101010] text-[clamp(2.2rem,10vw,8.4rem)] break-words"
             >
               <MaskLineReveal delay={0.08} reducedMotion={reducedMotion} immediate>
                 <span className="block">{firstLine}</span>
               </MaskLineReveal>
-              <div className="mt-1 sm:mt-2 flex flex-wrap items-baseline gap-x-4">
-                <span className="inline-block bg-[#2457FF] px-3 sm:px-4 py-1 text-[#FFFFFF] border-2 border-[#101010] pop-shadow-sm">
+              <div className="mt-1.5 sm:mt-2 flex flex-wrap items-baseline gap-x-4 max-w-full">
+                <span className="inline-block max-w-full bg-[#2457FF] px-2.5 sm:px-4 py-1 text-[#FFFFFF] border-2 border-[#101010] pop-shadow-sm">
                   <PopTypewriterText
                     text={secondLine}
                     cursorColor="#FFD83D"
@@ -116,7 +116,7 @@ export default function PopHero({ content, reducedMotion = false }: PopHeroProps
             </h1>
 
             {/* Editorial Subtitle + Action Cluster */}
-            <div className="mt-8 md:mt-12 grid grid-cols-1 sm:grid-cols-12 gap-6 items-end">
+            <div className="mt-7 md:mt-12 grid grid-cols-1 sm:grid-cols-12 gap-6 items-end">
               <div className="sm:col-span-7 border-l-4 border-[#FF3535] pl-4 sm:pl-5">
                 <MaskLineReveal delay={0.38} reducedMotion={reducedMotion} immediate>
                   <p className="text-base sm:text-lg md:text-xl font-bold leading-snug tracking-[-0.01em] text-[#101010]">
@@ -124,47 +124,47 @@ export default function PopHero({ content, reducedMotion = false }: PopHeroProps
                   </p>
                 </MaskLineReveal>
                 {content?.aboutText && (
-                  <p className="mt-3 text-sm leading-relaxed text-[#101010]/70 max-w-xl line-clamp-2">
+                  <p className="mt-2.5 sm:mt-3 text-sm leading-relaxed text-[#101010]/70 max-w-xl line-clamp-2">
                     {content.aboutText}
                   </p>
                 )}
               </div>
 
-              <div className="sm:col-span-5 flex flex-wrap gap-3 sm:justify-end">
-                <MagneticButton reducedMotion={reducedMotion}>
+              <div className="sm:col-span-5 grid grid-cols-2 sm:flex sm:flex-wrap gap-2.5 sm:gap-3 sm:justify-end">
+                <MagneticButton reducedMotion={reducedMotion} className="w-full sm:w-auto">
                   <a
                     href="#projects"
-                    className="inline-flex items-center gap-2 border-2 border-[#101010] bg-[#101010] px-6 py-3.5 text-xs font-black uppercase tracking-[0.18em] text-[#FFFFFF] pop-shadow-yellow hover:bg-[#FF3535] transition-colors"
+                    className="inline-flex w-full sm:w-auto min-h-[46px] items-center justify-center gap-1.5 sm:gap-2 border-2 border-[#101010] bg-[#101010] px-4 sm:px-6 py-3 text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] sm:tracking-[0.18em] text-[#FFFFFF] pop-shadow-yellow hover:bg-[#FF3535] transition-colors"
                   >
-                    Explore Work
-                    <ArrowDownRight className="h-4 w-4" />
+                    Explore
+                    <ArrowDownRight className="h-4 w-4 shrink-0" />
                   </a>
                 </MagneticButton>
-                <MagneticButton reducedMotion={reducedMotion}>
+                <MagneticButton reducedMotion={reducedMotion} className="w-full sm:w-auto">
                   <Link
                     href="/hire"
-                    className="inline-flex items-center gap-2 border-2 border-[#101010] bg-[#FFFFFF] px-5 py-3.5 text-xs font-black uppercase tracking-[0.18em] text-[#101010] pop-shadow-sm hover:bg-[#FFD83D] transition-colors"
+                    className="inline-flex w-full sm:w-auto min-h-[46px] items-center justify-center gap-1.5 sm:gap-2 border-2 border-[#101010] bg-[#FFFFFF] px-4 sm:px-5 py-3 text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] sm:tracking-[0.18em] text-[#101010] pop-shadow-sm hover:bg-[#FFD83D] transition-colors"
                   >
-                    Start Project
-                    <ArrowUpRight className="h-4 w-4" />
+                    Hire Me
+                    <ArrowUpRight className="h-4 w-4 shrink-0" />
                   </Link>
                 </MagneticButton>
               </div>
             </div>
 
             {/* Key Metrics Row */}
-            <div className="mt-10 md:mt-14 grid grid-cols-3 border-2 border-[#101010] bg-[#F3F3F3]">
+            <div className="mt-8 md:mt-14 grid grid-cols-3 border-2 border-[#101010] bg-[#F3F3F3]">
               {stats.map((stat, idx) => (
                 <div
                   key={`${stat.label}-${idx}`}
-                  className={`p-4 sm:p-5 ${
+                  className={`p-3 sm:p-5 ${
                     idx !== 0 ? "border-l-2 border-[#101010]" : ""
                   }`}
                 >
-                  <div className="text-2xl sm:text-3xl md:text-4xl font-black tracking-[-0.04em] text-[#101010]">
+                  <div className="text-xl sm:text-3xl md:text-4xl font-bold tracking-[-0.03em] text-[#101010]">
                     {stat.value}
                   </div>
-                  <div className="mt-1 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#101010]/65">
+                  <div className="mt-1 text-[9px] sm:text-[11px] font-bold uppercase tracking-[0.1em] sm:tracking-[0.16em] text-[#101010]/65 leading-tight">
                     {stat.label}
                   </div>
                 </div>
@@ -177,7 +177,7 @@ export default function PopHero({ content, reducedMotion = false }: PopHeroProps
             style={reducedMotion ? undefined : { y: portraitY }}
             className="lg:col-span-4 relative flex justify-center lg:justify-end"
           >
-            <div className="relative w-full max-w-[380px]">
+            <div className="relative w-full max-w-[300px] sm:max-w-[380px]">
               {/* Rotating Pop Art Starburst / Seal (scroll + ambient loop) */}
               <motion.div
                 style={reducedMotion ? undefined : { rotate: shapeRotate }}

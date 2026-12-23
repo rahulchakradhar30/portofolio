@@ -1234,6 +1234,82 @@ export default function ContentTab() {
             </button>
           </div>
 
+          {/* Final Closing Statement / Outro Section */}
+          <div className="rounded-xl border border-gray-200 bg-gray-50 p-5 space-y-4">
+            <div>
+              <h3 className="text-lg font-bold text-gray-900">Final Closing Statement / Outro</h3>
+              <p className="text-sm text-gray-600">
+                Customize the closing banner and call-to-action displayed at the bottom of the portfolio for all visitors.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-sm font-semibold text-gray-800 mb-1">
+                  Closing Badge Label
+                </label>
+                <input
+                  type="text"
+                  value={content?.closingBadge || ""}
+                  disabled={!editMode}
+                  onChange={(e) =>
+                    setContent({ ...(content as PortfolioContent), closingBadge: e.target.value })
+                  }
+                  placeholder="FIN. / CLOSING STATEMENT"
+                  className="w-full rounded-lg border-2 border-gray-300 bg-white px-3 py-2 text-black disabled:opacity-60"
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-semibold text-gray-800 mb-1">
+                  Closing CTA Button Text
+                </label>
+                <input
+                  type="text"
+                  value={content?.closingCtaLabel || ""}
+                  disabled={!editMode}
+                  onChange={(e) =>
+                    setContent({ ...(content as PortfolioContent), closingCtaLabel: e.target.value })
+                  }
+                  placeholder="Start a Conversation"
+                  className="w-full rounded-lg border-2 border-gray-300 bg-white px-3 py-2 text-black disabled:opacity-60"
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-semibold text-gray-800 mb-1">
+                  Main Closing Statement
+                </label>
+                <input
+                  type="text"
+                  value={content?.closingHeading || ""}
+                  disabled={!editMode}
+                  onChange={(e) =>
+                    setContent({ ...(content as PortfolioContent), closingHeading: e.target.value })
+                  }
+                  placeholder="MAKE IT"
+                  className="w-full rounded-lg border-2 border-gray-300 bg-white px-3 py-2 text-black disabled:opacity-60"
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-semibold text-gray-800 mb-1">
+                  Highlighted Closing Word (Typewriter)
+                </label>
+                <input
+                  type="text"
+                  value={content?.closingHighlight || ""}
+                  disabled={!editMode}
+                  onChange={(e) =>
+                    setContent({ ...(content as PortfolioContent), closingHighlight: e.target.value })
+                  }
+                  placeholder="UNFORGETTABLE."
+                  className="w-full rounded-lg border-2 border-gray-300 bg-white px-3 py-2 text-black disabled:opacity-60"
+                />
+              </div>
+            </div>
+          </div>
+
           {editMode && (
             <motion.button
               whileHover={{ scale: 1.02 }}

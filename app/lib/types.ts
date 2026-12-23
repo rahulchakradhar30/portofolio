@@ -188,6 +188,11 @@ export interface PortfolioContent {
   aboutBody2?: string;
   aboutTags?: string[];
   aboutFooter?: string;
+  // Final Closing Statement / Outro (Admin Controlled)
+  closingBadge?: string;
+  closingHeading?: string;
+  closingHighlight?: string;
+  closingCtaLabel?: string;
 }
 
 export type MotionBlurPreset = "off" | "subtle" | "cinematic" | "custom";

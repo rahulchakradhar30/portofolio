@@ -23,6 +23,12 @@ export default function PopOutroFooter({
 }: PopOutroFooterProps) {
   const year = new Date().getFullYear();
 
+  const closingBadge = content?.closingBadge?.trim() || "FIN. / CLOSING STATEMENT";
+  const closingHeading = content?.closingHeading?.trim() || "MAKE IT";
+  const closingHighlight = content?.closingHighlight?.trim() || "UNFORGETTABLE.";
+  const closingCtaLabel = content?.closingCtaLabel?.trim() || "Start a Conversation";
+  const displayBrand = brandName?.trim() || content?.heroTitle?.trim() || "Rahul Chakradhar";
+
   const socials = [
     { label: "GitHub", href: content?.github },
     { label: "LinkedIn", href: content?.linkedin },
@@ -48,7 +54,7 @@ export default function PopOutroFooter({
       </div>
 
       {/* Cinematic Outro Statement with Continuous Loops & Blur-to-Sharp Reveal */}
-      <div className="relative mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-12 pt-20 pb-16 md:pt-28 md:pb-24">
+      <div className="relative mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-12 pt-14 pb-12 sm:pt-20 sm:pb-16 md:pt-28 md:pb-24">
         <div
           aria-hidden="true"
           className="popart-halftone-red pointer-events-none absolute top-12 right-8 h-32 w-32 opacity-20 hidden md:block pop-float-y"
@@ -66,13 +72,13 @@ export default function PopOutroFooter({
           <div>
             <span className="inline-flex items-center gap-2 border-2 border-[#101010] bg-[#FF3535] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.22em] text-[#FFFFFF] mb-5">
               <span className="h-2 w-2 rounded-full bg-[#FFD83D] pop-pulse-scale" />
-              FIN. / CLOSING STATEMENT
+              {closingBadge}
             </span>
-            <h2 className="font-bold uppercase leading-[0.9] tracking-[-0.035em] text-[clamp(2.8rem,8vw,7.8rem)]">
-              <span>MAKE IT </span>
+            <h2 className="font-bold uppercase leading-[0.9] tracking-[-0.035em] text-[clamp(2.05rem,9vw,7.8rem)] break-words">
+              <span>{closingHeading} </span>
               <span className="text-[#2457FF]">
                 <PopTypewriterText
-                  text="UNFORGETTABLE."
+                  text={closingHighlight}
                   cursorColor="#FFD83D"
                   speedMs={62}
                   reducedMotion={reducedMotion}
@@ -87,7 +93,7 @@ export default function PopOutroFooter({
                 href="/hire"
                 className="inline-flex items-center gap-2 border-2 border-[#101010] bg-[#101010] px-7 py-4 text-xs font-black uppercase tracking-[0.2em] text-[#FFFFFF] pop-shadow-blue hover:bg-[#2457FF] transition-colors"
               >
-                Start a Conversation
+                {closingCtaLabel}
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
             </MagneticButton>
@@ -105,9 +111,9 @@ export default function PopOutroFooter({
         {/* Bottom Editorial Colophon */}
         <div className="mt-16 pt-8 border-t-2 border-[#101010] grid grid-cols-1 sm:grid-cols-3 gap-6 text-xs font-black uppercase tracking-[0.16em]">
           <div>
-            <p className="text-[#101010]">{brandName}</p>
+            <p className="text-[#101010]">{displayBrand}</p>
             <p className="mt-1 text-[10px] font-bold text-[#101010]/55">
-              © {year} — White Pop Art Edition
+              © {year} — {displayBrand}
             </p>
           </div>
 
