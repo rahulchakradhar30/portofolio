@@ -102,11 +102,11 @@ export default function PopHero({ content, reducedMotion = false }: PopHeroProps
         </div>
 
         {/* Asymmetric 12-Col Editorial Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-8 items-start">
-          {/* Left Typographic Monument (8 cols) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-8 items-start">
+          {/* Left Typographic Monument (8 cols) — scroll parallax locked to desktop only */}
           <motion.div
-            style={reducedMotion ? undefined : { y: titleY }}
-            className="lg:col-span-8 relative"
+            style={isDesktop && !reducedMotion ? { y: titleY } : undefined}
+            className="lg:col-span-8 relative z-20"
           >
             {/* Decorative halftone patch anchored behind top-left */}
             <div
@@ -169,12 +169,12 @@ export default function PopHero({ content, reducedMotion = false }: PopHeroProps
           {/* Right Graphic Art & Portrait Frame (4 cols) */}
           <motion.div
             style={isDesktop && !reducedMotion ? { y: portraitY } : undefined}
-            className="lg:col-span-4 relative flex justify-center lg:justify-end pt-3 sm:pt-0"
+            className="lg:col-span-4 relative z-10 flex justify-center lg:justify-end pt-4 sm:pt-0"
           >
             <div className="relative w-[58vw] max-w-[260px] sm:w-full sm:max-w-[380px]">
-              {/* Rotating Pop Art Starburst / Seal (scroll + ambient loop) */}
+              {/* Rotating Pop Art Starburst / Seal (scroll on desktop + ambient loop) */}
               <motion.div
-                style={reducedMotion ? undefined : { rotate: shapeRotate }}
+                style={isDesktop && !reducedMotion ? { rotate: shapeRotate } : undefined}
                 className="pointer-events-none flex absolute -top-5 -right-4 sm:-top-7 sm:-right-6 z-20 h-14 w-14 sm:h-20 sm:w-20 items-center justify-center rounded-full border-2 border-[#101010] bg-[#FF3535] text-[#FFFFFF] text-[7px] sm:text-[9px] font-bold uppercase tracking-[0.12em] sm:tracking-[0.14em] text-center leading-tight p-1.5 sm:p-2 pop-shadow-sm pop-spin-slow"
               >
                 AI + CODE
