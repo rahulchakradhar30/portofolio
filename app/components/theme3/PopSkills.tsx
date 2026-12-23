@@ -62,9 +62,9 @@ export default function PopSkills({
   return (
     <section
       id="skills"
-      className="relative w-full bg-[#F3F3F3]/75 py-14 sm:py-20 md:py-28 border-b-2 border-[#101010] overflow-x-clip"
+      className="relative w-full bg-[#F3F3F3]/75 py-10 sm:py-20 md:py-28 border-b-2 border-[#101010] overflow-x-clip"
     >
-      <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-12">
+      <div className="mx-auto max-w-[1600px] px-3 sm:px-6 lg:px-12">
         <SectionIndexRule
           index={sectionIndex}
           label="Skills & Expertise"
@@ -73,11 +73,11 @@ export default function PopSkills({
         />
 
         {/* Header Row */}
-        <div className="mb-10 md:mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+        <div className="mb-6 sm:mb-10 md:mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-6">
           <div>
             <h2
               id="skills-heading"
-              className="font-bold uppercase leading-[0.9] tracking-[-0.035em] text-[#101010] text-[clamp(2.2rem,5.2vw,4.8rem)]"
+              className="font-bold uppercase leading-[0.9] tracking-[-0.035em] text-[#101010] text-[clamp(1.65rem,7.2vw,2.6rem)] sm:text-[clamp(2.2rem,5.2vw,4.8rem)]"
             >
               <span>{headingLead} </span>
               {headingAccent && (
@@ -140,19 +140,19 @@ export default function PopSkills({
         </div>
       )}
 
-      <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-12">
+      <div className="mx-auto max-w-[1600px] px-3 sm:px-6 lg:px-12">
         {loading ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            <div className="md:col-span-2 h-56 border-2 border-[#101010] bg-[#FFFFFF] animate-pulse" />
-            <div className="h-56 border-2 border-[#101010] bg-[#FFFFFF] animate-pulse" />
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-5">
+            <div className="col-span-2 h-44 sm:h-56 border-2 border-[#101010] bg-[#FFFFFF] animate-pulse" />
+            <div className="h-44 sm:h-56 border-2 border-[#101010] bg-[#FFFFFF] animate-pulse" />
           </div>
         ) : skills.length === 0 ? (
-          <div className="border-2 border-[#101010] bg-[#FFFFFF] p-10 text-center text-sm font-black uppercase tracking-[0.18em] text-[#101010]/60">
+          <div className="border-2 border-[#101010] bg-[#FFFFFF] p-8 sm:p-10 text-center text-xs sm:text-sm font-black uppercase tracking-[0.18em] text-[#101010]/60">
             {siteCopy.skillsEmpty || "No skills published yet."}
           </div>
         ) : (
           /* Asymmetric Bento Grid — #1 Skill Spans 2 Columns with 3D Pointer Tilt */
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-6">
             {primarySkills.map((skill, idx) => {
               const isHeroSkill = idx === 0 && primarySkills.length >= 2;
               const accent = getPopAccent(idx);
@@ -167,7 +167,7 @@ export default function PopSkills({
               return (
                 <div
                   key={skill.id}
-                  className={isHeroSkill ? "sm:col-span-2 lg:col-span-2" : ""}
+                  className={isHeroSkill ? "col-span-2 lg:col-span-2" : "col-span-1"}
                 >
                   <PopTiltCard reducedMotion={reducedMotion} className="h-full">
                     <motion.article
@@ -179,7 +179,7 @@ export default function PopSkills({
                         delay: (idx % 3) * 0.08,
                         ease: POP_EASE.editorial,
                       }}
-                      className={`group flex h-full flex-col justify-between border-2 border-[#101010] p-5 sm:p-7 pop-shadow-sm transition-shadow duration-300 ${hoverShadow} ${
+                      className={`group flex h-full flex-col justify-between border-2 border-[#101010] p-3 sm:p-7 pop-shadow-sm transition-shadow duration-300 ${hoverShadow} ${
                         isHeroSkill ? "bg-[#FFFFFF] pop-shadow-blue" : "bg-[#FFFFFF]"
                       }`}
                     >

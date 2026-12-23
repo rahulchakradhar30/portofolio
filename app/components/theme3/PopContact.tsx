@@ -133,9 +133,9 @@ export default function PopContact({
   return (
     <section
       id="contact"
-      className="relative w-full bg-transparent py-14 sm:py-20 md:py-28 border-b-2 border-[#101010] overflow-x-clip"
+      className="relative w-full bg-transparent py-10 sm:py-20 md:py-28 border-b-2 border-[#101010] overflow-x-clip"
     >
-      <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-12">
+      <div className="mx-auto max-w-[1600px] px-3 sm:px-6 lg:px-12">
         <SectionIndexRule
           index={sectionIndex}
           label="Contact / Direct Line"
@@ -143,13 +143,13 @@ export default function PopContact({
           reducedMotion={reducedMotion}
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-12 items-start">
           {/* Left High-Trust Pitch Column */}
           <div className="lg:col-span-5 flex flex-col justify-between">
             <div>
               <h2
                 id="contact-heading"
-                className="font-bold uppercase leading-[0.88] tracking-[-0.035em] text-[#101010] text-[clamp(2.3rem,5.2vw,4.8rem)]"
+                className="font-bold uppercase leading-[0.88] tracking-[-0.035em] text-[#101010] text-[clamp(1.7rem,7.5vw,2.8rem)] sm:text-[clamp(2.3rem,5.2vw,4.8rem)]"
               >
                 <span>{headingLead} </span>
                 {headingAccent && (
@@ -302,8 +302,8 @@ export default function PopContact({
                 </span>
               </div>
 
-              <form onSubmit={handleSubmit} className="bg-[#F3F3F3] p-5 sm:p-8 space-y-4">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <form onSubmit={handleSubmit} className="bg-[#F3F3F3] p-3.5 sm:p-8 space-y-3 sm:space-y-4">
+                <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
                   <motion.div
                     initial={reducedMotion ? false : { opacity: 0, y: 12 }}
                     whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}

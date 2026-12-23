@@ -64,9 +64,9 @@ export function PopAbout({
   return (
     <section
       id="about"
-      className="relative w-full bg-transparent py-16 sm:py-24 md:py-32 border-b-2 border-[#101010] overflow-x-clip"
+      className="relative w-full bg-transparent py-10 sm:py-24 md:py-32 border-b-2 border-[#101010] overflow-x-clip"
     >
-      <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-12">
+      <div className="mx-auto max-w-[1600px] px-3 sm:px-6 lg:px-12">
         <SectionIndexRule
           index={sectionIndex}
           label="About / Manifesto"
@@ -106,9 +106,9 @@ export function PopAbout({
                 blur
                 delay={0.14}
                 reducedMotion={reducedMotion}
-                className="mt-8 sm:mt-10 border-l-4 border-[#2457FF] pl-5 sm:pl-7 max-w-2xl space-y-4"
+                className="mt-5 sm:mt-10 border-l-[3px] sm:border-l-4 border-[#2457FF] pl-3 sm:pl-7 max-w-2xl space-y-3 sm:space-y-4"
               >
-                <p className="text-base sm:text-xl font-bold leading-relaxed text-[#101010]">
+                <p className="text-[clamp(0.82rem,3.3vw,1.05rem)] sm:text-xl font-bold leading-relaxed text-[#101010]">
                   <PopTypewriterText
                     text={body1}
                     cursorColor="#FF3535"
@@ -248,8 +248,8 @@ export function PopAbout({
 
               {/* Dossier Footer Actions */}
               <div
-                className={`grid gap-3 border-t-2 border-[#101010] bg-[#FFFFFF] p-4 sm:p-5 ${
-                  content?.resumeUrl ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-1"
+                className={`grid gap-2 sm:gap-3 border-t-2 border-[#101010] bg-[#FFFFFF] p-3 sm:p-5 ${
+                  content?.resumeUrl ? "grid-cols-2" : "grid-cols-1"
                 }`}
               >
                 {content?.resumeUrl && (
@@ -305,9 +305,9 @@ export function PopRoadmap({
   return (
     <section
       id="roadmap"
-      className="relative w-full bg-[#F3F3F3]/75 py-14 sm:py-20 md:py-28 border-b-2 border-[#101010] overflow-x-clip"
+      className="relative w-full bg-[#F3F3F3]/75 py-10 sm:py-20 md:py-28 border-b-2 border-[#101010] overflow-x-clip"
     >
-      <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-12">
+      <div className="mx-auto max-w-[1600px] px-3 sm:px-6 lg:px-12">
         <SectionIndexRule
           index={sectionIndex}
           label="Academic Track"

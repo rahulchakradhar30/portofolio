@@ -61,9 +61,9 @@ export default function PopCertifications({
   return (
     <section
       id="certifications"
-      className="relative w-full bg-[#F3F3F3]/75 py-14 sm:py-20 md:py-28 border-b-2 border-[#101010] overflow-x-clip"
+      className="relative w-full bg-[#F3F3F3]/75 py-10 sm:py-20 md:py-28 border-b-2 border-[#101010] overflow-x-clip"
     >
-      <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-12">
+      <div className="mx-auto max-w-[1600px] px-3 sm:px-6 lg:px-12">
         <SectionIndexRule
           index={sectionIndex}
           label="Certifications & Recognition"
@@ -72,11 +72,11 @@ export default function PopCertifications({
         />
 
         {/* Header Row */}
-        <div className="mb-10 md:mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+        <div className="mb-6 sm:mb-10 md:mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-6">
           <div>
             <h2
               id="certifications-heading"
-              className="font-bold uppercase leading-[0.9] tracking-[-0.035em] text-[#101010] text-[clamp(2.2rem,5vw,4.5rem)]"
+              className="font-bold uppercase leading-[0.9] tracking-[-0.035em] text-[#101010] text-[clamp(1.6rem,7vw,2.6rem)] sm:text-[clamp(2.2rem,5vw,4.5rem)]"
             >
               <span>{headingLead} </span>
               {headingAccent && (
@@ -147,31 +147,31 @@ export default function PopCertifications({
         </div>
       )}
 
-      <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-12">
+      <div className="mx-auto max-w-[1600px] px-3 sm:px-6 lg:px-12">
         {loading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div className="sm:col-span-2 h-72 border-2 border-[#101010] bg-[#FFFFFF] animate-pulse" />
-            <div className="h-72 border-2 border-[#101010] bg-[#FFFFFF] animate-pulse" />
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
+            <div className="col-span-2 h-60 sm:h-72 border-2 border-[#101010] bg-[#FFFFFF] animate-pulse" />
+            <div className="h-60 sm:h-72 border-2 border-[#101010] bg-[#FFFFFF] animate-pulse" />
           </div>
         ) : primaryCerts.length === 0 ? (
-          <div className="border-2 border-[#101010] bg-[#FFFFFF] p-10 text-center text-sm font-black uppercase tracking-[0.18em] text-[#101010]/60">
+          <div className="border-2 border-[#101010] bg-[#FFFFFF] p-8 sm:p-10 text-center text-xs sm:text-sm font-black uppercase tracking-[0.18em] text-[#101010]/60">
             {siteCopy.certificationsEmpty || "No certifications published yet."}
           </div>
         ) : (
-          /* Balanced Asymmetric 3-Spotlight Bento Row (6 / 3 / 3) with 3D Pointer Tilt */
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6">
+          /* Balanced Asymmetric 3-Spotlight Bento Row (2-col magazine spread on mobile, 6/3/3 on desktop) */
+          <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-12 gap-3 sm:gap-6">
             {primaryCerts.map((cert, idx) => {
               const isHeroCert = idx === 0;
               const colSpan =
                 primaryCerts.length === 1
-                  ? "lg:col-span-12"
+                  ? "col-span-2 lg:col-span-12"
                   : primaryCerts.length === 2
                   ? idx === 0
-                    ? "lg:col-span-7"
-                    : "lg:col-span-5"
+                    ? "col-span-2 sm:col-span-1 lg:col-span-7"
+                    : "col-span-2 sm:col-span-1 lg:col-span-5"
                   : idx === 0
-                  ? "md:col-span-2 lg:col-span-6"
-                  : "lg:col-span-3";
+                  ? "col-span-2 md:col-span-2 lg:col-span-6"
+                  : "col-span-1 lg:col-span-3";
               const accent = getPopAccent(idx);
               const shadowClass =
                 idx % 3 === 0
@@ -248,19 +248,19 @@ export default function PopCertifications({
                         </div>
                       </Link>
 
-                      <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
+                      <div className="flex flex-1 flex-col justify-between p-3 sm:p-6">
                         <div>
-                          <div className="flex items-center justify-between gap-2 mb-2">
-                            <span className="text-[10px] font-black uppercase tracking-[0.18em] text-[#2457FF]">
+                          <div className="flex items-center justify-between gap-2 mb-1.5 sm:mb-2">
+                            <span className="text-[8px] sm:text-[10px] font-black uppercase tracking-[0.14em] sm:tracking-[0.18em] text-[#2457FF] truncate">
                               {cert.issuer}
                             </span>
-                            <span className="text-[10px] font-bold text-[#101010]/55">
+                            <span className="hidden sm:inline text-[10px] font-bold text-[#101010]/55 shrink-0">
                               {cert.issuedDate}
                             </span>
                           </div>
                           <h3
                             className={`font-bold uppercase leading-snug tracking-[-0.02em] text-[#101010] group-hover:text-[#2457FF] transition-colors ${
-                              isHeroCert ? "text-2xl sm:text-3xl" : "text-lg sm:text-xl"
+                              isHeroCert ? "text-lg sm:text-3xl" : "text-xs sm:text-xl"
                             }`}
                           >
                             {cert.title}

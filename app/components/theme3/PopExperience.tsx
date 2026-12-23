@@ -88,9 +88,9 @@ export default function PopExperience({
   return (
     <section
       id="experience"
-      className="relative w-full bg-transparent py-14 sm:py-20 md:py-28 border-b-2 border-[#101010] overflow-x-clip"
+      className="relative w-full bg-transparent py-10 sm:py-20 md:py-28 border-b-2 border-[#101010] overflow-x-clip"
     >
-      <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-12">
+      <div className="mx-auto max-w-[1600px] px-3 sm:px-6 lg:px-12">
         <SectionIndexRule
           index={sectionIndex}
           label="Experience / Career Log"
@@ -99,11 +99,11 @@ export default function PopExperience({
         />
 
         {/* Editorial Header */}
-        <div className="mb-10 md:mb-14 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+        <div className="mb-6 sm:mb-10 md:mb-14 flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-6">
           <div>
             <h2
               id="experience-heading"
-              className="font-bold uppercase leading-[0.9] tracking-[-0.035em] text-[#101010] text-[clamp(2.2rem,5.2vw,4.8rem)]"
+              className="font-bold uppercase leading-[0.9] tracking-[-0.035em] text-[#101010] text-[clamp(1.65rem,7.2vw,2.6rem)] sm:text-[clamp(2.2rem,5.2vw,4.8rem)]"
             >
               <span>CAREER </span>
               <span className="text-[#FF3535]">

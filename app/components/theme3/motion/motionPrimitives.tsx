@@ -346,11 +346,11 @@ export function SectionIndexRule({
   reducedMotion = false,
 }: SectionIndexRuleProps) {
   return (
-    <div className="mb-10 md:mb-14">
-      <div className="flex items-center justify-between gap-4 pb-3">
-        <div className="flex items-center gap-3">
+    <div className="mb-6 sm:mb-10 md:mb-14">
+      <div className="flex items-center justify-between gap-2 sm:gap-4 pb-2 sm:pb-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           <span
-            className="inline-flex h-7 items-center px-2.5 text-[11px] font-bold tracking-[0.16em] uppercase border-2 border-[#101010]"
+            className="inline-flex h-5 sm:h-7 items-center px-1.5 sm:px-2.5 text-[9px] sm:text-[11px] font-bold tracking-[0.14em] sm:tracking-[0.16em] uppercase border-[1.5px] sm:border-2 border-[#101010]"
             style={{
               backgroundColor: accent,
               color: accent === "#FFD83D" ? "#101010" : "#FFFFFF",
@@ -358,19 +358,19 @@ export function SectionIndexRule({
           >
             {index}
           </span>
-          <span className="text-[11px] md:text-xs font-bold uppercase tracking-[0.2em] text-[#101010]">
+          <span className="text-[9px] sm:text-[11px] md:text-xs font-bold uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#101010]">
             {label}
           </span>
           <span
             aria-hidden="true"
-            className="h-2 w-2 rounded-full pop-pulse-scale"
+            className="h-1.5 w-1.5 sm:h-2 sm:w-2 rounded-full pop-pulse-scale"
             style={{ backgroundColor: accent }}
           />
         </div>
-        <div className="hidden sm:flex items-center gap-2.5 text-[10px] font-bold uppercase tracking-[0.2em] text-[#101010]/55">
+        <div className="flex items-center gap-1.5 sm:gap-2.5 text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.2em] text-[#101010]/55">
           <span
             aria-hidden="true"
-            className="inline-block h-3 w-3 border-2 border-[#101010] pop-spin-slow"
+            className="inline-block h-2.5 w-2.5 sm:h-3 sm:w-3 border-[1.5px] sm:border-2 border-[#101010] pop-spin-slow"
             style={{ backgroundColor: accent === "#FFD83D" ? "#2457FF" : "#FFD83D" }}
           />
           <span>2026</span>

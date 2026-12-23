@@ -59,9 +59,9 @@ export default function PopProjects({
   return (
     <section
       id="projects"
-      className="relative w-full bg-transparent py-14 sm:py-20 md:py-28 border-b-2 border-[#101010] overflow-x-clip"
+      className="relative w-full bg-transparent py-10 sm:py-20 md:py-28 border-b-2 border-[#101010] overflow-x-clip"
     >
-      <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-12">
+      <div className="mx-auto max-w-[1600px] px-3 sm:px-6 lg:px-12">
         <SectionIndexRule
           index={sectionIndex}
           label="Selected Projects / Case Studies"
@@ -70,11 +70,11 @@ export default function PopProjects({
         />
 
         {/* Header Row */}
-        <div className="mb-10 md:mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div className="mb-6 sm:mb-10 md:mb-12 flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-6">
           <div>
             <h2
               id="projects-heading"
-              className="font-bold uppercase leading-[0.88] tracking-[-0.035em] text-[#101010] text-[clamp(2.4rem,5.8vw,5.4rem)]"
+              className="font-bold uppercase leading-[0.88] tracking-[-0.035em] text-[#101010] text-[clamp(1.7rem,7.5vw,2.8rem)] sm:text-[clamp(2.4rem,5.8vw,5.4rem)]"
             >
               <span>{headingLead} </span>
               {headingAccent && (
@@ -148,33 +148,33 @@ export default function PopProjects({
         </div>
       )}
 
-      <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-12">
+      <div className="mx-auto max-w-[1600px] px-3 sm:px-6 lg:px-12">
         {loading ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div className="md:col-span-2 h-96 border-2 border-[#101010] bg-[#F3F3F3] animate-pulse" />
-            <div className="h-96 border-2 border-[#101010] bg-[#F3F3F3] animate-pulse" />
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
+            <div className="col-span-2 h-72 sm:h-96 border-2 border-[#101010] bg-[#F3F3F3] animate-pulse" />
+            <div className="h-72 sm:h-96 border-2 border-[#101010] bg-[#F3F3F3] animate-pulse" />
           </div>
         ) : primaryProjects.length === 0 ? (
-          <div className="border-2 border-[#101010] bg-[#F3F3F3] p-12 text-center">
-            <p className="text-sm font-black uppercase tracking-[0.2em] text-[#101010]/60">
+          <div className="border-2 border-[#101010] bg-[#F3F3F3] p-8 sm:p-12 text-center">
+            <p className="text-xs sm:text-sm font-black uppercase tracking-[0.2em] text-[#101010]/60">
               {siteCopy.projectsEmpty || "No projects published yet."}
             </p>
           </div>
         ) : (
-          /* Balanced Asymmetric 3-Spotlight Bento Row (6 / 3 / 3) with 3D Pointer Tilt */
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6">
+          /* Balanced Asymmetric 3-Spotlight Bento Row (2-col magazine spread on mobile, 6/3/3 on desktop) */
+          <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-12 gap-3 sm:gap-6">
             {primaryProjects.map((project, idx) => {
               const isHeroProject = idx === 0;
               const colSpan =
                 primaryProjects.length === 1
-                  ? "lg:col-span-12"
+                  ? "col-span-2 lg:col-span-12"
                   : primaryProjects.length === 2
                   ? idx === 0
-                    ? "lg:col-span-7"
-                    : "lg:col-span-5"
+                    ? "col-span-2 sm:col-span-1 lg:col-span-7"
+                    : "col-span-2 sm:col-span-1 lg:col-span-5"
                   : idx === 0
-                  ? "md:col-span-2 lg:col-span-6"
-                  : "lg:col-span-3";
+                  ? "col-span-2 md:col-span-2 lg:col-span-6"
+                  : "col-span-1 lg:col-span-3";
               const accent = getPopAccent(idx);
               const shadowClass =
                 idx % 3 === 0
@@ -271,12 +271,12 @@ export default function PopProjects({
                       </motion.div>
 
                       {/* Editorial Body */}
-                      <div className="flex flex-1 flex-col justify-between p-4 sm:p-7">
+                      <div className="flex flex-1 flex-col justify-between p-3 sm:p-7">
                         <div>
                           <Link href={`/projects/${project.id}`}>
                             <h3
-                              className={`font-bold uppercase leading-[1.02] tracking-[-0.025em] text-[#101010] group-hover:text-[#2457FF] transition-colors ${
-                                isHeroProject ? "text-2xl sm:text-4xl" : "text-xl sm:text-2xl"
+                              className={`font-bold uppercase leading-[1.05] tracking-[-0.025em] text-[#101010] group-hover:text-[#2457FF] transition-colors ${
+                                isHeroProject ? "text-lg sm:text-4xl" : "text-sm sm:text-2xl"
                               }`}
                             >
                               {project.title}
