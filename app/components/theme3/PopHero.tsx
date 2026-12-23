@@ -4,7 +4,7 @@ import React, { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowDownRight, ArrowUpRight, MapPin, Sparkles } from "lucide-react";
+import { MapPin, Sparkles } from "lucide-react";
 import type { PortfolioContent } from "@/app/lib/types";
 import { getSiteCopy } from "@/app/lib/siteCopy";
 import { POP_EASE } from "./motion/transitions";
@@ -63,22 +63,30 @@ export default function PopHero({ content, reducedMotion = false }: PopHeroProps
     >
       {/* Main Asymmetric Hero Canvas */}
       <div className="relative z-10 w-full mx-auto max-w-[1600px] px-3 sm:px-6 lg:px-12 pt-5 pb-4 sm:pt-6 sm:pb-10 md:pt-14 md:pb-20 lg:pt-16 my-auto md:my-0">
-        {/* Top Metadata Strip — single compact horizontal row on mobile */}
-        <div className="mb-5 sm:mb-6 md:mb-12 flex flex-nowrap sm:flex-wrap items-center justify-between gap-1.5 sm:gap-4 border-b border-[#101010] sm:border-b-2 pb-2.5 sm:pb-4">
-          <div className="flex flex-nowrap sm:flex-wrap items-center gap-1.5 sm:gap-3 min-w-0">
-            <span className="inline-flex items-center gap-1 sm:gap-2 border border-[#101010] sm:border-2 bg-[#FFD83D] px-1.5 py-0.5 sm:px-3 sm:py-1 text-[clamp(6px,1.75vw,10px)] sm:text-[11px] font-black uppercase tracking-[0.06em] sm:tracking-[0.2em] whitespace-nowrap shrink-0">
+        {/* Top Metadata Strip — 2 clean rows on mobile so full location is never truncated; single row on sm:+ */}
+        <div className="mb-5 sm:mb-6 md:mb-12 flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2 sm:gap-4 border-b border-[#101010] sm:border-b-2 pb-2.5 sm:pb-4">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 sm:gap-3 min-w-0">
+            <span className="inline-flex w-fit items-center gap-1 sm:gap-2 border border-[#101010] sm:border-2 bg-[#FFD83D] px-2 py-0.5 sm:px-3 sm:py-1 text-[9px] sm:text-[11px] font-black uppercase tracking-[0.08em] sm:tracking-[0.2em] whitespace-nowrap shrink-0">
               <Sparkles className="h-2.5 w-2.5 sm:h-3.5 sm:w-3.5 shrink-0" />
               {tagline}
             </span>
-            <span className="inline-flex items-center gap-0.5 sm:gap-1.5 text-[clamp(6px,1.7vw,10px)] sm:text-[11px] font-bold uppercase tracking-[0.05em] sm:tracking-[0.16em] text-[#101010]/70 whitespace-nowrap truncate min-w-0">
-              <MapPin className="h-2.5 w-2.5 sm:h-3.5 sm:w-3.5 text-[#FF3535] shrink-0" />
-              <span className="truncate">{location}</span>
-            </span>
+            <div className="flex items-center justify-between sm:justify-start gap-2 w-full sm:w-auto min-w-0">
+              <span className="inline-flex items-center gap-1 sm:gap-1.5 text-[9px] sm:text-[11px] font-bold uppercase tracking-[0.08em] sm:tracking-[0.16em] text-[#101010]/75 whitespace-nowrap">
+                <MapPin className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-[#FF3535] shrink-0" />
+                <span>{location}</span>
+              </span>
+              {showAvailability && (
+                <div className="flex sm:hidden items-center gap-1.5 text-[8.5px] font-black uppercase tracking-[0.07em] text-[#101010] whitespace-nowrap shrink-0">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#2457FF] animate-pulse shrink-0" />
+                  {statusLabel}
+                </div>
+              )}
+            </div>
           </div>
 
           {showAvailability && (
-            <div className="flex items-center gap-1 sm:gap-2 text-[clamp(6px,1.7vw,10px)] sm:text-[11px] font-black uppercase tracking-[0.05em] sm:tracking-[0.2em] text-[#101010] whitespace-nowrap shrink-0">
-              <span className="h-1.5 w-1.5 sm:h-2.5 sm:w-2.5 rounded-full bg-[#2457FF] animate-pulse shrink-0" />
+            <div className="hidden sm:flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.2em] text-[#101010] whitespace-nowrap shrink-0">
+              <span className="h-2.5 w-2.5 rounded-full bg-[#2457FF] animate-pulse shrink-0" />
               {statusLabel}
             </div>
           )}
@@ -126,30 +134,23 @@ export default function PopHero({ content, reducedMotion = false }: PopHeroProps
                     {subtitle}
                   </p>
                 </MaskLineReveal>
-                {content?.aboutText && (
-                  <p className="mt-1.5 sm:mt-3 text-[clamp(0.58rem,2.2vw,0.8rem)] sm:text-sm leading-relaxed text-[#101010]/70 max-w-xl line-clamp-2">
-                    {content.aboutText}
-                  </p>
-                )}
               </div>
 
               <div className="col-span-5 sm:col-span-5 flex flex-col sm:flex-row sm:flex-wrap gap-1.5 sm:gap-3 items-stretch sm:justify-end">
                 <MagneticButton reducedMotion={reducedMotion} className="w-full sm:w-auto">
                   <a
                     href="#projects"
-                    className="inline-flex w-full sm:w-auto min-h-[32px] sm:min-h-[46px] items-center justify-center gap-1 sm:gap-2 border-[1.5px] sm:border-2 border-[#101010] bg-[#101010] px-2 sm:px-6 py-1.5 sm:py-3 text-[clamp(7px,1.95vw,10px)] sm:text-xs font-bold uppercase tracking-[0.06em] sm:tracking-[0.18em] text-[#FFFFFF] pop-shadow-yellow hover:bg-[#FF3535] transition-colors whitespace-nowrap"
+                    className="inline-flex w-full sm:w-auto min-h-[32px] sm:min-h-[46px] items-center justify-center border-[1.5px] sm:border-2 border-[#101010] bg-[#101010] px-3 sm:px-6 py-1.5 sm:py-3 text-[clamp(7px,1.95vw,10px)] sm:text-xs font-bold uppercase tracking-[0.06em] sm:tracking-[0.18em] text-[#FFFFFF] pop-shadow-yellow hover:bg-[#FF3535] transition-colors whitespace-nowrap"
                   >
                     {heroCta1}
-                    <ArrowDownRight className="h-3 w-3 sm:h-4 sm:w-4 shrink-0" />
                   </a>
                 </MagneticButton>
                 <MagneticButton reducedMotion={reducedMotion} className="w-full sm:w-auto">
                   <Link
                     href="/hire"
-                    className="inline-flex w-full sm:w-auto min-h-[32px] sm:min-h-[46px] items-center justify-center gap-1 sm:gap-2 border-[1.5px] sm:border-2 border-[#101010] bg-[#FFFFFF] px-2 sm:px-5 py-1.5 sm:py-3 text-[clamp(7px,1.95vw,10px)] sm:text-xs font-bold uppercase tracking-[0.06em] sm:tracking-[0.18em] text-[#101010] pop-shadow-sm hover:bg-[#FFD83D] transition-colors whitespace-nowrap"
+                    className="inline-flex w-full sm:w-auto min-h-[32px] sm:min-h-[46px] items-center justify-center border-[1.5px] sm:border-2 border-[#101010] bg-[#FFFFFF] px-3 sm:px-5 py-1.5 sm:py-3 text-[clamp(7px,1.95vw,10px)] sm:text-xs font-bold uppercase tracking-[0.06em] sm:tracking-[0.18em] text-[#101010] pop-shadow-sm hover:bg-[#FFD83D] transition-colors whitespace-nowrap"
                   >
                     {heroCta2}
-                    <ArrowUpRight className="h-3 w-3 sm:h-4 sm:w-4 shrink-0" />
                   </Link>
                 </MagneticButton>
               </div>

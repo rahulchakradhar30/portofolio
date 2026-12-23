@@ -242,20 +242,20 @@ html[data-theme-mode="popart"] .bg-\[\#eadbbf\]\/45 {
    ========================================================================== */
 
 :root {
-  --zg-y: 6px;
-  --zg-x: 3px;
-  --zg-rot: 0.65deg;
-  --zg-text-y: 3.5px;
-  --zg-btn-y: 3.5px;
+  --zg-y: 8px;
+  --zg-x: 4px;
+  --zg-rot: 0.85deg;
+  --zg-text-y: 5.5px;
+  --zg-btn-y: 5px;
 }
 
 @media (max-width: 767px) {
   :root {
-    --zg-y: 4px;
-    --zg-x: 2px;
-    --zg-rot: 0.42deg;
-    --zg-text-y: 2.2px;
-    --zg-btn-y: 2.5px;
+    --zg-y: 5.5px;
+    --zg-x: 2.5px;
+    --zg-rot: 0.55deg;
+    --zg-text-y: 3.5px;
+    --zg-btn-y: 3.5px;
   }
 }
 
@@ -293,19 +293,15 @@ html[data-theme-mode="popart"] .bg-\[\#eadbbf\]\/45 {
 @keyframes pop-zg-hero-frame {
   0%, 100% {
     translate: 0px 0px;
-    rotate: 0deg;
   }
   25% {
-    translate: 3px -7px;
-    rotate: 0.55deg;
+    translate: 0px -7px;
   }
   50% {
-    translate: -2px -2px;
-    rotate: -0.35deg;
+    translate: 2px -2px;
   }
   75% {
-    translate: -3px 5px;
-    rotate: -0.5deg;
+    translate: -2px 5px;
   }
 }
 
@@ -367,10 +363,12 @@ html[data-theme-mode="popart"] main .pop-shadow-md {
   will-change: translate, rotate;
 }
 
-/* Hero portrait & About dossier get signature unhurried orbital float */
+/* Hero portrait & About dossier get signature unhurried butter-smooth float */
 html[data-theme-mode="popart"] section#home .pop-shadow-blue,
 html[data-theme-mode="popart"] section#about .pop-shadow-blue {
-  animation: pop-zg-hero-frame 6.8s ease-in-out infinite;
+  animation: pop-zg-hero-frame 6.4s ease-in-out infinite;
+  will-change: translate;
+  backface-visibility: hidden;
 }
 
 /* Desynchronize neighboring cards using prime durations & negative delays */
@@ -443,10 +441,9 @@ html[data-theme-mode="popart"] main [class*="pop-shadow-sm"]:nth-of-type(2n):not
   animation-delay: -2.4s;
 }
 
-/* Living photography breathing inside framed previews (including Hero portrait!) */
+/* Living photography breathing inside framed previews (Hero portrait stays razor-sharp) */
 html[data-theme-mode="popart"] main article img,
-html[data-theme-mode="popart"] main section figure img,
-html[data-theme-mode="popart"] section#home .pop-shadow-blue img {
+html[data-theme-mode="popart"] main section figure img {
   animation: pop-zg-photo 8.5s ease-in-out infinite;
   will-change: scale;
 }
@@ -484,8 +481,242 @@ html[data-theme-mode="popart"] .pop-marquee-wrapper .pop-marquee-track-right {
   animation: pop-marquee-right var(--marquee-duration, 30s) linear infinite;
 }
 
+/* ==========================================================================
+   WHITE POP ART UNDERWATER BACKDROP (pure #FFFFFF canvas stays untouched)
+   ========================================================================== */
+
+@keyframes pop-fish-swim-right {
+  0% {
+    transform: translate3d(-130px, 0px, 0);
+  }
+  25% {
+    transform: translate3d(26vw, -14px, 0);
+  }
+  50% {
+    transform: translate3d(54vw, 8px, 0);
+  }
+  75% {
+    transform: translate3d(82vw, -10px, 0);
+  }
+  100% {
+    transform: translate3d(calc(100vw + 140px), 2px, 0);
+  }
+}
+
+@keyframes pop-fish-swim-left {
+  0% {
+    transform: translate3d(160px, 0px, 0);
+  }
+  25% {
+    transform: translate3d(-24vw, 12px, 0);
+  }
+  50% {
+    transform: translate3d(-52vw, -10px, 0);
+  }
+  75% {
+    transform: translate3d(-80vw, 10px, 0);
+  }
+  100% {
+    transform: translate3d(calc(-100vw - 180px), -4px, 0);
+  }
+}
+
+@keyframes pop-tail-waggle {
+  0%, 100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(8deg);
+  }
+}
+
+@keyframes pop-kelp-sway-a {
+  0%, 100% {
+    transform: rotate(-3.5deg) skewX(-2deg);
+  }
+  50% {
+    transform: rotate(4deg) skewX(2.5deg);
+  }
+}
+
+@keyframes pop-kelp-sway-b {
+  0%, 100% {
+    transform: rotate(3.2deg) skewX(2deg);
+  }
+  50% {
+    transform: rotate(-3.8deg) skewX(-2.2deg);
+  }
+}
+
+@keyframes pop-jelly-float {
+  0% {
+    transform: translate3d(0, 24px, 0) scaleY(1) rotate(-3deg);
+  }
+  25% {
+    transform: translate3d(-46px, -38px, 0) scaleY(0.9) rotate(4deg);
+  }
+  50% {
+    transform: translate3d(-110px, 12px, 0) scaleY(1.04) rotate(-2deg);
+  }
+  75% {
+    transform: translate3d(-52px, -46px, 0) scaleY(0.92) rotate(5deg);
+  }
+  100% {
+    transform: translate3d(0, 24px, 0) scaleY(1) rotate(-3deg);
+  }
+}
+
+@keyframes pop-octopus-glide {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-3deg);
+  }
+  30% {
+    transform: translate3d(52px, -18px, 0) rotate(3deg);
+  }
+  65% {
+    transform: translate3d(118px, 6px, 0) rotate(-4deg);
+  }
+}
+
+@keyframes pop-tentacle-wave {
+  0%, 100% {
+    transform: skewX(-4deg);
+  }
+  50% {
+    transform: skewX(5deg);
+  }
+}
+
+@keyframes pop-starfish-breathe {
+  0%, 100% {
+    transform: rotate(-6deg) scale(1);
+  }
+  50% {
+    transform: rotate(6deg) scale(1.06);
+  }
+}
+
+@keyframes pop-bubble-rise {
+  0% {
+    transform: translate3d(0, 18px, 0) scale(0.85);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.22;
+  }
+  30% {
+    transform: translate3d(14px, -30vh, 0) scale(0.95);
+  }
+  58% {
+    transform: translate3d(-12px, -64vh, 0) scale(1);
+  }
+  84% {
+    transform: translate3d(10px, -92vh, 0) scale(1.04);
+    opacity: 0.18;
+  }
+  96% {
+    transform: translate3d(-6px, -106vh, 0) scale(1.06);
+    opacity: 0.12;
+  }
+  100% {
+    transform: translate3d(-8px, -114vh, 0) scale(1.08);
+    opacity: 0;
+  }
+}
+
+.pop-ocean-bubble {
+  position: absolute;
+  bottom: 0;
+  border-radius: 9999px;
+  border-width: 1.5px;
+  border-style: solid;
+  animation: pop-bubble-rise 15s linear infinite;
+  will-change: transform, opacity;
+}
+
+.pop-fish-right {
+  animation: pop-fish-swim-right 32s linear infinite;
+  will-change: transform;
+}
+
+.pop-fish-left {
+  animation: pop-fish-swim-left 28s linear infinite;
+  will-change: transform;
+}
+
+.pop-tail-wag {
+  animation: pop-tail-waggle 1.05s ease-in-out infinite;
+}
+
+.pop-shark-tail {
+  animation: pop-tail-waggle 1.35s ease-in-out infinite;
+}
+
+/* Smooth subtle "fish-shy" dodge transition (uses relative offset — zero layout shift) */
+html[data-theme-mode="popart"] .pop-fish-shy {
+  position: relative;
+  transition:
+    left 560ms cubic-bezier(0.22, 1, 0.36, 1),
+    top 560ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pop-kelp-a {
+  transform-origin: bottom center;
+  animation: pop-kelp-sway-a 7.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.pop-kelp-b {
+  transform-origin: bottom center;
+  animation: pop-kelp-sway-b 9s ease-in-out infinite;
+  will-change: transform;
+}
+
+.pop-jelly {
+  animation: pop-jelly-float 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+.pop-octopus {
+  animation: pop-octopus-glide 20s ease-in-out infinite;
+  will-change: transform;
+}
+
+.pop-tentacles {
+  transform-origin: center top;
+  animation: pop-tentacle-wave 3.4s ease-in-out infinite;
+}
+
+.pop-starfish {
+  transform-origin: center center;
+  animation: pop-starfish-breathe 12s ease-in-out infinite;
+}
+
+.pop-starfish-slow {
+  transform-origin: center center;
+  animation: pop-starfish-breathe 15s ease-in-out infinite reverse;
+}
+
+/* Keep decorative spheres, badges, rings & boxes gently alive across the page */
+html[data-theme-mode="popart"] main [class*="rounded-full"][class*="border-"]:not(input),
+html[data-theme-mode="popart"] footer [class*="rounded-full"][class*="border-"],
+html[data-theme-mode="popart"] main [class*="popart-halftone"] {
+  animation: pop-zg-badge 6.6s ease-in-out infinite;
+}
+
 /* Respect accessibility reduced-motion preference */
 @media (prefers-reduced-motion: reduce) {
+  .pop-ocean-bubble,
+  .pop-fish-right,
+  .pop-fish-left,
+  .pop-tail-wag,
+  .pop-kelp-a,
+  .pop-kelp-b,
+  .pop-jelly,
+  .pop-octopus,
+  .pop-tentacles,
+  .pop-starfish,
+  .pop-starfish-slow,
   html[data-theme-mode="popart"] main article,
   html[data-theme-mode="popart"] main .paper-card,
   html[data-theme-mode="popart"] main .pop-shadow-blue,

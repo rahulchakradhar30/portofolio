@@ -81,7 +81,9 @@ export default function PopMobileDock({ sections = [] }: PopMobileDockProps) {
     restDelta: 0.001,
   });
 
-  const isEnabled = content?.mobileDockConfig?.enabled !== false;
+  // Hidden by default so the bottom ocean floor & content stay unobstructed.
+  // Admin can re-enable the bottom floating dock anytime from the dashboard.
+  const isEnabled = content?.mobileDockConfig?.enabled === true;
 
   const dockItems = useMemo(() => {
     const raw = content?.mobileDockConfig?.items;
@@ -142,11 +144,15 @@ export default function PopMobileDock({ sections = [] }: PopMobileDockProps) {
             />
             <motion.div
               key="dock-menu-sheet"
-              initial={{ y: "100%", opacity: 0 }}
+              initial={isEnabled ? { y: "100%", opacity: 0 } : { y: -24, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
-              exit={{ y: "100%", opacity: 0 }}
-              transition={{ duration: 0.36, ease: POP_EASE.kinetic }}
-              style={{ bottom: "calc(max(16px, env(safe-area-inset-bottom)) + 74px)" }}
+              exit={isEnabled ? { y: "100%", opacity: 0 } : { y: -24, opacity: 0 }}
+              transition={{ duration: 0.32, ease: POP_EASE.kinetic }}
+              style={
+                isEnabled
+                  ? { bottom: "calc(max(16px, env(safe-area-inset-bottom)) + 74px)" }
+                  : { top: "max(52px, calc(env(safe-area-inset-top) + 46px))" }
+              }
               className="fixed left-3 right-3 z-50 lg:hidden flex justify-center pointer-events-none"
             >
               <div className="pointer-events-auto w-full max-w-[420px] max-h-[68vh] overflow-y-auto border-2 border-[#101010] bg-[#FFFFFF] pop-shadow-blue">
@@ -217,24 +223,53 @@ export default function PopMobileDock({ sections = [] }: PopMobileDockProps) {
         )}
       </AnimatePresence>
 
-      {/* Floating Bottom Dock with Integrated Menu Button */}
-      <div
-        style={{ bottom: "max(10px, env(safe-area-inset-bottom))" }}
-        className="fixed left-3 right-3 z-50 lg:hidden pointer-events-none flex justify-center"
-      >
-        <nav
-          aria-label="Mobile navigation dock"
-          className="pointer-events-auto relative w-full max-w-[376px] border-2 border-[#101010] bg-[#FFFFFF] pop-shadow-md overflow-hidden"
+      {/* Minimal Frameless 3-Line Menu Trigger (Top-Right) when Bottom Dock is Hidden */}
+      {!isEnabled && (
+        <motion.button
+          type="button"
+          whileTap={{ scale: 0.88 }}
+          onClick={() => setMenuOpen((prev) => !prev)}
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={menuOpen}
+          style={{ top: "max(16px, env(safe-area-inset-top))" }}
+          className="fixed right-4 z-50 lg:hidden flex h-8 w-8 items-center justify-center bg-transparent border-0 p-0 text-[#101010] cursor-pointer"
         >
-          {/* Micro Scroll-Progress Hairline */}
-          <motion.div
-            className="h-[2.5px] w-full bg-[#2457FF] origin-left"
-            style={{ scaleX }}
-          />
+          {menuOpen ? (
+            <X className="h-6 w-6 text-[#FF3535]" strokeWidth={3.2} />
+          ) : (
+            <svg
+              width="24"
+              height="18"
+              viewBox="0 0 24 18"
+              fill="none"
+              aria-hidden="true"
+            >
+              <line x1="1" y1="2.5" x2="23" y2="2.5" stroke="#101010" strokeWidth="3.2" strokeLinecap="square" />
+              <line x1="1" y1="9" x2="23" y2="9" stroke="#101010" strokeWidth="3.2" strokeLinecap="square" />
+              <line x1="1" y1="15.5" x2="23" y2="15.5" stroke="#101010" strokeWidth="3.2" strokeLinecap="square" />
+            </svg>
+          )}
+        </motion.button>
+      )}
 
-          <div className="flex items-center justify-between gap-1 p-1">
-            {isEnabled &&
-              dockItems.map((item) => {
+      {/* Floating Bottom Dock (ONLY shown when enabled by Admin) */}
+      {isEnabled && (
+        <div
+          style={{ bottom: "max(14px, env(safe-area-inset-bottom))" }}
+          className="fixed left-3 right-3 z-50 lg:hidden pointer-events-none flex justify-center"
+        >
+          <nav
+            aria-label="Mobile navigation dock"
+            className="pointer-events-auto relative w-full max-w-[420px] border-2 border-[#101010] bg-[#FFFFFF] pop-shadow-md overflow-hidden"
+          >
+            {/* Micro Scroll-Progress Hairline */}
+            <motion.div
+              className="h-[3px] w-full bg-[#2457FF] origin-left"
+              style={{ scaleX }}
+            />
+
+            <div className="flex items-center justify-between gap-1 p-1.5">
+              {dockItems.map((item) => {
                 const meta = ITEM_META[item.id];
                 const Icon = meta.icon;
                 const isHighlight = Boolean(item.highlight);
@@ -262,8 +297,8 @@ export default function PopMobileDock({ sections = [] }: PopMobileDockProps) {
                 );
 
                 const itemClass = isHighlight
-                  ? "relative flex h-[44px] flex-[1.08] flex-col items-center justify-center gap-0.5 border-2 border-[#101010] bg-[#2457FF] text-[8.5px] font-black uppercase tracking-[0.09em] text-[#FFFFFF] active:bg-[#101010] transition-colors"
-                  : `relative flex h-[44px] flex-1 flex-col items-center justify-center gap-0.5 text-[8.5px] font-black uppercase tracking-[0.09em] transition-colors ${
+                  ? "relative flex h-[48px] flex-[1.08] flex-col items-center justify-center gap-0.5 border-2 border-[#101010] bg-[#2457FF] text-[9px] font-black uppercase tracking-[0.1em] text-[#FFFFFF] active:bg-[#101010] transition-colors"
+                  : `relative flex h-[48px] flex-1 flex-col items-center justify-center gap-0.5 text-[9px] font-black uppercase tracking-[0.1em] transition-colors ${
                       isActive ? "text-[#101010]" : "text-[#101010]/65"
                     }`;
 
@@ -293,25 +328,26 @@ export default function PopMobileDock({ sections = [] }: PopMobileDockProps) {
                 );
               })}
 
-            {/* Integrated Menu Toggle Button inside Bottom Dock */}
-            <motion.button
-              type="button"
-              whileTap={{ scale: 0.92 }}
-              onClick={() => setMenuOpen((prev) => !prev)}
-              aria-label={menuOpen ? "Close menu" : "Open menu"}
-              aria-expanded={menuOpen}
-              className={`relative flex h-[44px] flex-1 flex-col items-center justify-center gap-0.5 border-2 border-[#101010] text-[8.5px] font-black uppercase tracking-[0.09em] transition-colors cursor-pointer ${
-                menuOpen
-                  ? "bg-[#FF3535] text-[#FFFFFF]"
-                  : "bg-[#101010] text-[#FFFFFF] active:bg-[#2457FF]"
-              }`}
-            >
-              {menuOpen ? <X className="h-4 w-4" strokeWidth={2.5} /> : <Menu className="h-4 w-4" strokeWidth={2.5} />}
-              <span>{menuOpen ? "Close" : "Menu"}</span>
-            </motion.button>
-          </div>
-        </nav>
-      </div>
+              {/* Integrated Menu Toggle Button inside Bottom Dock */}
+              <motion.button
+                type="button"
+                whileTap={{ scale: 0.92 }}
+                onClick={() => setMenuOpen((prev) => !prev)}
+                aria-label={menuOpen ? "Close menu" : "Open menu"}
+                aria-expanded={menuOpen}
+                className={`relative flex h-[48px] flex-1 flex-col items-center justify-center gap-0.5 border-2 border-[#101010] text-[9px] font-black uppercase tracking-[0.1em] transition-colors cursor-pointer ${
+                  menuOpen
+                    ? "bg-[#FF3535] text-[#FFFFFF]"
+                    : "bg-[#101010] text-[#FFFFFF] active:bg-[#2457FF]"
+                }`}
+              >
+                {menuOpen ? <X className="h-4 w-4" strokeWidth={2.5} /> : <Menu className="h-4 w-4" strokeWidth={2.5} />}
+                <span>{menuOpen ? "Close" : "Menu"}</span>
+              </motion.button>
+            </div>
+          </nav>
+        </div>
+      )}
     </>
   );
 }

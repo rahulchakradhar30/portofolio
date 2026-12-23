@@ -305,7 +305,7 @@ export function PopRoadmap({
   return (
     <section
       id="roadmap"
-      className="relative w-full bg-[#F3F3F3]/75 py-8 pb-24 sm:py-20 md:py-28 border-b-2 border-[#101010] overflow-x-clip"
+      className="relative w-full bg-transparent py-8 pb-24 sm:py-20 md:py-28 border-b-2 border-[#101010] overflow-x-clip"
     >
       <div className="mx-auto w-full max-w-[1600px] px-2.5 sm:px-6 lg:px-12">
         <SectionIndexRule
@@ -315,8 +315,8 @@ export function PopRoadmap({
           reducedMotion={reducedMotion}
         />
 
-        {/* Paper Rocket & Animated Dashed Flight Path (- - - - >) — visible on BOTH mobile & desktop */}
-        <div className="relative mb-4 sm:mb-8">
+        {/* Paper Rocket & Animated Dashed Flight Path (- - - - >) — Tablet/Desktop only (mobile uses corner badges) */}
+        <div className="relative mb-4 sm:mb-8 hidden sm:block">
           <div className="relative h-11 sm:h-16 w-full flex items-center">
             {/* Base faint guide line */}
             <div className="absolute left-4 right-4 top-1/2 -translate-y-1/2 border-t-2 border-dashed border-[#101010]/20" />
@@ -419,18 +419,19 @@ export function PopRoadmap({
           </div>
         </div>
 
-        {/* Cards Grid — Horizontal 3-in-a-row on mobile too (matching PC/Laptop!) */}
-        <div className="relative">
+        {/* Cards Grid — Spacious Floating Diagonal Staircase on Mobile, 3-in-a-row on Tablet/Desktop */}
+        <div className="relative pt-2 sm:pt-0">
           <div
-            className={`grid ${
+            className={`flex flex-col gap-8 sm:grid ${
               items.length === 3
-                ? "grid-cols-3"
+                ? "sm:grid-cols-3"
                 : items.length === 2
-                ? "grid-cols-2"
-                : `grid-cols-2 ${gridColsClass}`
-            } gap-1.5 sm:gap-6`}
+                ? "sm:grid-cols-2"
+                : `sm:grid-cols-2 ${gridColsClass}`
+            } sm:gap-6`}
           >
             {items.map((item, idx) => {
+              const isLast = idx === items.length - 1;
               const metric = metrics.find(
                 (m) => m.roadmapItemId === item.id && m.enabled && m.value
               );
@@ -441,6 +442,19 @@ export function PopRoadmap({
                   : idx % 3 === 1
                   ? "hover:shadow-[8px_8px_0px_#FF3535]"
                   : "hover:shadow-[8px_8px_0px_#FFD83D]";
+
+              // Mobile-only diagonal stepping alignment (locked off on sm:/md:/lg:)
+              const stepPos = idx % 3;
+              const mobileStepClass =
+                items.length >= 3
+                  ? stepPos === 0
+                    ? "w-[82%] self-start sm:w-auto sm:self-auto"
+                    : stepPos === 1
+                    ? "w-[82%] self-center sm:w-auto sm:self-auto"
+                    : "w-[82%] self-end sm:w-auto sm:self-auto"
+                  : idx === 0
+                  ? "w-[85%] self-start sm:w-auto sm:self-auto"
+                  : "w-[85%] self-end sm:w-auto sm:self-auto";
 
               return (
                 <motion.article
@@ -459,12 +473,43 @@ export function PopRoadmap({
                     delay: 0.15 + idx * 0.22,
                     ease: POP_EASE.editorial,
                   }}
-                  className={`relative flex flex-col justify-between border-[1.5px] sm:border-2 border-[#101010] bg-[#FFFFFF] p-2 sm:p-7 pop-shadow-sm transition-all duration-300 hover:-translate-y-1 ${hoverShadow}`}
+                  className={`relative flex flex-col justify-between border-[1.5px] sm:border-2 border-[#101010] bg-[#FFFFFF] p-4 sm:p-7 pop-shadow-sm transition-all duration-300 hover:-translate-y-1 ${hoverShadow} ${mobileStepClass}`}
                 >
+                  {/* Mobile-only numbered circle pinned at top-left corner edge */}
+                  <span
+                    aria-hidden="true"
+                    className="sm:hidden absolute -top-3.5 -left-3 z-20 flex h-7 w-7 items-center justify-center rounded-full border-2 border-[#101010] text-[11px] font-black pop-shadow-sm"
+                    style={{
+                      backgroundColor: accent,
+                      color: getPopAccentText(accent),
+                    }}
+                  >
+                    {idx + 1}
+                  </span>
+
+                  {/* Mobile-only continuous journey arrow on the right corner of the last card */}
+                  {isLast && (
+                    <span
+                      aria-hidden="true"
+                      className="sm:hidden absolute -bottom-3 -right-2.5 z-20 flex h-7 w-7 items-center justify-center border-2 border-[#101010] bg-[#FFD83D] text-[#101010] pop-shadow-sm"
+                    >
+                      <svg
+                        viewBox="0 0 24 24"
+                        className="h-4 w-4"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.8"
+                        strokeLinecap="square"
+                      >
+                        <path d="M5 12h13" />
+                        <path d="M13 6l6 6-6 6" />
+                      </svg>
+                    </span>
+                  )}
                   <div>
-                    <div className="flex flex-wrap items-center justify-between gap-1 mb-2 sm:mb-5">
+                    <div className="flex flex-wrap items-center justify-between gap-1.5 mb-2.5 sm:mb-5">
                       <span
-                        className="inline-flex h-5 sm:h-8 items-center justify-center border border-[#101010] sm:border-2 px-1.5 sm:px-2.5 text-[9px] sm:text-xs font-black"
+                        className="inline-flex h-6 sm:h-8 items-center justify-center border border-[#101010] sm:border-2 px-2 sm:px-2.5 text-[10px] sm:text-xs font-black"
                         style={{
                           backgroundColor: accent,
                           color: getPopAccentText(accent),
@@ -472,39 +517,39 @@ export function PopRoadmap({
                       >
                         0{idx + 1}
                       </span>
-                      <span className="border border-[#101010]/25 bg-[#F3F3F3] px-1 sm:px-2.5 py-0.5 text-[7px] sm:text-[10px] font-black uppercase tracking-[0.06em] sm:tracking-[0.16em] text-[#101010]/70 truncate max-w-full">
+                      <span className="border border-[#101010]/25 bg-[#F3F3F3] px-2 sm:px-2.5 py-0.5 text-[9px] sm:text-[10px] font-black uppercase tracking-[0.1em] sm:tracking-[0.16em] text-[#101010]/70 whitespace-nowrap">
                         {item.period}
                       </span>
                     </div>
 
-                    <h3 className="text-[10px] sm:text-2xl font-bold uppercase leading-[1.08] tracking-[-0.02em] text-[#101010] break-words">
+                    <h3 className="text-xs sm:text-2xl font-bold uppercase leading-[1.12] tracking-[-0.02em] text-[#101010] break-words">
                       {item.stage}
                     </h3>
-                    <p className="mt-1 sm:mt-2 flex items-start gap-1 text-[8px] sm:text-xs font-extrabold text-[#2457FF] leading-tight">
-                      <GraduationCap className="h-2.5 w-2.5 sm:h-3.5 sm:w-3.5 shrink-0 mt-0.5" />
-                      <span className="line-clamp-2">{item.institution}</span>
+                    <p className="mt-1.5 sm:mt-2 flex items-start gap-1.5 text-[10px] sm:text-xs font-extrabold text-[#2457FF] leading-snug">
+                      <GraduationCap className="h-3.5 w-3.5 shrink-0 mt-0.5" />
+                      <span>{item.institution}</span>
                     </p>
-                    <p className="mt-1.5 sm:mt-4 text-[9px] sm:text-sm leading-snug sm:leading-relaxed text-[#101010]/75 line-clamp-4 sm:line-clamp-none">
+                    <p className="mt-2 sm:mt-4 text-[11px] sm:text-sm leading-relaxed text-[#101010]/75">
                       {item.description}
                     </p>
                   </div>
 
-                  <div className="mt-2.5 sm:mt-6 pt-2 sm:pt-4 border-t border-[#101010]/15 sm:border-t-2">
+                  <div className="mt-3 sm:mt-6 pt-2.5 sm:pt-4 border-t border-[#101010]/15 sm:border-t-2">
                     {metric ? (
-                      <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-0.5">
-                        <span className="text-[7px] sm:text-[10px] font-black uppercase tracking-[0.08em] sm:tracking-[0.18em] text-[#101010]/60 truncate">
+                      <div className="flex items-baseline justify-between gap-2">
+                        <span className="text-[9px] sm:text-[10px] font-black uppercase tracking-[0.12em] sm:tracking-[0.18em] text-[#101010]/60">
                           {metric.label}
                         </span>
-                        <span className="text-sm sm:text-2xl font-bold tracking-[-0.03em] text-[#101010]">
+                        <span className="text-base sm:text-2xl font-bold tracking-[-0.03em] text-[#101010]">
                           {metric.value}
                         </span>
                       </div>
                     ) : (
-                      <div className="flex flex-wrap gap-1">
-                        {(item.tags || []).slice(0, 2).map((t) => (
+                      <div className="flex flex-wrap gap-1.5">
+                        {(item.tags || []).slice(0, 3).map((t) => (
                           <span
                             key={t}
-                            className="border border-[#101010] bg-[#F3F3F3] px-1 sm:px-2 py-0.5 text-[7px] sm:text-[10px] font-bold uppercase tracking-[0.06em] sm:tracking-[0.12em] truncate max-w-full"
+                            className="border border-[#101010] bg-[#F3F3F3] px-2 py-0.5 text-[8px] sm:text-[10px] font-bold uppercase tracking-[0.08em] sm:tracking-[0.12em]"
                           >
                             {t}
                           </span>
