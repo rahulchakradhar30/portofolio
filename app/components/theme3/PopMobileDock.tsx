@@ -73,7 +73,16 @@ interface PopMobileDockProps {
 export default function PopMobileDock({ sections = [] }: PopMobileDockProps) {
   const { content } = usePortfolioContent();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [clickedItem, setClickedItem] = useState<string | null>(null);
   const [activeId, setActiveId] = useState<string>("home");
+
+  const handleMenuItemClick = (id: string) => {
+    setClickedItem(id);
+    window.setTimeout(() => {
+      setMenuOpen(false);
+      setClickedItem(null);
+    }, 180);
+  };
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 220,
@@ -166,37 +175,58 @@ export default function PopMobileDock({ sections = [] }: PopMobileDockProps) {
                     <span className="h-2 w-2 rounded-full bg-[#FFD83D] pop-pulse-scale" />
                     MENU / NAVIGATE
                   </span>
-                  <button
+                  <motion.button
                     type="button"
+                    whileHover={{ scale: 1.08 }}
+                    whileTap={{ scale: 0.86, rotate: 90 }}
+                    transition={{ type: "spring", stiffness: 450, damping: 22 }}
                     onClick={() => setMenuOpen(false)}
                     aria-label="Close menu"
                     className="flex h-7 w-7 items-center justify-center border border-[#FFFFFF]/40 text-[#FFFFFF] hover:bg-[#FF3535] transition-colors cursor-pointer"
                   >
                     <X className="h-4 w-4" />
-                  </button>
+                  </motion.button>
                 </div>
 
                 {/* Section Links */}
                 <div className="divide-y-2 divide-[#101010]/10 p-2">
                   {menuSections.map((sec, idx) => {
                     const href = SECTION_HASH_MAP[sec.id] || `#${sec.id}`;
+                    const isPressed = clickedItem === sec.id;
                     return (
                       <motion.a
                         key={sec.id}
                         href={href}
                         initial={{ opacity: 0, x: -12 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: idx * 0.035, duration: 0.25 }}
-                        onClick={() => setMenuOpen(false)}
-                        className="flex items-center justify-between px-3 py-3 text-sm font-black uppercase tracking-[0.08em] text-[#101010] active:bg-[#FFD83D] transition-colors"
+                        animate={{
+                          opacity: 1,
+                          x: isPressed ? 8 : 0,
+                          scale: isPressed ? 0.97 : 1,
+                          backgroundColor: isPressed ? "#FFD83D" : "rgba(255,255,255,0)",
+                        }}
+                        whileHover={{ x: 5, backgroundColor: "#FFD83D" }}
+                        whileTap={{ scale: 0.95, x: 8, backgroundColor: "#FFD83D" }}
+                        transition={{ delay: isPressed ? 0 : idx * 0.03, duration: 0.2 }}
+                        onClick={() => handleMenuItemClick(sec.id)}
+                        className="group flex items-center justify-between px-3 py-3 text-sm font-black uppercase tracking-[0.08em] text-[#101010] cursor-pointer"
                       >
                         <span className="flex items-center gap-3">
-                          <span className="text-[10px] font-black text-[#FF3535]">
+                          <span
+                            className={`text-[10px] font-black transition-transform duration-150 ${
+                              isPressed ? "text-[#101010] scale-125" : "text-[#FF3535]"
+                            }`}
+                          >
                             0{idx + 1}
                           </span>
                           <span>{sec.navLabel || sec.publicDisplayTitle}</span>
                         </span>
-                        <ArrowUpRight className="h-4 w-4 text-[#101010]/40" />
+                        <ArrowUpRight
+                          className={`h-4 w-4 transition-all duration-150 ${
+                            isPressed
+                              ? "text-[#101010] translate-x-1 -translate-y-0.5 scale-110"
+                              : "text-[#101010]/40 group-hover:text-[#101010] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                          }`}
+                        />
                       </motion.a>
                     );
                   })}
@@ -204,22 +234,38 @@ export default function PopMobileDock({ sections = [] }: PopMobileDockProps) {
 
                 {/* Quick Page Links */}
                 <div className="grid grid-cols-2 gap-2 border-t-2 border-[#101010] bg-[#F3F3F3] p-3">
-                  <Link
-                    href="/proof-mode"
-                    onClick={() => setMenuOpen(false)}
-                    className="flex min-h-[42px] items-center justify-center gap-1.5 border-2 border-[#101010] bg-[#FFFFFF] text-[10px] font-black uppercase tracking-[0.16em] text-[#101010] active:bg-[#FFD83D]"
+                  <motion.div
+                    whileHover={{ y: -2 }}
+                    whileTap={{ scale: 0.93, y: 1 }}
+                    transition={{ type: "spring", stiffness: 460, damping: 24 }}
                   >
-                    <Sparkles className="h-3.5 w-3.5" />
-                    Proof Mode
-                  </Link>
-                  <Link
-                    href="/hire"
-                    onClick={() => setMenuOpen(false)}
-                    className="flex min-h-[42px] items-center justify-center gap-1.5 border-2 border-[#101010] bg-[#2457FF] text-[10px] font-black uppercase tracking-[0.16em] text-[#FFFFFF] active:bg-[#101010]"
+                    <Link
+                      href="/proof-mode"
+                      onClick={() => handleMenuItemClick("proof")}
+                      className={`flex min-h-[42px] items-center justify-center gap-1.5 border-2 border-[#101010] text-[10px] font-black uppercase tracking-[0.16em] text-[#101010] transition-colors ${
+                        clickedItem === "proof" ? "bg-[#FFD83D]" : "bg-[#FFFFFF] hover:bg-[#FFD83D]"
+                      }`}
+                    >
+                      <Sparkles className="h-3.5 w-3.5" />
+                      Proof Mode
+                    </Link>
+                  </motion.div>
+                  <motion.div
+                    whileHover={{ y: -2 }}
+                    whileTap={{ scale: 0.93, y: 1 }}
+                    transition={{ type: "spring", stiffness: 460, damping: 24 }}
                   >
-                    Hire Me
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </Link>
+                    <Link
+                      href="/hire"
+                      onClick={() => handleMenuItemClick("hire")}
+                      className={`flex min-h-[42px] items-center justify-center gap-1.5 border-2 border-[#101010] text-[10px] font-black uppercase tracking-[0.16em] text-[#FFFFFF] transition-colors ${
+                        clickedItem === "hire" ? "bg-[#101010]" : "bg-[#2457FF] hover:bg-[#101010]"
+                      }`}
+                    >
+                      Hire Me
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </motion.div>
                 </div>
               </div>
             </motion.div>
