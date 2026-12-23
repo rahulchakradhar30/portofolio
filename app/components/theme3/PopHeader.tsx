@@ -72,16 +72,17 @@ export default function PopHeader({
 
   return (
     <>
-      <header className="sticky top-0 z-50 w-full bg-[#FFFFFF] border-b-2 border-[#101010]">
+      {/* Desktop Sticky Navbar (locked — untouched on Laptop/PC) */}
+      <header className="hidden lg:block sticky top-0 z-50 w-full bg-[#FFFFFF] border-b-2 border-[#101010]">
         {/* Top scroll progress indicator */}
         <motion.div
           className="h-[3px] w-full bg-[#2457FF] origin-left"
           style={reducedMotion ? { scaleX: 0 } : { scaleX }}
         />
 
-        <div className="mx-auto flex h-14 sm:h-16 md:h-20 max-w-[1600px] items-center justify-end lg:justify-between px-4 sm:px-6 lg:px-12">
+        <div className="mx-auto flex h-20 max-w-[1600px] items-center justify-between px-12">
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-1 -ml-3.5" aria-label="Primary navigation">
+          <nav className="flex items-center gap-1 -ml-3.5" aria-label="Primary navigation">
             {navSections.map((sec) => {
               const href = SECTION_HASH_MAP[sec.id] || `#${sec.id}`;
               const isActive = activeId === sec.id;
@@ -109,36 +110,35 @@ export default function PopHeader({
           </nav>
 
           {/* Right Actions */}
-          <div className="flex items-center gap-3">
-            <div className="hidden md:flex items-center gap-2">
-              <Link
-                href="/proof-mode"
-                className="border-2 border-[#101010] bg-[#F3F3F3] px-3.5 py-2 text-[11px] font-black uppercase tracking-[0.16em] text-[#101010] hover:bg-[#FFD83D] transition-colors"
-              >
-                Proof Mode
-              </Link>
-              <MagneticButton reducedMotion={reducedMotion} strength={0.2}>
-                <Link
-                  href="/hire"
-                  className="inline-flex items-center gap-1.5 border-2 border-[#101010] bg-[#101010] px-4 py-2 text-[11px] font-black uppercase tracking-[0.16em] text-[#FFFFFF] pop-shadow-sm hover:bg-[#2457FF] transition-colors"
-                >
-                  Hire Me
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </Link>
-              </MagneticButton>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setMenuOpen((prev) => !prev)}
-              aria-label={menuOpen ? "Close menu" : "Open menu"}
-              className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center border-2 border-[#101010] bg-[#FFFFFF] text-[#101010] hover:bg-[#FFD83D] transition-colors lg:hidden cursor-pointer"
+          <div className="flex items-center gap-2">
+            <Link
+              href="/proof-mode"
+              className="border-2 border-[#101010] bg-[#F3F3F3] px-3.5 py-2 text-[11px] font-black uppercase tracking-[0.16em] text-[#101010] hover:bg-[#FFD83D] transition-colors"
             >
-              {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-            </button>
+              Proof Mode
+            </Link>
+            <MagneticButton reducedMotion={reducedMotion} strength={0.2}>
+              <Link
+                href="/hire"
+                className="inline-flex items-center gap-1.5 border-2 border-[#101010] bg-[#101010] px-4 py-2 text-[11px] font-black uppercase tracking-[0.16em] text-[#FFFFFF] pop-shadow-sm hover:bg-[#2457FF] transition-colors"
+              >
+                Hire Me
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
+            </MagneticButton>
           </div>
         </div>
       </header>
+
+      {/* Mobile Floating 3-Line Menu Button Only (no top bar — bottom dock handles quick nav) */}
+      <button
+        type="button"
+        onClick={() => setMenuOpen((prev) => !prev)}
+        aria-label={menuOpen ? "Close menu" : "Open menu"}
+        className="fixed top-4 right-4 z-50 flex h-11 w-11 items-center justify-center border-2 border-[#101010] bg-[#FFFFFF] text-[#101010] pop-shadow-sm active:bg-[#FFD83D] transition-colors lg:hidden cursor-pointer"
+      >
+        {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+      </button>
 
       {/* Mobile Fullscreen Editorial Menu */}
       <AnimatePresence>
