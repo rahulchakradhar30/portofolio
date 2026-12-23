@@ -1,16 +1,25 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowUpRight, GraduationCap } from "lucide-react";
+import { ArrowUpRight, FileText, GraduationCap, MapPin } from "lucide-react";
 import type { PortfolioContent } from "@/app/lib/types";
 import { POP_EASE, POP_VIEWPORT } from "./motion/transitions";
 import {
+  MagneticButton,
+  PopCounter,
   PopReveal,
   PopTypewriterText,
   SectionIndexRule,
 } from "./motion/motionPrimitives";
 import { getPopAccent, getPopAccentText } from "./popArtTokens";
+
+function parseStat(raw: string): { num: number | null; suffix: string } {
+  const match = String(raw || "").trim().match(/^(\d+(?:\.\d+)?)(.*)$/);
+  if (!match) return { num: null, suffix: "" };
+  return { num: Math.round(parseFloat(match[1])), suffix: match[2] || "" };
+}
 
 interface PopAboutProps {
   content: PortfolioContent | null;
@@ -29,15 +38,31 @@ export function PopAbout({
     content?.aboutText ||
     "I design and engineer intelligent software products that merge rigorous full-stack architecture with expressive digital craft.";
   const body2 = content?.aboutBody2 || "";
+  const footerNote = content?.aboutFooter || "";
   const tags =
     content?.aboutTags && content.aboutTags.length > 0
       ? content.aboutTags
       : ["AI / ML", "Full Stack", "System Design", "Creative Tech", "Product UI"];
+  const stats =
+    content?.aboutStats && content.aboutStats.length > 0
+      ? content.aboutStats.slice(0, 4)
+      : [
+          { label: "Major Projects", value: "3+" },
+          { label: "Certifications", value: "5+" },
+          { label: "Websites Published", value: "2+" },
+          { label: "Success Rate", value: "90%" },
+        ];
+
+  const dossierRows = [
+    { label: "Focus", value: content?.heroSubtitle?.split("|")[0]?.trim() || "AI / ML Engineering" },
+    { label: "Base", value: content?.location || "Bengaluru, India" },
+    { label: "Status", value: "Open for Select Work", highlight: true },
+  ];
 
   return (
     <section
       id="about"
-      className="relative w-full bg-transparent py-14 sm:py-20 md:py-28 border-b-2 border-[#101010]"
+      className="relative w-full bg-transparent py-16 sm:py-24 md:py-32 border-b-2 border-[#101010] overflow-x-clip"
     >
       <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-12">
         <SectionIndexRule
@@ -48,77 +73,193 @@ export function PopAbout({
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          {/* Statement Headline */}
-          <div className="lg:col-span-7">
-            <h2
-              id="about-heading"
-              className="font-bold uppercase leading-[0.94] tracking-[-0.03em] text-[#101010] text-[clamp(2.2rem,5vw,4.6rem)]"
+          {/* Left Column: Pull-Quote Manifesto + Narrative + Interactive Tags */}
+          <div className="lg:col-span-7 relative">
+            {/* Oversized editorial quotation mark accent */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none select-none absolute -top-10 -left-3 sm:-top-14 sm:-left-6 font-bold leading-none text-[#FFD83D] text-[8rem] sm:text-[12rem] opacity-65 z-0"
             >
-              <PopTypewriterText
-                text={heading}
-                cursorColor="#2457FF"
-                speedMs={32}
-                startDelayMs={80}
-                reducedMotion={reducedMotion}
-              />
-            </h2>
+              &ldquo;
+            </span>
 
-            <div className="mt-8 flex flex-wrap gap-2.5">
-              {tags.map((tag, idx) => {
-                const bg = getPopAccent(idx);
-                return (
-                  <PopReveal
-                    key={`${tag}-${idx}`}
-                    delay={0.04 * idx}
-                    y={16}
-                    reducedMotion={reducedMotion}
-                  >
-                    <span
-                      className="inline-block border-2 border-[#101010] px-3.5 py-1.5 text-[11px] font-black uppercase tracking-[0.16em]"
-                      style={{ backgroundColor: bg, color: getPopAccentText(bg) }}
-                    >
-                      {tag}
-                    </span>
-                  </PopReveal>
-                );
-              })}
+            <div className="relative z-10">
+              <h2
+                id="about-heading"
+                className="font-bold uppercase leading-[0.93] tracking-[-0.03em] text-[#101010] text-[clamp(2rem,4.9vw,4.5rem)] break-words"
+              >
+                <PopTypewriterText
+                  text={heading}
+                  cursorColor="#2457FF"
+                  speedMs={28}
+                  startDelayMs={80}
+                  reducedMotion={reducedMotion}
+                />
+              </h2>
+
+              {/* Narrative Manifesto with Electric Blue vertical rule */}
+              <PopReveal
+                blur
+                delay={0.14}
+                reducedMotion={reducedMotion}
+                className="mt-8 sm:mt-10 border-l-4 border-[#2457FF] pl-5 sm:pl-7 max-w-2xl space-y-4"
+              >
+                <p className="text-base sm:text-xl font-bold leading-relaxed text-[#101010]">
+                  {body1}
+                </p>
+                {body2 && (
+                  <p className="text-sm sm:text-base leading-relaxed text-[#101010]/75">
+                    {body2}
+                  </p>
+                )}
+                {footerNote && (
+                  <p className="pt-2 text-xs sm:text-sm font-bold uppercase tracking-[0.14em] text-[#FF3535]">
+                    — {footerNote}
+                  </p>
+                )}
+              </PopReveal>
+
+              {/* Interactive Pop Art Identity Tags */}
+              <div className="mt-9 sm:mt-11">
+                <div className="mb-3 text-[10px] font-black uppercase tracking-[0.22em] text-[#101010]/55">
+                  Core Disciplines
+                </div>
+                <div className="flex flex-wrap gap-2.5 sm:gap-3">
+                  {tags.map((tag, idx) => {
+                    const bg = getPopAccent(idx);
+                    return (
+                      <motion.span
+                        key={`${tag}-${idx}`}
+                        initial={reducedMotion ? false : { opacity: 0, y: 14, rotate: idx % 2 === 0 ? -2 : 2 }}
+                        whileInView={reducedMotion ? undefined : { opacity: 1, y: 0, rotate: 0 }}
+                        viewport={POP_VIEWPORT}
+                        transition={{
+                          duration: 0.45,
+                          delay: 0.05 * idx,
+                          ease: POP_EASE.editorial,
+                        }}
+                        whileHover={reducedMotion ? undefined : { y: -3, x: -2 }}
+                        className="inline-flex items-center gap-2 border-2 border-[#101010] px-3.5 py-2 text-[11px] font-black uppercase tracking-[0.16em] pop-shadow-sm cursor-default"
+                        style={{ backgroundColor: bg, color: getPopAccentText(bg) }}
+                      >
+                        <span
+                          className="h-1.5 w-1.5 rounded-full"
+                          style={{
+                            backgroundColor: bg === "#FFD83D" ? "#101010" : "#FFD83D",
+                          }}
+                        />
+                        {tag}
+                      </motion.span>
+                    );
+                  })}
+                </div>
+              </div>
             </div>
           </div>
 
-          {/* Editorial Narrative Column */}
+          {/* Right Column: Sharp Editorial Dossier / Spec Sheet */}
           <div className="lg:col-span-5">
-            <PopReveal
-              blur
-              delay={0.12}
-              reducedMotion={reducedMotion}
-              className="border-2 border-[#101010] bg-[#F3F3F3] p-6 sm:p-8 pop-shadow-md"
+            <motion.div
+              initial={reducedMotion ? false : { opacity: 0, y: 32, rotate: 1 }}
+              whileInView={reducedMotion ? undefined : { opacity: 1, y: 0, rotate: 0 }}
+              viewport={POP_VIEWPORT}
+              transition={{ duration: 0.72, delay: 0.1, ease: POP_EASE.editorial }}
+              className="border-2 border-[#101010] bg-[#FFFFFF] pop-shadow-blue"
             >
-              <p className="text-base sm:text-lg font-bold leading-relaxed text-[#101010]">
-                {body1}
-              </p>
-              {body2 && (
-                <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#101010]/75">
-                  {body2}
-                </p>
-              )}
-
-              <div className="mt-8 pt-6 border-t-2 border-[#101010] flex flex-wrap items-center justify-between gap-4">
-                <span className="text-[11px] font-black uppercase tracking-[0.2em] text-[#101010]/65">
-                  {content?.location || "Bengaluru, India"}
+              {/* Dossier Top Strip */}
+              <div className="flex items-center justify-between border-b-2 border-[#101010] bg-[#101010] px-5 py-3 text-[#FFFFFF]">
+                <div className="flex items-center gap-2.5 text-[10px] font-black uppercase tracking-[0.22em]">
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#FF3535] pop-pulse-scale" />
+                  <span>DOSSIER / 01</span>
+                </div>
+                <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#FFD83D]">
+                  PROFILE SPEC
                 </span>
-                {content?.resumeUrl && (
-                  <a
-                    href={content.resumeUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 border-2 border-[#101010] bg-[#101010] px-4 py-2 text-[11px] font-black uppercase tracking-[0.16em] text-[#FFFFFF] hover:bg-[#2457FF] transition-colors"
-                  >
-                    Download CV
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
-                )}
               </div>
-            </PopReveal>
+
+              {/* Structured Metadata Rows */}
+              <div className="divide-y-2 divide-[#101010]">
+                {dossierRows.map((row) => (
+                  <div
+                    key={row.label}
+                    className="flex items-center justify-between gap-4 px-5 py-3.5 text-xs"
+                  >
+                    <span className="font-black uppercase tracking-[0.2em] text-[#101010]/55 shrink-0">
+                      {row.label}
+                    </span>
+                    <span
+                      className={`font-bold text-right flex items-center gap-1.5 ${
+                        row.highlight ? "text-[#2457FF]" : "text-[#101010]"
+                      }`}
+                    >
+                      {row.label === "Base" && <MapPin className="h-3.5 w-3.5 text-[#FF3535] shrink-0" />}
+                      {row.value}
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              {/* Live 2x2 Stats Grid */}
+              <div className="grid grid-cols-2 border-t-2 border-[#101010] bg-[#F3F3F3]">
+                {stats.map((stat, idx) => {
+                  const parsed = parseStat(stat.value);
+                  const borderClasses = [
+                    idx % 2 === 1 ? "border-l-2 border-[#101010]" : "",
+                    idx >= 2 ? "border-t-2 border-[#101010]" : "",
+                  ].join(" ");
+                  const accent = getPopAccent(idx);
+
+                  return (
+                    <div key={`${stat.label}-${idx}`} className={`p-4 sm:p-5 ${borderClasses}`}>
+                      <div
+                        className="mb-2 h-1.5 w-8 border border-[#101010]"
+                        style={{ backgroundColor: accent }}
+                      />
+                      <div className="text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#101010]">
+                        {parsed.num !== null ? (
+                          <PopCounter
+                            value={parsed.num}
+                            suffix={parsed.suffix}
+                            reducedMotion={reducedMotion}
+                          />
+                        ) : (
+                          stat.value
+                        )}
+                      </div>
+                      <div className="mt-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#101010]/65 leading-tight">
+                        {stat.label}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Dossier Footer Actions */}
+              <div className="flex flex-wrap items-center gap-3 border-t-2 border-[#101010] bg-[#FFFFFF] p-4 sm:p-5">
+                {content?.resumeUrl && (
+                  <MagneticButton reducedMotion={reducedMotion} className="flex-1 min-w-[140px]">
+                    <a
+                      href={content.resumeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex w-full min-h-[44px] items-center justify-center gap-2 border-2 border-[#101010] bg-[#101010] px-4 py-2.5 text-[11px] font-black uppercase tracking-[0.16em] text-[#FFFFFF] hover:bg-[#2457FF] transition-colors"
+                    >
+                      <FileText className="h-3.5 w-3.5" />
+                      Download CV
+                    </a>
+                  </MagneticButton>
+                )}
+                <MagneticButton reducedMotion={reducedMotion} className="flex-1 min-w-[140px]">
+                  <Link
+                    href="/hire"
+                    className="inline-flex w-full min-h-[44px] items-center justify-center gap-1.5 border-2 border-[#101010] bg-[#FFD83D] px-4 py-2.5 text-[11px] font-black uppercase tracking-[0.16em] text-[#101010] hover:bg-[#FF3535] hover:text-[#FFFFFF] transition-colors"
+                  >
+                    Work With Me
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </Link>
+                </MagneticButton>
+              </div>
+            </motion.div>
           </div>
         </div>
       </div>
