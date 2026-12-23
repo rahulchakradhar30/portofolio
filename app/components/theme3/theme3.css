@@ -3,9 +3,21 @@
 .popart-root {
   background-color: #ffffff;
   color: #101010;
+  font-family: var(--font-pop-body), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   font-feature-settings: "ss01" 1, "cv01" 1;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
+}
+
+.popart-root h1,
+.popart-root h2,
+.popart-root h3,
+.popart-root h4,
+.popart-root h5,
+.popart-root h6,
+.pop-display {
+  font-family: var(--font-pop-display), "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.03em;
 }
 
 .popart-root ::selection {
@@ -125,11 +137,45 @@
   will-change: transform;
 }
 
+@keyframes pop-drift-x {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(8px, 0, 0);
+  }
+}
+
+.pop-drift-x {
+  animation: pop-drift-x 4.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes pop-pulse-scale {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 0.72;
+  }
+}
+
+.pop-pulse-scale {
+  animation: pop-pulse-scale 2.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pop-marquee-track-left,
   .pop-marquee-track-right,
   .pop-spin-slow,
-  .pop-float-y {
+  .pop-float-y,
+  .pop-drift-x,
+  .pop-pulse-scale {
     animation: none !important;
   }
 }

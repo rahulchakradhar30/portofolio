@@ -6,11 +6,16 @@ import Image from "next/image";
 import { usePortfolioContent } from "./PortfolioContentProvider";
 import { useMotionPreferences } from "./MotionProvider";
 import { PRIMARY_NAME } from "@/app/lib/seoSchemas";
+import { getActiveThemeMode } from "@/app/lib/themeResolver";
+import PopIntro from "./theme3/PopIntro";
 import styles from "./IntroOverlay.module.css";
 
 export default function IntroOverlay({ children }: { children?: React.ReactNode }) {
   const { content, loading } = usePortfolioContent();
   const { reducedMotion } = useMotionPreferences();
+  const themeMode = getActiveThemeMode(content?.themeConfig);
+  const isPopArtIntro =
+    themeMode === "popart" || content?.animationConfig?.animationEngine === "popart";
   
   // 'ssr': Server-side or initial hydration, where we hide children to prevent layout flashes.
   // 'playing': Intro is active and playing.
@@ -106,6 +111,17 @@ export default function IntroOverlay({ children }: { children?: React.ReactNode 
   const hasLogoPhase = (content?.introEnableLogoAnimation !== false) && !!logoUrl;
 
   const renderIntroOverlay = () => {
+    if (isPopArtIntro) {
+      return (
+        <PopIntro
+          brandName={brandText}
+          subtitle={content?.introSubtitle || content?.heroSubtitle}
+          reducedMotion={reducedMotion}
+          alwaysShowOnMount={content?.introFirstLoadOnly === false}
+        />
+      );
+    }
+
     return (
       <AnimatePresence>
         {phase !== "exit" && phase !== "complete" && (

@@ -8,7 +8,6 @@ import { usePortfolioContent } from "../PortfolioContentProvider";
 import { useMotionPreferences } from "../MotionProvider";
 import SectionErrorBoundary from "../SectionErrorBoundary";
 import CustomSectionRenderer from "../blocks/CustomSectionRenderer";
-import PopIntro from "./PopIntro";
 import PopHeader from "./PopHeader";
 import PopHero from "./PopHero";
 import { PopAbout, PopRoadmap } from "./PopAbout";
@@ -159,12 +158,6 @@ export default function Theme3Renderer({ initialSections = [] }: Theme3RendererP
 
   return (
     <div className="popart-root min-h-screen w-full">
-      <PopIntro
-        brandName={brandName}
-        subtitle={content?.heroSubtitle}
-        reducedMotion={reducedMotion}
-      />
-
       <PopHeader
         brandName={brandName}
         sections={initialSections}

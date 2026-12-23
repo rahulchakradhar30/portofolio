@@ -47,19 +47,28 @@ export default function PopOutroFooter({
         />
       </div>
 
-      {/* Cinematic Outro Statement */}
+      {/* Cinematic Outro Statement with Continuous Loops & Blur-to-Sharp Reveal */}
       <div className="relative mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-12 pt-20 pb-16 md:pt-28 md:pb-24">
         <div
           aria-hidden="true"
-          className="popart-halftone-red pointer-events-none absolute top-12 right-8 h-32 w-32 opacity-20 hidden md:block"
+          className="popart-halftone-red pointer-events-none absolute top-12 right-8 h-32 w-32 opacity-20 hidden md:block pop-float-y"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none hidden lg:block absolute top-10 right-44 h-12 w-12 rounded-full border-2 border-[#101010] bg-[#2457FF] pop-spin-slow"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none hidden lg:block absolute bottom-28 left-8 h-5 w-16 border-2 border-[#101010] bg-[#FFD83D] pop-drift-x"
         />
 
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-10">
+        <div className="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-10">
           <div>
-            <span className="inline-block border-2 border-[#101010] bg-[#FF3535] px-3 py-1 text-[10px] font-black uppercase tracking-[0.22em] text-[#FFFFFF] mb-5">
+            <span className="inline-flex items-center gap-2 border-2 border-[#101010] bg-[#FF3535] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.22em] text-[#FFFFFF] mb-5">
+              <span className="h-2 w-2 rounded-full bg-[#FFD83D] pop-pulse-scale" />
               FIN. / CLOSING STATEMENT
             </span>
-            <h2 className="font-black uppercase leading-[0.86] tracking-[-0.045em] text-[clamp(2.8rem,8vw,8.2rem)]">
+            <h2 className="font-bold uppercase leading-[0.9] tracking-[-0.035em] text-[clamp(2.8rem,8vw,7.8rem)]">
               <MaskLineReveal reducedMotion={reducedMotion}>
                 <span>
                   MAKE IT <span className="text-[#2457FF]">UNFORGETTABLE.</span>

@@ -9,6 +9,7 @@ interface PopIntroProps {
   brandName: string;
   subtitle?: string;
   reducedMotion?: boolean;
+  alwaysShowOnMount?: boolean;
 }
 
 const SESSION_KEY = "popart_intro_seen_v1";
@@ -17,17 +18,20 @@ export default function PopIntro({
   brandName,
   subtitle = "AI / ML • FULL STACK • CREATIVE TECH",
   reducedMotion = false,
+  alwaysShowOnMount = false,
 }: PopIntroProps) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     if (reducedMotion) return;
-    try {
-      const seen = sessionStorage.getItem(SESSION_KEY);
-      if (seen === "1") return;
-      sessionStorage.setItem(SESSION_KEY, "1");
-    } catch {
-      // sessionStorage unavailable
+    if (!alwaysShowOnMount) {
+      try {
+        const seen = sessionStorage.getItem(SESSION_KEY);
+        if (seen === "1") return;
+        sessionStorage.setItem(SESSION_KEY, "1");
+      } catch {
+        // sessionStorage unavailable
+      }
     }
 
     setVisible(true);
@@ -36,7 +40,7 @@ export default function PopIntro({
     }, 2050);
 
     return () => window.clearTimeout(timer);
-  }, [reducedMotion]);
+  }, [reducedMotion, alwaysShowOnMount]);
 
   const displayName = (brandName || "RAHUL CHAKRADHAR").trim().toUpperCase();
   const shortParts = displayName.split(/\s+/);
@@ -109,7 +113,7 @@ export default function PopIntro({
               PORTFOLIO EXPERIENCE
             </motion.div>
 
-            <h2 className="font-black uppercase leading-[0.88] tracking-[-0.045em] text-[clamp(2.8rem,10vw,8.5rem)]">
+            <h2 className="font-bold uppercase leading-[0.9] tracking-[-0.035em] text-[clamp(2.8rem,10vw,8.2rem)]">
               <div className="block">
                 <SplitCharReveal text={line1} delay={0.18} stagger={0.025} immediate />
               </div>

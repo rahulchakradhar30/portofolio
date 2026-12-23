@@ -349,7 +349,7 @@ export function SectionIndexRule({
       <div className="flex items-center justify-between gap-4 pb-3">
         <div className="flex items-center gap-3">
           <span
-            className="inline-flex h-7 items-center px-2.5 text-[11px] font-black tracking-[0.18em] uppercase border-2 border-[#101010]"
+            className="inline-flex h-7 items-center px-2.5 text-[11px] font-bold tracking-[0.16em] uppercase border-2 border-[#101010]"
             style={{
               backgroundColor: accent,
               color: accent === "#FFD83D" ? "#101010" : "#FFFFFF",
@@ -357,13 +357,23 @@ export function SectionIndexRule({
           >
             {index}
           </span>
-          <span className="text-[11px] md:text-xs font-extrabold uppercase tracking-[0.22em] text-[#101010]">
+          <span className="text-[11px] md:text-xs font-bold uppercase tracking-[0.2em] text-[#101010]">
             {label}
           </span>
+          <span
+            aria-hidden="true"
+            className="h-2 w-2 rounded-full pop-pulse-scale"
+            style={{ backgroundColor: accent }}
+          />
         </div>
-        <span className="hidden sm:inline-block text-[10px] font-bold uppercase tracking-[0.2em] text-[#101010]/50">
-          ED. 2026 / WHITE POP ART
-        </span>
+        <div className="hidden sm:flex items-center gap-2.5 text-[10px] font-bold uppercase tracking-[0.2em] text-[#101010]/55">
+          <span
+            aria-hidden="true"
+            className="inline-block h-3 w-3 border-2 border-[#101010] pop-spin-slow"
+            style={{ backgroundColor: accent === "#FFD83D" ? "#2457FF" : "#FFD83D" }}
+          />
+          <span>2026</span>
+        </div>
       </div>
       {reducedMotion ? (
         <div className="h-[2px] w-full bg-[#101010]" />

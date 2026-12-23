@@ -96,7 +96,7 @@ export default function PopHero({ content, reducedMotion = false }: PopHeroProps
 
             <h1
               id="hero-heading"
-              className="relative font-black uppercase leading-[0.87] tracking-[-0.045em] text-[#101010] text-[clamp(2.9rem,8.4vw,8.6rem)]"
+              className="relative font-bold uppercase leading-[0.9] tracking-[-0.035em] text-[#101010] text-[clamp(2.9rem,8.4vw,8.4rem)]"
             >
               <MaskLineReveal delay={0.08} reducedMotion={reducedMotion} immediate>
                 <span className="block">{firstLine}</span>
@@ -177,21 +177,21 @@ export default function PopHero({ content, reducedMotion = false }: PopHeroProps
             className="lg:col-span-4 relative flex justify-center lg:justify-end"
           >
             <div className="relative w-full max-w-[380px]">
-              {/* Rotating Pop Art Starburst / Seal */}
+              {/* Rotating Pop Art Starburst / Seal (scroll + ambient loop) */}
               <motion.div
                 style={reducedMotion ? undefined : { rotate: shapeRotate }}
-                className="pointer-events-none hidden sm:flex absolute -top-7 -right-6 z-20 h-20 w-20 items-center justify-center rounded-full border-2 border-[#101010] bg-[#FF3535] text-[#FFFFFF] text-[9px] font-black uppercase tracking-[0.14em] text-center leading-tight p-2 pop-shadow-sm"
+                className="pointer-events-none hidden sm:flex absolute -top-7 -right-6 z-20 h-20 w-20 items-center justify-center rounded-full border-2 border-[#101010] bg-[#FF3535] text-[#FFFFFF] text-[9px] font-bold uppercase tracking-[0.14em] text-center leading-tight p-2 pop-shadow-sm pop-spin-slow"
               >
                 AI + CODE
                 <br />
                 2026
               </motion.div>
 
-              {/* Offset Yellow Graphic Block */}
+              {/* Offset Yellow Graphic Block with subtle floating loop */}
               <ParallaxLayer
                 speed={-18}
                 reducedMotion={reducedMotion}
-                className="pointer-events-none absolute -bottom-5 -left-5 z-0 h-28 w-28 bg-[#FFD83D] border-2 border-[#101010]"
+                className="pointer-events-none absolute -bottom-5 -left-5 z-0 h-28 w-28 bg-[#FFD83D] border-2 border-[#101010] pop-float-y"
               >
                 <div className="popart-halftone-black h-full w-full opacity-20" />
               </ParallaxLayer>

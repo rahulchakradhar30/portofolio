@@ -210,6 +210,47 @@ export default function AnimationsTab() {
             />
           </div>
 
+          {/* Animation Engine Selector (Animation 01 vs Animation 02) */}
+          <div className="paper-card p-4 md:p-5 border-2 border-[var(--accent)]/40 bg-[var(--surface-soft)]/50">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <p className="text-[11px] font-black uppercase tracking-wider text-[var(--accent)]">
+                  Motion Architecture
+                </p>
+                <p className="font-extrabold text-[var(--foreground)] mt-0.5">
+                  Select Animation System
+                </p>
+                <p className="text-xs text-[var(--foreground)]/65 mt-0.5 max-w-md">
+                  Switch between Animation 01 (Classic Motion) and Animation 02 (White Pop Art Cinematic Intro, Continuous Loops &amp; Outro Motion).
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2 bg-[var(--surface)] p-1.5 rounded-xl border border-[var(--border-thin)]">
+                <button
+                  type="button"
+                  onClick={() => setAnimConfig({ ...animConfig, animationEngine: "classic" })}
+                  className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                    (animConfig.animationEngine || "classic") === "classic"
+                      ? "bg-[var(--foreground)] text-[var(--background)] shadow-sm"
+                      : "text-[var(--foreground)]/70 hover:text-[var(--foreground)]"
+                  }`}
+                >
+                  ANIMATION 01 — CLASSIC
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setAnimConfig({ ...animConfig, animationEngine: "popart" })}
+                  className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                    animConfig.animationEngine === "popart"
+                      ? "bg-[#2457FF] text-white shadow-sm"
+                      : "text-[var(--foreground)]/70 hover:text-[var(--foreground)]"
+                  }`}
+                >
+                  ANIMATION 02 — POP ART MOTION
+                </button>
+              </div>
+            </div>
+          </div>
+
           {/* Scope Selector Tabs */}
           <div className="paper-card p-4">
             <div className="flex gap-2 border-b border-[var(--foreground)]/10 pb-3 mb-4">

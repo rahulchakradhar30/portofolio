@@ -306,6 +306,7 @@ export interface ComponentAnimationOverride extends Partial<BaseAnimationParams>
 
 export interface UnifiedAnimationConfig {
   enabled: boolean;
+  animationEngine?: "classic" | "popart";
   global: BaseAnimationParams;
   sections?: Record<string, SectionAnimationOverride>;
   components?: Record<string, ComponentAnimationOverride>;
