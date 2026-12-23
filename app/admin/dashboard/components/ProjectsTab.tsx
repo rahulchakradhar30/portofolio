@@ -8,6 +8,7 @@ import { adminAPI } from "@/app/lib/adminAPI";
 import { normalizeYouTubeUrl, normalizeYouTubeUrlList } from "@/app/lib/youtube";
 import type { Project } from "@/app/lib/types";
 import { LocalInput } from "@/app/components/LocalInput";
+import ImageCropModal from "./ImageCropModal";
 
 const parseUrlList = (input: string) => {
   const values = input
@@ -45,6 +46,7 @@ export default function ProjectsTab() {
     youtubeLinksText: "",
   });
   const [uploading, setUploading] = useState(false);
+  const [pendingCropFile, setPendingCropFile] = useState<File | null>(null);
 
   const resetProjectForm = useCallback(() => {
     setFormData({
@@ -186,17 +188,22 @@ export default function ProjectsTab() {
     setShowForm(true);
   };
 
-  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    setPendingCropFile(file);
+    e.target.value = '';
+  };
 
+  const uploadCroppedMainImage = async (file: File) => {
+    setPendingCropFile(null);
     setUploading(true);
     try {
       const res = await adminAPI.uploadToCloudinary(file);
       if (res.success) {
         const uploadedUrl = res.fileUrl || res.imageUrl;
-        setFormData({ ...formData, imageUrl: uploadedUrl });
-        alert('Image uploaded to Cloudinary successfully!');
+        setFormData((prev) => ({ ...prev, imageUrl: uploadedUrl }));
+        alert('Cropped image uploaded to Cloudinary successfully!');
       } else {
         alert('Failed to upload image');
       }
@@ -332,15 +339,17 @@ export default function ProjectsTab() {
               {uploading && <span className="text-sm text-gray-500">Uploading...</span>}
             </div>
             {formData.imageUrl && (
-              <div className="mt-2">
-                <Image 
-                  src={formData.imageUrl} 
-                  alt="Preview" 
-                  width={128}
-                  height={96}
-                  className="w-32 h-24 object-cover rounded-lg"
-                />
-                <p className="text-xs text-gray-500 mt-1">Image uploaded</p>
+              <div className="mt-3">
+                <div className="relative aspect-[16/10] w-full max-w-[280px] overflow-hidden border-2 border-[#101010] bg-[#F3F3F3]">
+                  <Image
+                    src={formData.imageUrl}
+                    alt="Preview"
+                    fill
+                    sizes="280px"
+                    className="object-cover"
+                  />
+                </div>
+                <p className="text-xs text-gray-500 mt-1">Cover preview (16:10 card ratio)</p>
               </div>
             )}
           </div>
@@ -512,6 +521,11 @@ export default function ProjectsTab() {
           ))
         )}
       </div>
+      <ImageCropModal
+        file={pendingCropFile}
+        onCancel={() => setPendingCropFile(null)}
+        onConfirm={uploadCroppedMainImage}
+      />
     </div>
   );
 }
