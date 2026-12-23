@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect } from "react";
-import { usePathname } from "next/navigation";
 import PaperBackground from "./PaperBackground";
 import { usePortfolioContent } from "./PortfolioContentProvider";
 import { getActiveThemeMode } from "@/app/lib/themeResolver";
@@ -10,23 +9,14 @@ import "./theme3/popart-global.css";
 
 export default function ThemeBackground() {
   const { content } = usePortfolioContent();
-  const pathname = usePathname();
-  const isAdmin = pathname?.startsWith("/admin") ?? false;
   const themeMode = getActiveThemeMode(content?.themeConfig);
 
   useEffect(() => {
     if (typeof document === "undefined") return;
-    if (isAdmin) {
-      delete document.documentElement.dataset.themeMode;
-      return;
-    }
     document.documentElement.dataset.themeMode = themeMode;
-    return () => {
-      // Keep synced on route changes via effect re-run
-    };
-  }, [themeMode, isAdmin]);
+  }, [themeMode]);
 
-  if (!isAdmin && themeMode === "popart") {
+  if (themeMode === "popart") {
     return (
       <>
         <div

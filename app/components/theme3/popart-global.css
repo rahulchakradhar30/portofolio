@@ -129,6 +129,64 @@ html[data-theme-mode="popart"] .bg-\[\#eadbbf\] {
   color: #101010 !important;
 }
 
+/* Admin Portal, Login & Dashboard White Pop Art alignment */
+html[data-theme-mode="popart"] aside {
+  background: #ffffff !important;
+  border-color: #101010 !important;
+}
+
+html[data-theme-mode="popart"] input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]),
+html[data-theme-mode="popart"] select,
+html[data-theme-mode="popart"] textarea {
+  border-radius: 0px !important;
+  border-color: #101010 !important;
+  background-color: #ffffff !important;
+  color: #101010 !important;
+}
+
+html[data-theme-mode="popart"] input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]):focus,
+html[data-theme-mode="popart"] select:focus,
+html[data-theme-mode="popart"] textarea:focus {
+  outline: none !important;
+  box-shadow: 4px 4px 0px #2457ff !important;
+}
+
+html[data-theme-mode="popart"] .bg-violet-600,
+html[data-theme-mode="popart"] .bg-indigo-600 {
+  background-color: #2457ff !important;
+  border-radius: 0px !important;
+  color: #ffffff !important;
+}
+
+html[data-theme-mode="popart"] .bg-green-600 {
+  background-color: #101010 !important;
+  border-radius: 0px !important;
+  border: 2px solid #101010 !important;
+  color: #ffffff !important;
+  box-shadow: 4px 4px 0px #ffd83d !important;
+}
+
+html[data-theme-mode="popart"] .bg-green-600:hover {
+  background-color: #2457ff !important;
+}
+
+html[data-theme-mode="popart"] .text-violet-700,
+html[data-theme-mode="popart"] .text-violet-600,
+html[data-theme-mode="popart"] .text-indigo-600 {
+  color: #2457ff !important;
+}
+
+html[data-theme-mode="popart"] .bg-violet-50,
+html[data-theme-mode="popart"] .bg-violet-100 {
+  background-color: #ffd83d !important;
+  color: #101010 !important;
+}
+
+html[data-theme-mode="popart"] .rounded-3xl,
+html[data-theme-mode="popart"] .rounded-2xl {
+  border-radius: 0px !important;
+}
+
 html[data-theme-mode="popart"] .bg-gradient-to-l.from-\[\#8d6b4e\],
 html[data-theme-mode="popart"] .bg-gradient-to-r.from-\[\#8d6b4e\] {
   background: #2457ff !important;

@@ -106,9 +106,7 @@ export function PortfolioContentProvider({
     try {
       const mode = getActiveThemeMode(activeContent.themeConfig);
       window.localStorage.setItem("portfolio_theme_mode", mode);
-      if (!window.location.pathname.startsWith("/admin")) {
-        document.documentElement.dataset.themeMode = mode;
-      }
+      document.documentElement.dataset.themeMode = mode;
     } catch {
       // ignore storage errors
     }

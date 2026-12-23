@@ -137,7 +137,7 @@ export default async function RootLayout({
       <head />
       <body className="min-h-full flex flex-col bg-[var(--background)] text-[var(--foreground)]">
         <Script id="theme-mode-init" strategy="beforeInteractive">
-          {`(function(){try{if(location.pathname.indexOf('/admin')===0){delete document.documentElement.dataset.themeMode;return;}var m=localStorage.getItem('portfolio_theme_mode');if(m==='popart'||m==='spatial'||m==='paper'){document.documentElement.dataset.themeMode=m;}}catch(e){}})();`}
+          {`(function(){try{var m=localStorage.getItem('portfolio_theme_mode');if(m==='popart'||m==='spatial'||m==='paper'){document.documentElement.dataset.themeMode=m;}}catch(e){}})();`}
         </Script>
         <script
           type="application/ld+json"
