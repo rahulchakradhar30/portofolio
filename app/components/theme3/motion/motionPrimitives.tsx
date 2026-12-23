@@ -397,13 +397,16 @@ interface PopTypewriterTextProps {
   cursorColor?: string;
   speedMs?: number;
   startDelayMs?: number;
+  repeatIntervalMs?: number;
+  reserveSpace?: boolean;
   reducedMotion?: boolean;
   immediate?: boolean;
 }
 
 /**
  * Scroll-triggered typewriter animation with a crisp Pop Art block cursor.
- * Starts typing when the element scrolls into view (or immediately on Hero).
+ * Supports optional repeatIntervalMs to replay gently while visible and
+ * reserveSpace to prevent layout shift while typing.
  */
 export function PopTypewriterText({
   text,
@@ -411,11 +414,13 @@ export function PopTypewriterText({
   cursorColor = "#FF3535",
   speedMs = 55,
   startDelayMs = 120,
+  repeatIntervalMs = 0,
+  reserveSpace = false,
   reducedMotion = false,
   immediate = false,
 }: PopTypewriterTextProps) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, amount: "some" });
+  const inView = useInView(ref, { once: repeatIntervalMs === 0, amount: "some" });
   const shouldStart = immediate || inView;
   const [displayedCount, setDisplayedCount] = useState(reducedMotion ? text.length : 0);
 
@@ -427,42 +432,77 @@ export function PopTypewriterText({
     if (!shouldStart) return;
 
     let intervalId: number | undefined;
-    const delayId = window.setTimeout(() => {
-      let current = 0;
-      intervalId = window.setInterval(() => {
-        current += 1;
-        setDisplayedCount(current);
-        if (current >= text.length && intervalId !== undefined) {
-          window.clearInterval(intervalId);
-        }
-      }, speedMs);
-    }, startDelayMs);
+    let delayId: number | undefined;
+    let repeatId: number | undefined;
+    let cancelled = false;
+
+    const runType = (delay: number) => {
+      if (cancelled) return;
+      if (intervalId !== undefined) window.clearInterval(intervalId);
+      setDisplayedCount(0);
+
+      delayId = window.setTimeout(() => {
+        if (cancelled) return;
+        let current = 0;
+        intervalId = window.setInterval(() => {
+          current += 1;
+          setDisplayedCount(current);
+          if (current >= text.length && intervalId !== undefined) {
+            window.clearInterval(intervalId);
+            intervalId = undefined;
+            if (repeatIntervalMs > 0 && !cancelled) {
+              repeatId = window.setTimeout(() => runType(120), repeatIntervalMs);
+            }
+          }
+        }, speedMs);
+      }, delay);
+    };
+
+    runType(startDelayMs);
 
     return () => {
-      window.clearTimeout(delayId);
+      cancelled = true;
+      if (delayId !== undefined) window.clearTimeout(delayId);
       if (intervalId !== undefined) window.clearInterval(intervalId);
+      if (repeatId !== undefined) window.clearTimeout(repeatId);
     };
-  }, [shouldStart, text, speedMs, startDelayMs, reducedMotion]);
+  }, [shouldStart, text, speedMs, startDelayMs, repeatIntervalMs, reducedMotion]);
 
   const visibleText = text.slice(0, displayedCount);
   const isDone = displayedCount >= text.length;
 
+  const cursorEl = !reducedMotion ? (
+    <motion.span
+      aria-hidden="true"
+      animate={{ opacity: [1, 1, 0, 0] }}
+      transition={{
+        duration: isDone ? 0.9 : 0.45,
+        repeat: Infinity,
+        times: [0, 0.49, 0.5, 1],
+      }}
+      className="ml-1 inline-block h-[0.78em] w-[0.14em] shrink-0 translate-y-[0.06em]"
+      style={{ backgroundColor: cursorColor }}
+    />
+  ) : null;
+
+  if (reserveSpace) {
+    return (
+      <span ref={ref} className={`relative inline-block w-full ${className}`} aria-label={text}>
+        <span aria-hidden="true" className="invisible select-none">
+          {text}
+        </span>
+        <span aria-hidden="true" className="absolute inset-0">
+          {visibleText || "\u200B"}
+          {cursorEl}
+        </span>
+      </span>
+    );
+  }
+
   return (
     <span ref={ref} className={`inline-flex items-baseline ${className}`} aria-label={text}>
       <span aria-hidden="true">{visibleText || "\u200B"}</span>
-      {!reducedMotion && (
-        <motion.span
-          aria-hidden="true"
-          animate={{ opacity: [1, 1, 0, 0] }}
-          transition={{
-            duration: isDone ? 0.9 : 0.45,
-            repeat: Infinity,
-            times: [0, 0.49, 0.5, 1],
-          }}
-          className="ml-1 inline-block h-[0.78em] w-[0.14em] shrink-0 translate-y-[0.04em]"
-          style={{ backgroundColor: cursorColor }}
-        />
-      )}
+      {cursorEl}
     </span>
   );
 }

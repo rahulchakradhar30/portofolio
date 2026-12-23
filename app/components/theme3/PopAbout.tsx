@@ -91,13 +91,15 @@ export function PopAbout({
                 <PopTypewriterText
                   text={heading}
                   cursorColor="#2457FF"
-                  speedMs={28}
+                  speedMs={34}
                   startDelayMs={80}
+                  repeatIntervalMs={11000}
+                  reserveSpace
                   reducedMotion={reducedMotion}
                 />
               </h2>
 
-              {/* Narrative Manifesto with Electric Blue vertical rule */}
+              {/* Narrative Manifesto with Electric Blue vertical rule & typing animation */}
               <PopReveal
                 blur
                 delay={0.14}
@@ -105,7 +107,15 @@ export function PopAbout({
                 className="mt-8 sm:mt-10 border-l-4 border-[#2457FF] pl-5 sm:pl-7 max-w-2xl space-y-4"
               >
                 <p className="text-base sm:text-xl font-bold leading-relaxed text-[#101010]">
-                  {body1}
+                  <PopTypewriterText
+                    text={body1}
+                    cursorColor="#FF3535"
+                    speedMs={16}
+                    startDelayMs={350}
+                    repeatIntervalMs={14000}
+                    reserveSpace
+                    reducedMotion={reducedMotion}
+                  />
                 </p>
                 {body2 && (
                   <p className="text-sm sm:text-base leading-relaxed text-[#101010]/75">
