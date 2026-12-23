@@ -74,7 +74,8 @@ export default function PopOceanBackdrop() {
         y: window.innerHeight * 0.35,
         vx: 1.2,
         vy: 0.2,
-        angle: 0,
+        pitch: 0,
+        facingLeft: false,
         phase: 0.2,
         offsetX: 46,
         offsetY: -22,
@@ -85,7 +86,8 @@ export default function PopOceanBackdrop() {
         y: window.innerHeight * 0.62,
         vx: -1.0,
         vy: -0.15,
-        angle: Math.PI,
+        pitch: 0,
+        facingLeft: true,
         phase: 2.1,
         offsetX: -52,
         offsetY: 28,
@@ -146,18 +148,18 @@ export default function PopOceanBackdrop() {
         f.x += f.vx;
         f.y += f.vy;
 
-        const speed = Math.hypot(f.vx, f.vy);
-        if (speed > 0.08) {
-          const targetAngle = Math.atan2(f.vy, f.vx);
-          let diff = targetAngle - f.angle;
-          while (diff > Math.PI) diff -= Math.PI * 2;
-          while (diff < -Math.PI) diff += Math.PI * 2;
-          f.angle += diff * 0.12;
-        }
+        // Keep fish ALWAYS upright (eyes & dorsal fin strictly on top):
+        // mirror horizontally with scaleX and apply a gentle clamped pitch tilt.
+        if (f.vx < -0.15) f.facingLeft = true;
+        else if (f.vx > 0.15) f.facingLeft = false;
 
-        const deg = (f.angle * 180) / Math.PI;
-        const scaleY = Math.abs(deg) > 90 ? -1 : 1;
-        el.style.transform = `translate3d(${(f.x - 28).toFixed(1)}px, ${(f.y - 14).toFixed(1)}px, 0) rotate(${deg.toFixed(1)}deg) scaleY(${scaleY})`;
+        const targetPitch = Math.max(
+          -22,
+          Math.min(22, (Math.atan2(f.vy, Math.abs(f.vx) + 0.4) * 180) / Math.PI)
+        );
+        f.pitch += (targetPitch - f.pitch) * 0.12;
+        const scaleX = f.facingLeft ? -1 : 1;
+        el.style.transform = `translate3d(${(f.x - 28).toFixed(1)}px, ${(f.y - 14).toFixed(1)}px, 0) scaleX(${scaleX}) rotate(${f.pitch.toFixed(1)}deg)`;
       });
 
       // Subtle fish-shy dodge on nearby boxes/buttons (~10fps check, smooth 560ms CSS transition)
