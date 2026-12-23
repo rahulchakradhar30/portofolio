@@ -18,22 +18,12 @@ interface PopOutroFooterProps {
 
 export default function PopOutroFooter({
   content,
-  brandName,
   reducedMotion = false,
 }: PopOutroFooterProps) {
-  const year = new Date().getFullYear();
-
   const closingBadge = content?.closingBadge?.trim() || "FIN. / CLOSING STATEMENT";
   const closingHeading = content?.closingHeading?.trim() || "MAKE IT";
   const closingHighlight = content?.closingHighlight?.trim() || "UNFORGETTABLE.";
   const closingCtaLabel = content?.closingCtaLabel?.trim() || "Start a Conversation";
-  const displayBrand = brandName?.trim() || content?.heroTitle?.trim() || "Rahul Chakradhar";
-
-  const socials = [
-    { label: "GitHub", href: content?.github },
-    { label: "LinkedIn", href: content?.linkedin },
-    { label: "Instagram", href: content?.instagram },
-  ].filter((s) => Boolean(s.href));
 
   return (
     <footer className="relative w-full bg-transparent text-[#101010] overflow-x-clip">
@@ -108,43 +98,27 @@ export default function PopOutroFooter({
           </div>
         </div>
 
-        {/* Bottom Editorial Colophon */}
-        <div className="mt-16 pt-8 border-t-2 border-[#101010] grid grid-cols-1 sm:grid-cols-3 gap-6 text-xs font-black uppercase tracking-[0.16em]">
-          <div>
-            <p className="text-[#101010]">{displayBrand}</p>
-            <p className="mt-1 text-[10px] font-bold text-[#101010]/55">
-              © {year} — {displayBrand}
-            </p>
-          </div>
-
-          <div className="flex flex-wrap gap-x-5 gap-y-2 sm:justify-center">
-            <Link href="/projects" className="hover:text-[#2457FF] transition-colors">
-              Projects
-            </Link>
-            <Link href="/skills" className="hover:text-[#2457FF] transition-colors">
-              Skills
-            </Link>
-            <Link href="/certifications" className="hover:text-[#2457FF] transition-colors">
-              Certifications
-            </Link>
-            <Link href="/proof-mode" className="hover:text-[#FF3535] transition-colors">
-              Proof Mode
-            </Link>
-          </div>
-
-          <div className="flex flex-wrap gap-x-4 gap-y-2 sm:justify-end">
-            {socials.map((s) => (
-              <a
-                key={s.label}
-                href={s.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline decoration-2 underline-offset-4 hover:text-[#FF3535] transition-colors"
-              >
-                {s.label}
-              </a>
-            ))}
-          </div>
+        {/* Minimal Footer Line */}
+        <div className="mt-16 pt-8 border-t-2 border-[#101010] text-center">
+          <p className="text-sm sm:text-base font-bold tracking-[-0.01em] text-[#101010]">
+            Made with{" "}
+            <span
+              role="img"
+              aria-label="love"
+              style={{ fontFamily: '"Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif' }}
+            >
+              ❤️
+            </span>{" "}
+            and{" "}
+            <span
+              role="img"
+              aria-label="coffee"
+              style={{ fontFamily: '"Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif' }}
+            >
+              ☕
+            </span>
+            !
+          </p>
         </div>
       </div>
     </footer>
