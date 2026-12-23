@@ -76,13 +76,24 @@ export default function PopCertifications({
               id="certifications-heading"
               className="font-bold uppercase leading-[0.9] tracking-[-0.035em] text-[#101010] text-[clamp(1.6rem,7vw,2.6rem)] sm:text-[clamp(2.2rem,5vw,4.5rem)]"
             >
-              <span>{headingLead} </span>
-              {headingAccent && (
-                <span className="text-[#2457FF]">
+              {headingAccent ? (
+                <>
+                  <span>{headingLead} </span>
+                  <span className="text-[#2457FF]">
+                    <PopTypewriterText
+                      text={headingAccent}
+                      cursorColor="#FF3535"
+                      speedMs={65}
+                      reducedMotion={reducedMotion}
+                    />
+                  </span>
+                </>
+              ) : (
+                <span className="text-[#101010]">
                   <PopTypewriterText
-                    text={headingAccent}
+                    text={headingLead}
                     cursorColor="#FF3535"
-                    speedMs={50}
+                    speedMs={65}
                     reducedMotion={reducedMotion}
                   />
                 </span>
