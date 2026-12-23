@@ -345,6 +345,11 @@ export function SectionIndexRule({
   accent = "#2457FF",
   reducedMotion = false,
 }: SectionIndexRuleProps) {
+  const numIdx = Math.max(1, parseInt(index, 10) || 1);
+  const depthMeters = numIdx * 120;
+  const ticks = 7;
+  const activeTick = Math.min(ticks - 1, numIdx - 1);
+
   return (
     <div className="mb-6 sm:mb-10 md:mb-14">
       <div className="flex items-center justify-between gap-2 sm:gap-4 pb-2 sm:pb-3">
@@ -367,13 +372,39 @@ export function SectionIndexRule({
             style={{ backgroundColor: accent }}
           />
         </div>
-        <div className="flex items-center gap-1.5 sm:gap-2.5 text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.2em] text-[#101010]/55">
-          <span
-            aria-hidden="true"
-            className="inline-block h-2.5 w-2.5 sm:h-3 sm:w-3 border-[1.5px] sm:border-2 border-[#101010] pop-spin-slow"
-            style={{ backgroundColor: accent === "#FFD83D" ? "#2457FF" : "#FFD83D" }}
-          />
-          <span>2026</span>
+        {/* Nautical Ocean Depth Scale */}
+        <div
+          aria-label={`Ocean depth ${depthMeters} meters`}
+          className="flex items-center gap-2 sm:gap-3 shrink-0"
+        >
+          <div className="flex items-end gap-[3px] sm:gap-[4px]" aria-hidden="true">
+            {Array.from({ length: ticks }).map((_, i) => {
+              const isActive = i === activeTick;
+              const isPassed = i < activeTick;
+              const hClass =
+                isActive
+                  ? "h-3.5 sm:h-4 w-[2.5px] sm:w-[3px]"
+                  : i % 2 === 0
+                  ? "h-2.5 sm:h-3 w-[1.5px]"
+                  : "h-1.5 sm:h-2 w-[1.5px]";
+              return (
+                <span
+                  key={i}
+                  className={`${hClass} transition-colors`}
+                  style={{
+                    backgroundColor: isActive
+                      ? accent
+                      : isPassed
+                      ? "#101010"
+                      : "rgba(16, 16, 16, 0.25)",
+                  }}
+                />
+              );
+            })}
+          </div>
+          <span className="font-mono text-[9px] sm:text-[10px] font-bold tracking-[0.08em] text-[#101010]/70 whitespace-nowrap">
+            -{depthMeters}M
+          </span>
         </div>
       </div>
       {reducedMotion ? (
