@@ -331,7 +331,7 @@ export interface ThemeConfigItem {
   updatedAt?: string;
 }
 
-export type ThemeMode = "paper" | "spatial";
+export type ThemeMode = "paper" | "spatial" | "popart";
 
 export interface UnifiedThemeConfig {
   activeThemeId: string;

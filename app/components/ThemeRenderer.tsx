@@ -8,6 +8,7 @@ import { usePortfolioContent } from "./PortfolioContentProvider";
 import { normalizeHomepageConfig } from "@/app/lib/homepageConfig";
 import { getActiveThemeMode } from "@/app/lib/themeResolver";
 import Theme2Renderer from "./theme2/Theme2Renderer";
+import Theme3Renderer from "./theme3/Theme3Renderer";
 import type { HomepageSectionConfig } from "@/app/lib/types";
 
 export default function ThemeRenderer({
@@ -29,6 +30,10 @@ export default function ThemeRenderer({
 
   if (themeMode === "spatial") {
     return <Theme2Renderer initialSections={activeSections} />;
+  }
+
+  if (themeMode === "popart") {
+    return <Theme3Renderer initialSections={activeSections} />;
   }
 
   // Standard Theme 01 Paper Layout

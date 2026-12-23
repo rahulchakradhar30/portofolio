@@ -10,7 +10,7 @@ export default function PaperBackground() {
   const { content } = usePortfolioContent();
   const themeMode = getActiveThemeMode(content?.themeConfig);
 
-  if (themeMode === "spatial") {
+  if (themeMode === "spatial" || themeMode === "popart") {
     return null;
   }
 

@@ -29,12 +29,15 @@ export function normalizeThemeConfig(
 ): UnifiedThemeConfig {
   if (!input) return DEFAULT_UNIFIED_THEME_CONFIG;
 
+  const rawMode =
+    input && "themeMode" in input
+      ? input.themeMode
+      : input && "themeConfig" in input
+      ? (input.themeConfig as Partial<UnifiedThemeConfig>)?.themeMode
+      : undefined;
+
   const themeMode: ThemeMode =
-    input && "themeMode" in input && input.themeMode === "spatial"
-      ? "spatial"
-      : input && "themeConfig" in input && (input.themeConfig as Partial<UnifiedThemeConfig>)?.themeMode === "spatial"
-      ? "spatial"
-      : "paper";
+    rawMode === "spatial" || rawMode === "popart" ? rawMode : "paper";
 
   if ("activeThemeId" in input && Array.isArray(input.customThemes)) {
     const validCustom = input.customThemes.slice(0, MAX_CUSTOM_THEMES).map((theme, index) => ({

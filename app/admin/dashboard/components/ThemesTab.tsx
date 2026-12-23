@@ -175,7 +175,7 @@ export default function ThemesTab() {
     }
   };
 
-  const handleToggleThemeMode = async (mode: "paper" | "spatial") => {
+  const handleToggleThemeMode = async (mode: "paper" | "spatial" | "popart") => {
     const nextConfig: UnifiedThemeConfig = {
       ...themeConfig,
       themeMode: mode,
@@ -236,11 +236,11 @@ export default function ThemesTab() {
               Select Portfolio Theme Architecture
             </h3>
             <p className="text-xs md:text-sm text-[var(--foreground)]/70 mt-1 max-w-xl">
-              Switch between Theme 01 (Editorial Paper Layout) and Theme 02 (Immersive Portfolio Room). Admin content and database remain 100% identical.
+              Switch between Theme 01 (Editorial Paper Layout), Theme 02 (Immersive Portfolio Room), and Theme 03 (White Pop Art Experience). Admin content and database remain 100% identical.
             </p>
           </div>
 
-          <div className="flex items-center gap-2 bg-[var(--surface)] p-1.5 rounded-xl border border-[var(--border-thin)] shadow-sm">
+          <div className="flex flex-wrap items-center gap-2 bg-[var(--surface)] p-1.5 rounded-xl border border-[var(--border-thin)] shadow-sm">
             <button
               type="button"
               disabled={saving}
@@ -264,6 +264,18 @@ export default function ThemesTab() {
               }`}
             >
               THEME 02 — IMMERSIVE ROOM
+            </button>
+            <button
+              type="button"
+              disabled={saving}
+              onClick={() => handleToggleThemeMode("popart")}
+              className={`px-4 py-2.5 rounded-lg text-xs font-bold transition-all ${
+                currentThemeMode === "popart"
+                  ? "bg-[#2457FF] text-white shadow-sm font-extrabold"
+                  : "text-[var(--foreground)]/70 hover:text-[var(--foreground)]"
+              }`}
+            >
+              THEME 03 — WHITE POP ART
             </button>
           </div>
         </div>

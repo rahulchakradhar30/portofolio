@@ -1,0 +1,381 @@
+"use client";
+
+import React, { useRef, useState } from "react";
+import {
+  motion,
+  useMotionValue,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion";
+import { POP_EASE, POP_TRANSITION, POP_VIEWPORT } from "./transitions";
+import { popClipRuleVariants } from "./variants";
+
+interface PopRevealProps {
+  children: React.ReactNode;
+  className?: string;
+  delay?: number;
+  y?: number;
+  blur?: boolean;
+  reducedMotion?: boolean;
+}
+
+export function PopReveal({
+  children,
+  className = "",
+  delay = 0,
+  y = 28,
+  blur = false,
+  reducedMotion = false,
+}: PopRevealProps) {
+  if (reducedMotion) {
+    return <div className={className}>{children}</div>;
+  }
+
+  return (
+    <motion.div
+      initial={{
+        opacity: 0,
+        y,
+        ...(blur ? { filter: "blur(7px)" } : {}),
+      }}
+      whileInView={{
+        opacity: 1,
+        y: 0,
+        ...(blur ? { filter: "blur(0px)" } : {}),
+      }}
+      viewport={POP_VIEWPORT}
+      transition={{
+        duration: 0.72,
+        delay,
+        ease: POP_EASE.editorial,
+      }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+interface MaskLineRevealProps {
+  children: React.ReactNode;
+  className?: string;
+  delay?: number;
+  reducedMotion?: boolean;
+  immediate?: boolean;
+}
+
+export function MaskLineReveal({
+  children,
+  className = "",
+  delay = 0,
+  reducedMotion = false,
+  immediate = false,
+}: MaskLineRevealProps) {
+  if (reducedMotion) {
+    return <div className={className}>{children}</div>;
+  }
+
+  return (
+    <div className={`overflow-hidden ${className}`}>
+      <motion.div
+        initial={{ y: "108%", skewY: 2, opacity: 0.01 }}
+        {...(immediate
+          ? { animate: { y: "0%", skewY: 0, opacity: 1 } }
+          : {
+              whileInView: { y: "0%", skewY: 0, opacity: 1 },
+              viewport: POP_VIEWPORT,
+            })}
+        transition={{
+          duration: 0.78,
+          delay,
+          ease: POP_EASE.editorial,
+        }}
+      >
+        {children}
+      </motion.div>
+    </div>
+  );
+}
+
+interface SplitCharRevealProps {
+  text: string;
+  className?: string;
+  delay?: number;
+  stagger?: number;
+  reducedMotion?: boolean;
+  immediate?: boolean;
+}
+
+export function SplitCharReveal({
+  text,
+  className = "",
+  delay = 0,
+  stagger = 0.022,
+  reducedMotion = false,
+  immediate = false,
+}: SplitCharRevealProps) {
+  if (reducedMotion) {
+    return <span className={className}>{text}</span>;
+  }
+
+  const chars = Array.from(text);
+
+  return (
+    <span className={`inline-block ${className}`} aria-label={text}>
+      {chars.map((char, idx) => (
+        <span
+          key={`${char}-${idx}`}
+          className="inline-block overflow-hidden align-top"
+          aria-hidden="true"
+        >
+          <motion.span
+            className="inline-block will-change-transform"
+            initial={{ y: "105%", opacity: 0, filter: "blur(4px)" }}
+            {...(immediate
+              ? { animate: { y: "0%", opacity: 1, filter: "blur(0px)" } }
+              : {
+                  whileInView: { y: "0%", opacity: 1, filter: "blur(0px)" },
+                  viewport: POP_VIEWPORT,
+                })}
+            transition={{
+              duration: 0.56,
+              delay: delay + idx * stagger,
+              ease: POP_EASE.editorial,
+            }}
+          >
+            {char === " " ? "\u00A0" : char}
+          </motion.span>
+        </span>
+      ))}
+    </span>
+  );
+}
+
+interface MagneticButtonProps {
+  children: React.ReactNode;
+  className?: string;
+  strength?: number;
+  reducedMotion?: boolean;
+}
+
+export function MagneticButton({
+  children,
+  className = "",
+  strength = 0.24,
+  reducedMotion = false,
+}: MagneticButtonProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const springX = useSpring(x, POP_TRANSITION.magnetic);
+  const springY = useSpring(y, POP_TRANSITION.magnetic);
+
+  const handleMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (reducedMotion || !ref.current) return;
+    const rect = ref.current.getBoundingClientRect();
+    const dx = e.clientX - (rect.left + rect.width / 2);
+    const dy = e.clientY - (rect.top + rect.height / 2);
+    x.set(dx * strength);
+    y.set(dy * strength);
+  };
+
+  const handleLeave = () => {
+    x.set(0);
+    y.set(0);
+  };
+
+  return (
+    <motion.div
+      ref={ref}
+      style={reducedMotion ? undefined : { x: springX, y: springY }}
+      onPointerMove={handleMove}
+      onPointerLeave={handleLeave}
+      className={`inline-block ${className}`}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+interface PopTiltCardProps {
+  children: React.ReactNode;
+  className?: string;
+  reducedMotion?: boolean;
+}
+
+export function PopTiltCard({
+  children,
+  className = "",
+  reducedMotion = false,
+}: PopTiltCardProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [hovered, setHovered] = useState(false);
+  const rotateX = useMotionValue(0);
+  const rotateY = useMotionValue(0);
+  const sRotX = useSpring(rotateX, POP_TRANSITION.tilt);
+  const sRotY = useSpring(rotateY, POP_TRANSITION.tilt);
+
+  const handleMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (reducedMotion || !ref.current || e.pointerType === "touch") return;
+    const rect = ref.current.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width - 0.5;
+    const py = (e.clientY - rect.top) / rect.height - 0.5;
+    rotateX.set(-py * 5.5);
+    rotateY.set(px * 5.5);
+  };
+
+  const handleLeave = () => {
+    setHovered(false);
+    rotateX.set(0);
+    rotateY.set(0);
+  };
+
+  return (
+    <motion.div
+      ref={ref}
+      onPointerEnter={() => setHovered(true)}
+      onPointerMove={handleMove}
+      onPointerLeave={handleLeave}
+      style={
+        reducedMotion
+          ? undefined
+          : {
+              rotateX: sRotX,
+              rotateY: sRotY,
+              transformPerspective: 900,
+              zIndex: hovered ? 10 : 1,
+            }
+      }
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+interface ParallaxLayerProps {
+  children: React.ReactNode;
+  className?: string;
+  speed?: number; // px offset across scroll
+  reducedMotion?: boolean;
+}
+
+export function ParallaxLayer({
+  children,
+  className = "",
+  speed = 48,
+  reducedMotion = false,
+}: ParallaxLayerProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+  const y = useTransform(scrollYProgress, [0, 1], [-speed, speed]);
+
+  if (reducedMotion) {
+    return <div className={className}>{children}</div>;
+  }
+
+  return (
+    <div ref={ref} className={className}>
+      <motion.div style={{ y }}>{children}</motion.div>
+    </div>
+  );
+}
+
+interface PopMarqueeProps {
+  items: string[];
+  className?: string;
+  direction?: "left" | "right";
+  durationSeconds?: number;
+  separator?: string;
+  accentColor?: string;
+}
+
+export function PopMarquee({
+  items,
+  className = "",
+  direction = "left",
+  durationSeconds = 26,
+  separator = "✦",
+  accentColor = "#2457FF",
+}: PopMarqueeProps) {
+  const repeated = [...items, ...items, ...items, ...items];
+
+  return (
+    <div
+      className={`pop-marquee-wrapper w-full overflow-hidden select-none ${className}`}
+      style={{ "--marquee-duration": `${durationSeconds}s` } as React.CSSProperties}
+      aria-hidden="true"
+    >
+      <div className={direction === "left" ? "pop-marquee-track-left" : "pop-marquee-track-right"}>
+        {[0, 1].map((copyIdx) => (
+          <div key={copyIdx} className="flex shrink-0 items-center">
+            {repeated.map((item, idx) => (
+              <span key={`${copyIdx}-${idx}`} className="flex items-center whitespace-nowrap">
+                <span className="px-5">{item}</span>
+                <span
+                  className="inline-block text-[0.75em] font-black"
+                  style={{ color: accentColor }}
+                >
+                  {separator}
+                </span>
+              </span>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+interface SectionIndexRuleProps {
+  index: string;
+  label: string;
+  accent?: string;
+  reducedMotion?: boolean;
+}
+
+export function SectionIndexRule({
+  index,
+  label,
+  accent = "#2457FF",
+  reducedMotion = false,
+}: SectionIndexRuleProps) {
+  return (
+    <div className="mb-10 md:mb-14">
+      <div className="flex items-center justify-between gap-4 pb-3">
+        <div className="flex items-center gap-3">
+          <span
+            className="inline-flex h-7 items-center px-2.5 text-[11px] font-black tracking-[0.18em] uppercase border-2 border-[#101010]"
+            style={{
+              backgroundColor: accent,
+              color: accent === "#FFD83D" ? "#101010" : "#FFFFFF",
+            }}
+          >
+            {index}
+          </span>
+          <span className="text-[11px] md:text-xs font-extrabold uppercase tracking-[0.22em] text-[#101010]">
+            {label}
+          </span>
+        </div>
+        <span className="hidden sm:inline-block text-[10px] font-bold uppercase tracking-[0.2em] text-[#101010]/50">
+          ED. 2026 / WHITE POP ART
+        </span>
+      </div>
+      {reducedMotion ? (
+        <div className="h-[2px] w-full bg-[#101010]" />
+      ) : (
+        <motion.div
+          variants={popClipRuleVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={POP_VIEWPORT}
+          className="h-[2px] w-full bg-[#101010]"
+        />
+      )}
+    </div>
+  );
+}
