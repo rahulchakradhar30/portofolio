@@ -45,11 +45,6 @@ export default function PopHero({ content, reducedMotion = false }: PopHeroProps
     "AI/ML Engineer • Full Stack Developer • Creative Technologist";
   const location = content?.location || "Bengaluru, Karnataka";
   const profileImage = content?.profileImage;
-  const stats = content?.aboutStats?.slice(0, 3) || [
-    { label: "Major Projects", value: "3+" },
-    { label: "Certifications", value: "5+" },
-    { label: "Success Rate", value: "90%" },
-  ];
 
   return (
     <section
@@ -147,25 +142,6 @@ export default function PopHero({ content, reducedMotion = false }: PopHeroProps
                   </Link>
                 </MagneticButton>
               </div>
-            </div>
-
-            {/* Key Metrics Row */}
-            <div className="mt-8 md:mt-14 grid grid-cols-3 border-2 border-[#101010] bg-[#F3F3F3]">
-              {stats.map((stat, idx) => (
-                <div
-                  key={`${stat.label}-${idx}`}
-                  className={`p-3 sm:p-5 ${
-                    idx !== 0 ? "border-l-2 border-[#101010]" : ""
-                  }`}
-                >
-                  <div className="text-xl sm:text-3xl md:text-4xl font-bold tracking-[-0.03em] text-[#101010]">
-                    {stat.value}
-                  </div>
-                  <div className="mt-1 text-[9px] sm:text-[11px] font-bold uppercase tracking-[0.1em] sm:tracking-[0.16em] text-[#101010]/65 leading-tight">
-                    {stat.label}
-                  </div>
-                </div>
-              ))}
             </div>
           </motion.div>
 
