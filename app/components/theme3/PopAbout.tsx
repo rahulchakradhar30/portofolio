@@ -88,7 +88,7 @@ export function PopAbout({
             <div className="relative z-10">
               <h2
                 id="about-heading"
-                className="font-bold uppercase leading-[0.93] tracking-[-0.03em] text-[#101010] text-[clamp(2rem,4.9vw,4.5rem)] break-words"
+                className="font-bold uppercase leading-[0.93] tracking-[-0.03em] text-[#101010] text-[clamp(1.3rem,5.2vw,2.6rem)] sm:text-[clamp(2rem,4.9vw,4.5rem)] break-words"
               >
                 <PopTypewriterText
                   text={heading}
