@@ -68,8 +68,14 @@ export default function PortfolioRadar() {
   const [certifications, setCertifications] = useState<Certification[]>([]);
   const [loading, setLoading] = useState(true);
   const [pointer, setPointer] = useState({ x: 0, y: 0, active: false });
-  // Re-use the shared viewport hook instead of duplicating resize listener logic
-  const isCompactViewport = useIsMobile(1024);
+  // Re-use the shared viewport hook, guarded by mount state to prevent SSR hydration mismatch
+  const [mounted, setMounted] = useState(false);
+  const rawCompactViewport = useIsMobile(1024);
+  const isCompactViewport = mounted && rawCompactViewport;
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const isVisible = content ? content.sectionVisibility?.radar !== false : true;
   const siteCopy = useMemo(() => getSiteCopy(content), [content]);

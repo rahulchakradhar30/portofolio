@@ -3,6 +3,7 @@
 import { createContext, useContext, useEffect, useState, useTransition } from "react";
 import { collection, limit, onSnapshot, query } from "firebase/firestore";
 import { firebaseDb } from "@/app/lib/firebaseClient";
+import { getActiveThemeMode } from "@/app/lib/themeResolver";
 import type { PortfolioContent } from "@/app/lib/types";
 
 interface PortfolioContentContextType {
@@ -99,6 +100,19 @@ export function PortfolioContentProvider({
 
   const activeContent = overrideContent !== undefined ? overrideContent : content;
   const activeLoading = overrideContent !== undefined ? false : loading;
+
+  useEffect(() => {
+    if (!activeContent || typeof window === "undefined") return;
+    try {
+      const mode = getActiveThemeMode(activeContent.themeConfig);
+      window.localStorage.setItem("portfolio_theme_mode", mode);
+      if (!window.location.pathname.startsWith("/admin")) {
+        document.documentElement.dataset.themeMode = mode;
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, [activeContent]);
 
   return (
     <PortfolioContentContext.Provider value={{ content: activeContent, loading: activeLoading, error }}>
