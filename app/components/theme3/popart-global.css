@@ -783,6 +783,80 @@ html[data-theme-mode="popart"] .pop-fish-shy {
   will-change: transform, opacity;
 }
 
+/* Isolate ocean paint layer for butter-smooth mobile 60fps scrolling */
+.pop-ocean {
+  contain: layout style paint;
+}
+
+/* Graceful parabolic breaching dolphin jumps */
+@keyframes pop-dolphin-leap-a {
+  0%, 38% {
+    transform: translate3d(-190px, 140px, 0) rotate(-26deg);
+    opacity: 0;
+  }
+  44% {
+    opacity: 0.34;
+  }
+  52% {
+    transform: translate3d(26vw, -22px, 0) rotate(-18deg);
+    opacity: 0.34;
+  }
+  60% {
+    transform: translate3d(48vw, -92px, 0) rotate(2deg);
+    opacity: 0.36;
+  }
+  68% {
+    transform: translate3d(70vw, -16px, 0) rotate(24deg);
+    opacity: 0.34;
+  }
+  75% {
+    transform: translate3d(92vw, 130px, 0) rotate(34deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(calc(100vw + 200px), 160px, 0) rotate(34deg);
+    opacity: 0;
+  }
+}
+
+@keyframes pop-dolphin-leap-b {
+  0%, 42% {
+    transform: translate3d(-160px, 150px, 0) rotate(-26deg);
+    opacity: 0;
+  }
+  48% {
+    opacity: 0.28;
+  }
+  56% {
+    transform: translate3d(24vw, 6px, 0) rotate(-16deg);
+    opacity: 0.28;
+  }
+  64% {
+    transform: translate3d(45vw, -58px, 0) rotate(4deg);
+    opacity: 0.3;
+  }
+  72% {
+    transform: translate3d(66vw, 10px, 0) rotate(26deg);
+    opacity: 0.28;
+  }
+  79% {
+    transform: translate3d(88vw, 145px, 0) rotate(36deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(calc(100vw + 180px), 170px, 0) rotate(36deg);
+    opacity: 0;
+  }
+}
+
+.pop-dolphin-arc-a {
+  animation: pop-dolphin-leap-a 22s cubic-bezier(0.32, 0.04, 0.68, 0.96) infinite;
+}
+
+.pop-dolphin-arc-b {
+  animation: pop-dolphin-leap-b 22s cubic-bezier(0.32, 0.04, 0.68, 0.96) infinite;
+}
+
 /* Keep decorative spheres, badges, rings & boxes gently alive across the page */
 html[data-theme-mode="popart"] main [class*="rounded-full"][class*="border-"]:not(input),
 html[data-theme-mode="popart"] footer [class*="rounded-full"][class*="border-"],
