@@ -1,0 +1,153 @@
+/* Global Theme 03 — White Pop Art overrides for public sub-pages.
+   Strictly scoped to html[data-theme-mode="popart"] (never applied to /admin).
+   Themes 01 ("paper") and 02 ("spatial") remain 100% untouched. */
+
+html[data-theme-mode="popart"] {
+  --background: #ffffff;
+  --foreground: #101010;
+  --surface: #ffffff;
+  --surface-strong: #f3f3f3;
+  --surface-soft: #f3f3f3;
+  --accent: #2457ff;
+  --accent-strong: #101010;
+  --border-thick: 2px solid #101010;
+  --border-thin: 1px solid rgba(16, 16, 16, 0.25);
+  --dot-pattern: rgba(16, 16, 16, 0.08);
+  --glass-enabled: 0;
+  --glass-bg: #ffffff;
+  --glass-border: 2px solid #101010;
+  --glass-blur: 0px;
+  --glass-shadow: 5px 5px 0px #101010;
+}
+
+html[data-theme-mode="popart"] body {
+  background-color: #ffffff;
+  color: #101010;
+}
+
+html[data-theme-mode="popart"] ::selection {
+  background-color: #ffd83d;
+  color: #101010;
+}
+
+/* Section surfaces */
+html[data-theme-mode="popart"] .section-surface,
+html[data-theme-mode="popart"] .section-soft {
+  background: transparent !important;
+  background-color: #ffffff !important;
+}
+
+/* Paper system transformed to sharp White Pop Art */
+html[data-theme-mode="popart"] .paper-card {
+  background: #ffffff !important;
+  border: 2px solid #101010 !important;
+  border-radius: 0px !important;
+  box-shadow: 6px 6px 0px #101010 !important;
+  color: #101010 !important;
+}
+
+html[data-theme-mode="popart"] .paper-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 9px 9px 0px #2457ff !important;
+}
+
+html[data-theme-mode="popart"] .paper-chip {
+  background: #ffd83d !important;
+  border: 2px solid #101010 !important;
+  border-radius: 0px !important;
+  color: #101010 !important;
+  font-weight: 800 !important;
+  box-shadow: 3px 3px 0px #101010 !important;
+}
+
+html[data-theme-mode="popart"] .paper-button {
+  background: #ffffff !important;
+  border: 2px solid #101010 !important;
+  border-radius: 0px !important;
+  color: #101010 !important;
+  font-weight: 800 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  box-shadow: 4px 4px 0px #101010 !important;
+}
+
+html[data-theme-mode="popart"] .paper-button:hover {
+  background: #ffd83d !important;
+  color: #101010 !important;
+}
+
+html[data-theme-mode="popart"] .paper-button-primary {
+  background: #101010 !important;
+  border: 2px solid #101010 !important;
+  border-radius: 0px !important;
+  color: #ffffff !important;
+  font-weight: 900 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  box-shadow: 5px 5px 0px #2457ff !important;
+}
+
+html[data-theme-mode="popart"] .paper-button-primary:hover {
+  background: #2457ff !important;
+  color: #ffffff !important;
+  box-shadow: 5px 5px 0px #101010 !important;
+}
+
+/* Override hardcoded warm-brown paper gradients & fills on sub-pages */
+html[data-theme-mode="popart"] .bg-gradient-to-br.from-\[\#fbf7f0\].to-\[\#f4eadb\],
+html[data-theme-mode="popart"] .bg-gradient-to-br.from-\[\#faf5ec\],
+html[data-theme-mode="popart"] .bg-\[\#fbf7f0\],
+html[data-theme-mode="popart"] .bg-\[\#f7efe4\],
+html[data-theme-mode="popart"] .bg-\[\#f4eadb\],
+html[data-theme-mode="popart"] .bg-\[\#f1e5d2\],
+html[data-theme-mode="popart"] .bg-\[\#fdfbf7\] {
+  background: #ffffff !important;
+  background-image: none !important;
+}
+
+html[data-theme-mode="popart"] .bg-gradient-to-l.from-\[\#8d6b4e\],
+html[data-theme-mode="popart"] .bg-gradient-to-r.from-\[\#8d6b4e\] {
+  background: #2457ff !important;
+  background-image: none !important;
+}
+
+html[data-theme-mode="popart"] .bg-clip-text.text-transparent.from-\[\#7a5f47\] {
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  color: #101010 !important;
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+}
+
+html[data-theme-mode="popart"] .bg-\[\#8d6b4e\],
+html[data-theme-mode="popart"] .bg-\[\#7a5f47\] {
+  background-color: #101010 !important;
+  color: #ffffff !important;
+}
+
+html[data-theme-mode="popart"] .text-\[\#7a5f47\],
+html[data-theme-mode="popart"] .text-\[\#6a5846\],
+html[data-theme-mode="popart"] .text-\[\#5f4a38\],
+html[data-theme-mode="popart"] .text-\[\#2f241b\] {
+  color: #101010 !important;
+}
+
+html[data-theme-mode="popart"] .text-\[\#8d6b4e\],
+html[data-theme-mode="popart"] .text-\[\#b6926d\],
+html[data-theme-mode="popart"] .text-\[\#9b7a5b\] {
+  color: #2457ff !important;
+}
+
+html[data-theme-mode="popart"] .border-\[\#7a5f47\]\/12,
+html[data-theme-mode="popart"] .border-\[\#7a5f47\]\/15,
+html[data-theme-mode="popart"] .border-\[\#7a5f47\]\/20,
+html[data-theme-mode="popart"] .border-\[\#8d6b4e\]\/20,
+html[data-theme-mode="popart"] .border-\[\#8d6b4e\]\/30 {
+  border-color: #101010 !important;
+}
+
+html[data-theme-mode="popart"] .bg-\[\#c4a884\]\/20,
+html[data-theme-mode="popart"] .bg-\[\#eadbbf\]\/45 {
+  display: none !important;
+}
