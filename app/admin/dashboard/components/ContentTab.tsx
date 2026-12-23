@@ -10,6 +10,8 @@ import type {
   Project,
   Skill,
   Certification,
+  MobileDockConfig,
+  MobileDockItemConfig,
   PortfolioContent,
   RadarConfig,
   RadarKind,
@@ -94,6 +96,19 @@ const METRIC_LABEL_BY_TYPE: Record<StudyRoadmapMetricType, string> = {
   marks: "Marks",
   custom: "Metric",
 };
+
+const DEFAULT_MOBILE_DOCK_ITEMS: MobileDockItemConfig[] = [
+  { id: "home", label: "Home", visible: true },
+  { id: "about", label: "About", visible: false },
+  { id: "roadmap", label: "Track", visible: false },
+  { id: "experience", label: "Exp", visible: false },
+  { id: "projects", label: "Work", visible: true },
+  { id: "skills", label: "Skills", visible: true },
+  { id: "certifications", label: "Certs", visible: false },
+  { id: "contact", label: "Contact", visible: false },
+  { id: "proof", label: "Proof", visible: true },
+  { id: "hire", label: "Hire", visible: true, highlight: true },
+];
 
 const DEFAULT_STAGE_METRIC = (roadmapItemId: string): StudyRoadmapStageMetric => ({
   roadmapItemId,
@@ -1294,6 +1309,114 @@ export default function ContentTab() {
               </div>
             </div>
           </div>
+
+          {/* Mobile Floating Navbar (Dock) Customization */}
+          {(() => {
+            const dockConfig: MobileDockConfig = {
+              enabled: content?.mobileDockConfig?.enabled !== false,
+              items: DEFAULT_MOBILE_DOCK_ITEMS.map((def) => {
+                const found = content?.mobileDockConfig?.items?.find((i) => i.id === def.id);
+                return found ? { ...def, ...found } : def;
+              }),
+            };
+            const visibleCount = dockConfig.items.filter((i) => i.visible).length;
+
+            const updateDock = (next: MobileDockConfig) => {
+              setContent({ ...(content as PortfolioContent), mobileDockConfig: next });
+            };
+
+            return (
+              <div className="rounded-xl border border-gray-200 bg-gray-50 p-5 space-y-4">
+                <div className="flex flex-wrap items-start justify-between gap-4">
+                  <div>
+                    <h3 className="text-lg font-bold text-gray-900">Mobile Floating Navbar (Bottom Dock)</h3>
+                    <p className="text-sm text-gray-600">
+                      Choose which items appear in the bottom mobile dock, edit their short labels, and pick one highlighted button. ({visibleCount} visible — 4 to 5 recommended)
+                    </p>
+                  </div>
+                  <label className="inline-flex items-center gap-2 text-sm font-semibold text-gray-800 cursor-pointer shrink-0">
+                    <input
+                      type="checkbox"
+                      checked={dockConfig.enabled}
+                      disabled={!editMode}
+                      onChange={(e) => updateDock({ ...dockConfig, enabled: e.target.checked })}
+                      className="h-4 w-4 accent-violet-600"
+                    />
+                    Show Dock
+                  </label>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                  {dockConfig.items.map((item) => (
+                    <div
+                      key={item.id}
+                      className={`rounded-lg border-2 p-3 space-y-2 transition ${
+                        item.visible ? "border-gray-900 bg-white" : "border-gray-200 bg-gray-100/70 opacity-75"
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <label className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-gray-900 cursor-pointer">
+                          <input
+                            type="checkbox"
+                            checked={item.visible}
+                            disabled={!editMode}
+                            onChange={(e) =>
+                              updateDock({
+                                ...dockConfig,
+                                items: dockConfig.items.map((i) =>
+                                  i.id === item.id ? { ...i, visible: e.target.checked } : i
+                                ),
+                              })
+                            }
+                            className="h-4 w-4 accent-blue-600"
+                          />
+                          {item.id}
+                        </label>
+
+                        <button
+                          type="button"
+                          disabled={!editMode || !item.visible}
+                          onClick={() =>
+                            updateDock({
+                              ...dockConfig,
+                              items: dockConfig.items.map((i) => ({
+                                ...i,
+                                highlight: i.id === item.id,
+                              })),
+                            })
+                          }
+                          className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide border transition disabled:opacity-40 ${
+                            item.highlight
+                              ? "border-blue-600 bg-blue-600 text-white"
+                              : "border-gray-300 bg-white text-gray-600 hover:border-blue-500"
+                          }`}
+                        >
+                          {item.highlight ? "Highlight" : "Make CTA"}
+                        </button>
+                      </div>
+
+                      <input
+                        type="text"
+                        value={item.label}
+                        disabled={!editMode}
+                        maxLength={12}
+                        onChange={(e) =>
+                          updateDock({
+                            ...dockConfig,
+                            items: dockConfig.items.map((i) =>
+                              i.id === item.id ? { ...i, label: e.target.value } : i
+                            ),
+                          })
+                        }
+                        placeholder="Label"
+                        className="w-full rounded border border-gray-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-black disabled:opacity-60"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            );
+          })()}
 
           {/* Final Closing Statement / Outro Section */}
           <div className="rounded-xl border border-gray-200 bg-gray-50 p-5 space-y-4">

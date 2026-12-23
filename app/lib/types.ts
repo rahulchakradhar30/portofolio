@@ -196,6 +196,32 @@ export interface PortfolioContent {
   // Availability / Work Status (Admin Controlled)
   availabilityStatus?: string;
   availabilityEnabled?: boolean;
+  // Mobile Floating Dock / Navbar (Admin Controlled)
+  mobileDockConfig?: MobileDockConfig;
+}
+
+export type MobileDockItemId =
+  | "home"
+  | "about"
+  | "roadmap"
+  | "experience"
+  | "skills"
+  | "projects"
+  | "certifications"
+  | "contact"
+  | "proof"
+  | "hire";
+
+export interface MobileDockItemConfig {
+  id: MobileDockItemId;
+  label: string;
+  visible: boolean;
+  highlight?: boolean;
+}
+
+export interface MobileDockConfig {
+  enabled: boolean;
+  items: MobileDockItemConfig[];
 }
 
 export type MotionBlurPreset = "off" | "subtle" | "cinematic" | "custom";

@@ -1,24 +1,56 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
-import { ArrowUpRight, Briefcase, Home, Layers, Sparkles } from "lucide-react";
+import {
+  ArrowUpRight,
+  Award,
+  Briefcase,
+  GraduationCap,
+  Home,
+  Layers,
+  Mail,
+  Sparkles,
+  User,
+  type LucideIcon,
+} from "lucide-react";
+import type { MobileDockItemConfig, MobileDockItemId } from "@/app/lib/types";
+import { usePortfolioContent } from "../PortfolioContentProvider";
 import { POP_EASE } from "./motion/transitions";
 
-const DOCK_SECTIONS = [
-  { id: "home", label: "Home", href: "#home", icon: Home },
-  { id: "projects", label: "Work", href: "#projects", icon: Briefcase },
-  { id: "skills", label: "Skills", href: "#skills", icon: Layers },
-] as const;
+const ITEM_META: Record<
+  MobileDockItemId,
+  { href: string; icon: LucideIcon; isRoute?: boolean; sectionId?: string }
+> = {
+  home: { href: "#home", icon: Home, sectionId: "home" },
+  about: { href: "#about", icon: User, sectionId: "about" },
+  roadmap: { href: "#roadmap", icon: GraduationCap, sectionId: "roadmap" },
+  experience: { href: "#experience", icon: Briefcase, sectionId: "experience" },
+  projects: { href: "#projects", icon: Briefcase, sectionId: "projects" },
+  skills: { href: "#skills", icon: Layers, sectionId: "skills" },
+  certifications: { href: "#certifications", icon: Award, sectionId: "certifications" },
+  contact: { href: "#contact", icon: Mail, sectionId: "contact" },
+  proof: { href: "/proof-mode", icon: Sparkles, isRoute: true },
+  hire: { href: "/hire", icon: ArrowUpRight, isRoute: true },
+};
+
+const DEFAULT_DOCK_ITEMS: MobileDockItemConfig[] = [
+  { id: "home", label: "Home", visible: true },
+  { id: "projects", label: "Work", visible: true },
+  { id: "skills", label: "Skills", visible: true },
+  { id: "proof", label: "Proof", visible: true },
+  { id: "hire", label: "Hire", visible: true, highlight: true },
+];
 
 /**
- * Crafted White Pop Art floating quick-dock strictly for mobile/tablet (< md).
- * Features a sliding active section highlight, live scroll-progress hairline,
- * tactile press feedback, and a high-contrast Hire CTA.
+ * Admin-customizable White Pop Art floating quick-dock strictly for mobile/tablet (< md).
+ * Reads content.mobileDockConfig from Firestore so admin chooses which items appear,
+ * their labels, and which item is highlighted.
  * Hidden completely on Laptop/PC (md:hidden) so desktop remains locked.
  */
 export default function PopMobileDock() {
+  const { content } = usePortfolioContent();
   const [visible, setVisible] = useState(false);
   const [activeId, setActiveId] = useState<string>("home");
   const { scrollYProgress } = useScroll();
@@ -28,25 +60,37 @@ export default function PopMobileDock() {
     restDelta: 0.001,
   });
 
+  const isEnabled = content?.mobileDockConfig?.enabled !== false;
+
+  const dockItems = useMemo(() => {
+    const raw = content?.mobileDockConfig?.items;
+    const source = Array.isArray(raw) && raw.length > 0 ? raw : DEFAULT_DOCK_ITEMS;
+    return source.filter((item) => item.visible && ITEM_META[item.id]);
+  }, [content?.mobileDockConfig]);
+
   useEffect(() => {
     const onScroll = () => {
       setVisible(window.scrollY > 140);
 
       const probe = window.scrollY + window.innerHeight * 0.35;
-      let current = "home";
-      for (const item of DOCK_SECTIONS) {
-        const el = document.getElementById(item.id);
+      let current = "";
+      for (const item of dockItems) {
+        const meta = ITEM_META[item.id];
+        if (!meta?.sectionId) continue;
+        const el = document.getElementById(meta.sectionId);
         if (el && el.offsetTop <= probe) {
           current = item.id;
         }
       }
-      setActiveId(current);
+      if (current) setActiveId(current);
     };
 
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [dockItems]);
+
+  if (!isEnabled || dockItems.length === 0) return null;
 
   return (
     <AnimatePresence>
@@ -61,28 +105,23 @@ export default function PopMobileDock() {
         >
           <nav
             aria-label="Mobile quick navigation"
-            className="pointer-events-auto relative w-full max-w-[390px] border-2 border-[#101010] bg-[#FFFFFF] pop-shadow-md overflow-hidden"
+            className="pointer-events-auto relative w-full max-w-[400px] border-2 border-[#101010] bg-[#FFFFFF] pop-shadow-md overflow-hidden"
           >
-            {/* Micro Scroll-Progress Hairline (replaces desktop navbar bar) */}
+            {/* Micro Scroll-Progress Hairline */}
             <motion.div
               className="h-[3px] w-full bg-[#2457FF] origin-left"
               style={{ scaleX }}
             />
 
             <div className="flex items-center justify-between gap-1 p-1.5">
-              {DOCK_SECTIONS.map((item) => {
-                const Icon = item.icon;
-                const isActive = activeId === item.id;
-                return (
-                  <motion.a
-                    key={item.id}
-                    href={item.href}
-                    whileTap={{ scale: 0.92 }}
-                    onClick={() => setActiveId(item.id)}
-                    className={`relative flex flex-1 flex-col items-center justify-center gap-0.5 py-2 text-[9px] font-black uppercase tracking-[0.12em] transition-colors ${
-                      isActive ? "text-[#101010]" : "text-[#101010]/60"
-                    }`}
-                  >
+              {dockItems.map((item) => {
+                const meta = ITEM_META[item.id];
+                const Icon = meta.icon;
+                const isHighlight = Boolean(item.highlight);
+                const isActive = !isHighlight && activeId === item.id;
+
+                const inner = (
+                  <>
                     {isActive && (
                       <motion.span
                         layoutId="pop-mobile-dock-active"
@@ -90,34 +129,42 @@ export default function PopMobileDock() {
                         className="absolute inset-0 border-2 border-[#101010] bg-[#FFD83D]"
                       />
                     )}
-                    <Icon className="relative z-10 h-4 w-4" strokeWidth={isActive ? 2.5 : 2} />
-                    <span className="relative z-10">{item.label}</span>
+                    <span className="relative z-10 flex items-center gap-0.5">
+                      {isHighlight && (
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#FFD83D] pop-pulse-scale" />
+                      )}
+                      <Icon className="h-4 w-4" strokeWidth={isActive || isHighlight ? 2.5 : 2} />
+                    </span>
+                    <span className="relative z-10 truncate max-w-full px-0.5">
+                      {item.label}
+                    </span>
+                  </>
+                );
+
+                const itemClass = isHighlight
+                  ? "relative flex flex-[1.15] flex-col items-center justify-center gap-0.5 border-2 border-[#101010] bg-[#2457FF] py-2 text-[9px] font-black uppercase tracking-[0.1em] text-[#FFFFFF] active:bg-[#101010] transition-colors"
+                  : `relative flex flex-1 flex-col items-center justify-center gap-0.5 py-2 text-[9px] font-black uppercase tracking-[0.1em] transition-colors ${
+                      isActive ? "text-[#101010]" : "text-[#101010]/60"
+                    }`;
+
+                return meta.isRoute ? (
+                  <motion.div key={item.id} whileTap={{ scale: 0.92 }} className={isHighlight ? "flex-[1.15]" : "flex-1"}>
+                    <Link href={meta.href} className={itemClass}>
+                      {inner}
+                    </Link>
+                  </motion.div>
+                ) : (
+                  <motion.a
+                    key={item.id}
+                    href={meta.href}
+                    whileTap={{ scale: 0.92 }}
+                    onClick={() => setActiveId(item.id)}
+                    className={itemClass}
+                  >
+                    {inner}
                   </motion.a>
                 );
               })}
-
-              <motion.div whileTap={{ scale: 0.92 }} className="flex-1">
-                <Link
-                  href="/proof-mode"
-                  className="flex flex-col items-center justify-center gap-0.5 py-2 text-[9px] font-black uppercase tracking-[0.12em] text-[#101010]/65 hover:text-[#101010] transition-colors"
-                >
-                  <Sparkles className="h-4 w-4" strokeWidth={2} />
-                  <span>Proof</span>
-                </Link>
-              </motion.div>
-
-              <motion.div whileTap={{ scale: 0.92 }} className="flex-[1.15]">
-                <Link
-                  href="/hire"
-                  className="flex flex-col items-center justify-center gap-0.5 border-2 border-[#101010] bg-[#2457FF] py-2 text-[9px] font-black uppercase tracking-[0.12em] text-[#FFFFFF] active:bg-[#101010] transition-colors"
-                >
-                  <span className="relative flex items-center gap-0.5">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#FFD83D] pop-pulse-scale" />
-                    <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2.5} />
-                  </span>
-                  <span>Hire</span>
-                </Link>
-              </motion.div>
             </div>
           </nav>
         </motion.div>
