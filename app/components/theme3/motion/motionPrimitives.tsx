@@ -346,18 +346,20 @@ function OdometerDepth({
   value: number;
   reducedMotion?: boolean;
 }) {
+  const containerRef = useRef<HTMLSpanElement>(null);
+  const inView = useInView(containerRef, { once: false, amount: 0.2 });
   const digits = String(value).split("");
   const strip = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 
   return (
     <span
+      ref={containerRef}
       className="inline-flex items-center font-mono text-[9px] sm:text-[10px] font-bold tracking-[0.04em] text-[#101010]/75 whitespace-nowrap leading-none"
       aria-hidden="true"
     >
       <span>-</span>
       {digits.map((ch, idx) => {
         const d = parseInt(ch, 10) || 0;
-        // Spin past a full 0-9 cycle and lock precisely on the target digit
         const targetIndex = 10 + d;
         return (
           <span
@@ -370,11 +372,12 @@ function OdometerDepth({
               </span>
             ) : (
               <motion.span
-                initial={{ y: "0%" }}
-                whileInView={{ y: `-${(targetIndex / strip.length) * 100}%` }}
-                viewport={{ once: false, amount: 0.4 }}
+                initial={{ y: 0 }}
+                animate={{
+                  y: inView ? `-${targetIndex * 1.15}em` : "0em",
+                }}
                 transition={{
-                  duration: 0.9 + idx * 0.22,
+                  duration: 0.95 + idx * 0.24,
                   delay: idx * 0.08,
                   ease: [0.16, 1, 0.3, 1],
                 }}
@@ -383,7 +386,7 @@ function OdometerDepth({
                 {strip.map((n, sIdx) => (
                   <span
                     key={sIdx}
-                    className="block h-[1.15em] leading-[1.15em] text-center"
+                    className="block h-[1.15em] leading-[1.15em] text-center shrink-0"
                   >
                     {n}
                   </span>
