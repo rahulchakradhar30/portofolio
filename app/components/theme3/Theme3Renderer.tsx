@@ -173,7 +173,7 @@ export default function Theme3Renderer({ initialSections = [] }: Theme3RendererP
         reducedMotion={reducedMotion}
       />
 
-      <PopMobileDock />
+      <PopMobileDock sections={initialSections} />
     </div>
   );
 }

@@ -66,6 +66,9 @@ export default function PopIntro({
   }, [reducedMotion, alwaysShowOnMount]);
 
   const displayName = (brandName || "RAHUL CHAKRADHAR").trim().toUpperCase();
+  const nameWords = displayName.split(/\s+/);
+  const nameLead = nameWords.length >= 2 ? nameWords.slice(0, -1).join(" ") : displayName;
+  const nameAccent = nameWords.length >= 2 ? nameWords[nameWords.length - 1] : "";
   const subParts = subtitle.split(/[•|·]/).map((s) => s.trim()).filter(Boolean);
   const firstSub = subParts[0] || "PORTFOLIO";
   const restSub = subParts.slice(1).join("  •  ");
@@ -107,13 +110,26 @@ export default function PopIntro({
             transition={{ duration: 0.55, ease: POP_EASE.editorial }}
             className="relative z-10 flex w-full max-w-5xl flex-col items-center px-6 text-center select-none"
           >
-            <h2 className="font-bold uppercase leading-[0.95] tracking-[0.04em] text-[#FFFFFF] text-[clamp(1.65rem,8vw,5.2rem)]">
-              {displayName}
+            <div className="mb-3 inline-flex items-center gap-2 border border-[#FFFFFF]/30 bg-[#FFD83D] px-2.5 py-0.5 text-[9px] sm:hidden font-black uppercase tracking-[0.22em] text-[#101010]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#FF3535]" />
+              ED. 2026
+            </div>
+
+            <h2 className="font-bold uppercase leading-[0.94] tracking-[0.02em] sm:tracking-[0.04em] text-[#FFFFFF] text-[clamp(2rem,9.5vw,5.2rem)]">
+              <span className="sm:hidden flex flex-col items-center gap-1.5">
+                <span>{nameLead}</span>
+                {nameAccent && (
+                  <span className="inline-block border-2 border-[#FFFFFF] bg-[#2457FF] px-3 py-0.5 text-[#FFFFFF]">
+                    {nameAccent}
+                  </span>
+                )}
+              </span>
+              <span className="hidden sm:inline">{displayName}</span>
             </h2>
 
-            <div className="mt-4 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-[11px] sm:text-xs font-bold uppercase tracking-[0.3em]">
+            <div className="mt-3 sm:mt-4 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] sm:tracking-[0.3em]">
               <span className="text-[#FF3535]">{firstSub}</span>
-              {restSub && <span className="text-[#FFFFFF]/70">•  {restSub}</span>}
+              {restSub && <span className="hidden sm:inline text-[#FFFFFF]/70">•  {restSub}</span>}
             </div>
           </motion.div>
 
@@ -138,7 +154,7 @@ export default function PopIntro({
             <svg
               viewBox="0 0 1440 80"
               preserveAspectRatio="none"
-              className="block h-[42px] sm:h-[76px] w-full -mt-[1px] shrink-0"
+              className="block h-[34px] sm:h-[76px] w-full -mt-[1px] shrink-0"
             >
               <path d={TORN_EDGE_TOP_WHITE} fill="#FFFFFF" />
               <path d={TORN_EDGE_TOP_GREY} fill="#F3F3F3" />
@@ -164,7 +180,7 @@ export default function PopIntro({
             <svg
               viewBox="0 0 1440 80"
               preserveAspectRatio="none"
-              className="block h-[42px] sm:h-[76px] w-full -mb-[1px] shrink-0"
+              className="block h-[34px] sm:h-[76px] w-full -mb-[1px] shrink-0"
             >
               <path d={TORN_EDGE_BOTTOM_WHITE} fill="#FFFFFF" />
               <path d={TORN_EDGE_BOTTOM_GREY} fill="#F3F3F3" />
