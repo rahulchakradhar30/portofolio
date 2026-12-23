@@ -6,6 +6,7 @@ import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowDownRight, ArrowUpRight, MapPin, Sparkles } from "lucide-react";
 import type { PortfolioContent } from "@/app/lib/types";
+import { getSiteCopy } from "@/app/lib/siteCopy";
 import { POP_EASE } from "./motion/transitions";
 import {
   MagneticButton,
@@ -45,6 +46,10 @@ export default function PopHero({ content, reducedMotion = false }: PopHeroProps
     "AI/ML Engineer • Full Stack Developer • Creative Technologist";
   const location = content?.location || "Bengaluru, Karnataka";
   const profileImage = content?.profileImage;
+  const siteCopy = getSiteCopy(content);
+  const heroCta1 = content?.siteCopy?.heroCTA1?.trim() || siteCopy.heroCTA1 || "Explore";
+  const heroCta2 = content?.siteCopy?.heroCTA2?.trim() || siteCopy.headerHireCta || "Hire Me";
+  const statusLabel = content?.siteCopy?.heroBadge?.trim() || "Available for Select Work";
 
   return (
     <section
@@ -69,7 +74,7 @@ export default function PopHero({ content, reducedMotion = false }: PopHeroProps
 
           <div className="flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.2em] text-[#101010]">
             <span className="h-2.5 w-2.5 rounded-full bg-[#2457FF] animate-pulse" />
-            Available for Select Work
+            {statusLabel}
           </div>
         </div>
 
@@ -128,7 +133,7 @@ export default function PopHero({ content, reducedMotion = false }: PopHeroProps
                     href="#projects"
                     className="inline-flex w-full sm:w-auto min-h-[46px] items-center justify-center gap-1.5 sm:gap-2 border-2 border-[#101010] bg-[#101010] px-4 sm:px-6 py-3 text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] sm:tracking-[0.18em] text-[#FFFFFF] pop-shadow-yellow hover:bg-[#FF3535] transition-colors"
                   >
-                    Explore
+                    {heroCta1}
                     <ArrowDownRight className="h-4 w-4 shrink-0" />
                   </a>
                 </MagneticButton>
@@ -137,7 +142,7 @@ export default function PopHero({ content, reducedMotion = false }: PopHeroProps
                     href="/hire"
                     className="inline-flex w-full sm:w-auto min-h-[46px] items-center justify-center gap-1.5 sm:gap-2 border-2 border-[#101010] bg-[#FFFFFF] px-4 sm:px-5 py-3 text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] sm:tracking-[0.18em] text-[#101010] pop-shadow-sm hover:bg-[#FFD83D] transition-colors"
                   >
-                    Hire Me
+                    {heroCta2}
                     <ArrowUpRight className="h-4 w-4 shrink-0" />
                   </Link>
                 </MagneticButton>

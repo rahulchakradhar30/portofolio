@@ -6,6 +6,8 @@ import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import type { Skill } from "@/app/lib/types";
 import { prioritizeFeatured } from "@/app/lib/contentOrdering";
+import { usePortfolioContent } from "../PortfolioContentProvider";
+import { getSiteCopy } from "@/app/lib/siteCopy";
 import SkillIcon from "../SkillIcon";
 import { POP_EASE, POP_VIEWPORT } from "./motion/transitions";
 import { PopCounter, PopTypewriterText, SectionIndexRule } from "./motion/motionPrimitives";
@@ -22,6 +24,11 @@ export default function PopSkills({
 }: PopSkillsProps) {
   const [skills, setSkills] = useState<Skill[]>([]);
   const [loading, setLoading] = useState(true);
+  const { content } = usePortfolioContent();
+  const siteCopy = getSiteCopy(content);
+  const headingParts = (content?.siteCopy?.skillsHeading?.trim() || "CORE ARSENAL").split(/\s+/);
+  const headingLead = headingParts.length > 1 ? headingParts.slice(0, -1).join(" ") : headingParts[0];
+  const headingAccent = headingParts.length > 1 ? headingParts[headingParts.length - 1] : "";
 
   useEffect(() => {
     fetch("/api/admin/skills")
@@ -51,22 +58,24 @@ export default function PopSkills({
             id="skills-heading"
             className="font-bold uppercase leading-[0.9] tracking-[-0.035em] text-[#101010] text-[clamp(2.2rem,5.2vw,4.8rem)]"
           >
-            <span>CORE </span>
-            <span className="text-[#2457FF]">
-              <PopTypewriterText
-                text="ARSENAL"
-                cursorColor="#FF3535"
-                speedMs={65}
-                reducedMotion={reducedMotion}
-              />
-            </span>
+            <span>{headingLead} </span>
+            {headingAccent && (
+              <span className="text-[#2457FF]">
+                <PopTypewriterText
+                  text={headingAccent}
+                  cursorColor="#FF3535"
+                  speedMs={65}
+                  reducedMotion={reducedMotion}
+                />
+              </span>
+            )}
           </h2>
 
           <Link
             href="/skills"
             className="inline-flex w-fit items-center gap-2 border-2 border-[#101010] bg-[#FFFFFF] px-5 py-3 text-xs font-black uppercase tracking-[0.18em] text-[#101010] pop-shadow-sm hover:bg-[#101010] hover:text-[#FFFFFF] transition-colors"
           >
-            View All Skills
+            {siteCopy.skillsViewMore || "View All Skills"}
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>

@@ -7,6 +7,8 @@ import { motion } from "framer-motion";
 import { ArrowRight, Award } from "lucide-react";
 import type { Certification } from "@/app/lib/types";
 import { prioritizeFeatured } from "@/app/lib/contentOrdering";
+import { usePortfolioContent } from "../PortfolioContentProvider";
+import { getSiteCopy } from "@/app/lib/siteCopy";
 import { POP_EASE, POP_VIEWPORT } from "./motion/transitions";
 import { PopTypewriterText, SectionIndexRule } from "./motion/motionPrimitives";
 import { getPopAccent, getPopAccentText } from "./popArtTokens";
@@ -22,6 +24,11 @@ export default function PopCertifications({
 }: PopCertificationsProps) {
   const [certs, setCerts] = useState<Certification[]>([]);
   const [loading, setLoading] = useState(true);
+  const { content } = usePortfolioContent();
+  const siteCopy = getSiteCopy(content);
+  const headingParts = (content?.siteCopy?.certificationsHeading?.trim() || "VERIFIED CREDENTIALS").split(/\s+/);
+  const headingLead = headingParts.length > 1 ? headingParts.slice(0, -1).join(" ") : headingParts[0];
+  const headingAccent = headingParts.length > 1 ? headingParts[headingParts.length - 1] : "";
 
   useEffect(() => {
     fetch("/api/admin/certifications")
@@ -53,22 +60,24 @@ export default function PopCertifications({
             id="certifications-heading"
             className="font-bold uppercase leading-[0.9] tracking-[-0.035em] text-[#101010] text-[clamp(2.2rem,5vw,4.5rem)]"
           >
-            <span>VERIFIED </span>
-            <span className="text-[#2457FF]">
-              <PopTypewriterText
-                text="CREDENTIALS"
-                cursorColor="#FF3535"
-                speedMs={50}
-                reducedMotion={reducedMotion}
-              />
-            </span>
+            <span>{headingLead} </span>
+            {headingAccent && (
+              <span className="text-[#2457FF]">
+                <PopTypewriterText
+                  text={headingAccent}
+                  cursorColor="#FF3535"
+                  speedMs={50}
+                  reducedMotion={reducedMotion}
+                />
+              </span>
+            )}
           </h2>
 
           <Link
             href="/certifications"
             className="inline-flex w-fit items-center gap-2 border-2 border-[#101010] bg-[#FFFFFF] px-5 py-3 text-xs font-black uppercase tracking-[0.18em] text-[#101010] pop-shadow-sm hover:bg-[#FFD83D] transition-colors"
           >
-            All Certifications ({certs.length})
+            {siteCopy.certificationsViewMore || "All Certifications"} ({certs.length})
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>

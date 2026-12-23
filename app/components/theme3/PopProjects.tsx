@@ -7,6 +7,8 @@ import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Code2 } from "lucide-react";
 import type { Project } from "@/app/lib/types";
 import { prioritizeFeatured } from "@/app/lib/contentOrdering";
+import { usePortfolioContent } from "../PortfolioContentProvider";
+import { getSiteCopy } from "@/app/lib/siteCopy";
 import { POP_EASE, POP_VIEWPORT } from "./motion/transitions";
 import {
   PopTiltCard,
@@ -26,6 +28,11 @@ export default function PopProjects({
 }: PopProjectsProps) {
   const [projects, setProjects] = useState<Project[]>([]);
   const [loading, setLoading] = useState(true);
+  const { content } = usePortfolioContent();
+  const siteCopy = getSiteCopy(content);
+  const headingParts = (content?.siteCopy?.projectsHeading?.trim() || "FEATURED WORKS").split(/\s+/);
+  const headingLead = headingParts.length > 1 ? headingParts.slice(0, -1).join(" ") : headingParts[0];
+  const headingAccent = headingParts.length > 1 ? headingParts[headingParts.length - 1] : "";
 
   useEffect(() => {
     fetch("/api/admin/projects")
@@ -55,22 +62,24 @@ export default function PopProjects({
             id="projects-heading"
             className="font-bold uppercase leading-[0.88] tracking-[-0.035em] text-[#101010] text-[clamp(2.4rem,5.8vw,5.4rem)]"
           >
-            <span>FEATURED </span>
-            <span className="text-[#FF3535]">
-              <PopTypewriterText
-                text="WORKS"
-                cursorColor="#2457FF"
-                speedMs={70}
-                reducedMotion={reducedMotion}
-              />
-            </span>
+            <span>{headingLead} </span>
+            {headingAccent && (
+              <span className="text-[#FF3535]">
+                <PopTypewriterText
+                  text={headingAccent}
+                  cursorColor="#2457FF"
+                  speedMs={70}
+                  reducedMotion={reducedMotion}
+                />
+              </span>
+            )}
           </h2>
 
           <Link
             href="/projects"
             className="inline-flex w-fit items-center gap-2 border-2 border-[#101010] bg-[#FFD83D] px-5 py-3 text-xs font-black uppercase tracking-[0.18em] text-[#101010] pop-shadow-sm hover:bg-[#101010] hover:text-[#FFFFFF] transition-colors"
           >
-            All Projects ({projects.length})
+            {siteCopy.projectsViewMore || "All Projects"} ({projects.length})
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>

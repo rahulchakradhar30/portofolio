@@ -4,6 +4,7 @@ import React, { useState, type ChangeEvent, type FormEvent } from "react";
 import Link from "next/link";
 import { ArrowUpRight, CheckCircle2, Mail, MapPin, Send } from "lucide-react";
 import type { PortfolioContent } from "@/app/lib/types";
+import { getSiteCopy } from "@/app/lib/siteCopy";
 import {
   MagneticButton,
   PopReveal,
@@ -36,6 +37,14 @@ export default function PopContact({
 
   const email = content?.email || "hello@rahulchakradhar.dev";
   const location = content?.location || "Bengaluru, Karnataka";
+  const siteCopy = getSiteCopy(content);
+  const headingParts = (content?.siteCopy?.contactHeading?.trim() || "LET'S BUILD BOLD.").split(/\s+/);
+  const headingLead = headingParts.length > 1 ? headingParts.slice(0, -1).join(" ") : headingParts[0];
+  const headingAccent = headingParts.length > 1 ? headingParts[headingParts.length - 1] : "";
+  const introBody =
+    content?.siteCopy?.contactIntroBody?.trim() ||
+    siteCopy.contactSubtitle ||
+    "Have an ambitious AI product, full-stack platform, or creative collaboration in mind? Send a direct note below.";
 
   const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -107,20 +116,22 @@ export default function PopContact({
                 id="contact-heading"
                 className="font-bold uppercase leading-[0.88] tracking-[-0.035em] text-[#101010] text-[clamp(2.4rem,5.2vw,4.8rem)]"
               >
-                <span>LET&apos;S BUILD </span>
-                <span className="text-[#2457FF]">
-                  <PopTypewriterText
-                    text="BOLD."
-                    cursorColor="#FF3535"
-                    speedMs={80}
-                    reducedMotion={reducedMotion}
-                  />
-                </span>
+                <span>{headingLead} </span>
+                {headingAccent && (
+                  <span className="text-[#2457FF]">
+                    <PopTypewriterText
+                      text={headingAccent}
+                      cursorColor="#FF3535"
+                      speedMs={80}
+                      reducedMotion={reducedMotion}
+                    />
+                  </span>
+                )}
               </h2>
 
               <PopReveal delay={0.12} reducedMotion={reducedMotion}>
                 <p className="mt-6 text-base sm:text-lg font-medium leading-relaxed text-[#101010]/75 max-w-md">
-                  Have an ambitious AI product, full-stack platform, or creative collaboration in mind? Send a direct note below.
+                  {introBody}
                 </p>
               </PopReveal>
 
