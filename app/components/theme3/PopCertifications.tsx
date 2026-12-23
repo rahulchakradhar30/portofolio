@@ -46,11 +46,9 @@ export default function PopCertifications({
       .finally(() => setLoading(false));
   }, []);
 
-  // Show Admin-selected top 3 spotlight certifications on homepage (fallback to first 3 if none marked featured)
+  // Always show 4 certifications on desktop (Admin-featured first, filled from remaining ordered list)
   const primaryCerts = useMemo(() => {
-    const ordered = prioritizeFeatured(certs);
-    const featured = ordered.filter((c) => Boolean(c.featured));
-    return (featured.length > 0 ? featured : ordered).slice(0, 3);
+    return prioritizeFeatured(certs).slice(0, 4);
   }, [certs]);
 
   const marqueeCerts = useMemo(() => {
@@ -153,18 +151,11 @@ export default function PopCertifications({
             {siteCopy.certificationsEmpty || "No certifications published yet."}
           </div>
         ) : (
-          /* Mobile: Spacious 2-col editorial (#1 full-width + #2/#3 side-by-side) — Desktop locked: 6/3/3 */
-          <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-12 gap-3 sm:gap-6">
+          /* Mobile/Tablet: 2×2 grid — Desktop: crisp 4-in-a-row showcase */
+          <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
             {primaryCerts.map((cert, idx) => {
               const isHeroCert = idx === 0;
-              const colSpan =
-                primaryCerts.length === 1
-                  ? "col-span-2 lg:col-span-12"
-                  : primaryCerts.length === 2
-                  ? "col-span-2 sm:col-span-1 md:col-span-1 lg:col-span-6"
-                  : idx === 0
-                  ? "col-span-2 md:col-span-2 lg:col-span-6"
-                  : "col-span-1 md:col-span-1 lg:col-span-3";
+              const colSpan = "col-span-1";
               const accent = getPopAccent(idx);
               const shadowClass =
                 idx % 3 === 0
@@ -200,9 +191,7 @@ export default function PopCertifications({
                     >
                       <Link
                         href={`/certifications/${cert.id}`}
-                        className={`relative block w-full overflow-hidden border-b-2 border-[#101010] bg-[#FFFFFF] ${
-                          isHeroCert ? "aspect-[16/10] sm:aspect-[16/9]" : "aspect-[4/3] sm:aspect-[16/10]"
-                        }`}
+                        className="relative block w-full overflow-hidden border-b-2 border-[#101010] bg-[#FFFFFF] aspect-[4/3] sm:aspect-[16/10]"
                       >
                         {cert.image ? (
                           <Image
@@ -252,14 +241,12 @@ export default function PopCertifications({
                             </span>
                           </div>
                           <h3
-                            className={`font-bold uppercase leading-snug tracking-[-0.02em] text-[#101010] group-hover:text-[#2457FF] transition-colors break-words ${
-                              isHeroCert ? "text-base sm:text-3xl" : "text-xs sm:text-xl line-clamp-2"
-                            }`}
+                            className="font-bold uppercase leading-snug tracking-[-0.02em] text-[#101010] group-hover:text-[#2457FF] transition-colors break-words text-xs sm:text-lg line-clamp-2"
                           >
                             {cert.title}
                           </h3>
-                          {isHeroCert && cert.description && (
-                            <p className="mt-2 sm:mt-2.5 text-xs sm:text-base leading-relaxed text-[#101010]/70 line-clamp-2 max-w-2xl">
+                          {cert.description && (
+                            <p className="hidden sm:block mt-2 text-xs sm:text-sm leading-relaxed text-[#101010]/70 line-clamp-2">
                               {cert.description}
                             </p>
                           )}
