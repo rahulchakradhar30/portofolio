@@ -127,7 +127,7 @@ export default function HirePageClient() {
     ].filter((s) => Boolean(s.href));
 
     const popInputCls =
-      "w-full border-2 border-[#101010] bg-[#FFFFFF] px-4 py-3 text-base sm:text-sm font-bold text-[#101010] placeholder:text-[#101010]/40 outline-none transition-all duration-200 focus:bg-[#FFD83D]/15 focus:-translate-y-0.5 focus:shadow-[5px_5px_0px_#2457FF]";
+      "w-full border-[1.5px] sm:border-2 border-[#101010] bg-[#FFFFFF] px-2.5 py-1.5 sm:px-4 sm:py-3 text-[12px] sm:text-sm font-bold text-[#101010] placeholder:text-[#101010]/40 outline-none transition-all duration-200 focus:bg-[#FFD83D]/15 focus:-translate-y-0.5 focus:shadow-[3px_3px_0px_#2457FF] sm:focus:shadow-[5px_5px_0px_#2457FF]";
 
     const trustBadges = [
       { icon: Clock3, label: "Fast Reply", color: "#FFD83D", text: "#101010" },
@@ -136,50 +136,50 @@ export default function HirePageClient() {
     ];
 
     return (
-      <main className="popart-root min-h-screen px-3 pb-24 pt-5 sm:px-6 sm:pt-12 lg:px-12 border-b-2 border-[#101010] overflow-x-clip">
+      <main className="popart-root min-h-screen px-2.5 pb-16 pt-3 sm:px-6 sm:pt-12 sm:pb-20 lg:px-12 border-b-2 border-[#101010] overflow-x-clip">
         <div className="mx-auto max-w-[1440px]">
-          <div className="mb-5 sm:mb-8 flex flex-nowrap items-center justify-between gap-2 sm:gap-3">
+          <div className="mb-3 sm:mb-8 flex flex-nowrap items-center justify-between gap-2 sm:gap-3">
             <BackButton
               fallback="/"
-              className="inline-flex items-center gap-1.5 sm:gap-2 border-2 border-[#101010] bg-[#FFFFFF] px-3 py-1.5 sm:px-4 sm:py-2 text-[10px] sm:text-xs font-black uppercase tracking-[0.14em] sm:tracking-[0.18em] text-[#101010] pop-shadow-sm hover:bg-[#FFD83D] transition-colors shrink-0"
+              className="inline-flex items-center gap-1 sm:gap-2 border-[1.5px] sm:border-2 border-[#101010] bg-[#FFFFFF] px-2.5 py-1 sm:px-4 sm:py-2 text-[9px] sm:text-xs font-black uppercase tracking-[0.12em] sm:tracking-[0.18em] text-[#101010] pop-shadow-sm hover:bg-[#FFD83D] transition-colors shrink-0"
             >
-              <ArrowLeft className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+              <ArrowLeft className="h-3 w-3 sm:h-4 sm:w-4" />
               Back
             </BackButton>
 
             {showAvailability && (
-              <div className="inline-flex items-center gap-1.5 sm:gap-2 border-2 border-[#101010] bg-[#FFFFFF] px-2.5 py-1.5 sm:px-3.5 sm:py-2 text-[clamp(7px,2vw,10px)] sm:text-[10px] font-black uppercase tracking-[0.12em] sm:tracking-[0.2em] pop-shadow-sm whitespace-nowrap truncate">
-                <span className="h-2 w-2 sm:h-2.5 sm:w-2.5 rounded-full bg-[#2457FF] pop-pulse-scale shrink-0" />
+              <div className="inline-flex items-center gap-1.5 sm:gap-2 border-[1.5px] sm:border-2 border-[#101010] bg-[#FFFFFF] px-2 py-1 sm:px-3.5 sm:py-2 text-[8px] sm:text-[10px] font-black uppercase tracking-[0.1em] sm:tracking-[0.2em] pop-shadow-sm whitespace-nowrap truncate">
+                <span className="h-1.5 w-1.5 sm:h-2.5 sm:w-2.5 rounded-full bg-[#2457FF] pop-pulse-scale shrink-0" />
                 <span className="truncate">{availability}</span>
               </div>
             )}
           </div>
 
-          <div className="grid gap-6 sm:gap-10 lg:grid-cols-[0.98fr_1.02fr] lg:items-start">
+          <div className="grid gap-3 sm:gap-10 lg:grid-cols-[0.98fr_1.02fr] lg:items-start">
             {/* Left High-Trust Brief Column */}
             <motion.section
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, ease: POP_EASE.editorial }}
-              className="space-y-4 sm:space-y-7"
+              className="space-y-2.5 sm:space-y-7"
             >
-              <div className="border-2 border-[#101010] bg-[#FFFFFF] p-4 sm:p-8 pop-shadow-md">
-                <div className="inline-flex items-center gap-1.5 sm:gap-2 border-2 border-[#101010] bg-[#FFD83D] px-2.5 py-0.5 sm:px-3 sm:py-1 text-[9px] sm:text-[10px] font-black uppercase tracking-[0.18em] sm:tracking-[0.22em] text-[#101010]">
-                  <Users className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+              <div className="border-[1.5px] sm:border-2 border-[#101010] bg-[#FFFFFF] p-3 sm:p-8 pop-shadow-md">
+                <div className="inline-flex items-center gap-1 sm:gap-2 border border-[#101010] sm:border-2 bg-[#FFD83D] px-2 py-0.5 sm:px-3 sm:py-1 text-[8px] sm:text-[10px] font-black uppercase tracking-[0.16em] sm:tracking-[0.22em] text-[#101010]">
+                  <Users className="h-2.5 w-2.5 sm:h-3.5 sm:w-3.5" />
                   Hire Request
                 </div>
-                <h1 className="mt-3 sm:mt-5 font-bold uppercase leading-[0.88] tracking-[-0.035em] text-[#101010] text-[clamp(1.75rem,8vw,2.6rem)] sm:text-[clamp(2.3rem,5.4vw,4.4rem)] break-words">
+                <h1 className="mt-2 sm:mt-5 font-bold uppercase leading-[0.9] tracking-[-0.03em] text-[#101010] text-[clamp(1.35rem,6vw,2rem)] sm:text-[clamp(2.3rem,5.4vw,4.4rem)] break-words">
                   <span>HIRE RAHUL </span>
                   <span className="text-[#2457FF]">
                     <PopTypewriterText text="NOW." cursorColor="#FF3535" speedMs={75} immediate />
                   </span>
                 </h1>
-                <p className="mt-4 max-w-2xl text-sm sm:text-base font-medium leading-relaxed text-[#101010]/75 border-l-4 border-[#FF3535] pl-4">
+                <p className="mt-2 sm:mt-4 max-w-2xl text-[11px] sm:text-base font-medium leading-snug sm:leading-relaxed text-[#101010]/75 border-l-[3px] sm:border-l-4 border-[#FF3535] pl-2.5 sm:pl-4 line-clamp-2 sm:line-clamp-none">
                   For companies, founders, and teams hiring for web engineering, AI systems, design, or strategic digital execution. Share the scope and it lands straight in the admin inbox.
                 </p>
 
                 {/* Trust Badges */}
-                <div className="mt-6 flex flex-wrap gap-2">
+                <div className="mt-2.5 sm:mt-6 flex flex-wrap gap-1.5 sm:gap-2">
                   {trustBadges.map((badge, idx) => {
                     const Icon = badge.icon;
                     return (
@@ -188,10 +188,10 @@ export default function HirePageClient() {
                         initial={{ opacity: 0, y: 10, scale: 0.92 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         transition={{ duration: 0.4, delay: 0.1 + idx * 0.08, ease: POP_EASE.editorial }}
-                        className="inline-flex items-center gap-1.5 border-2 border-[#101010] px-3 py-1.5 text-[10px] font-black uppercase tracking-[0.16em] pop-shadow-sm"
+                        className="inline-flex items-center gap-1 sm:gap-1.5 border border-[#101010] sm:border-2 px-2 py-0.5 sm:px-3 sm:py-1.5 text-[8px] sm:text-[10px] font-black uppercase tracking-[0.1em] sm:tracking-[0.16em] pop-shadow-sm"
                         style={{ backgroundColor: badge.color, color: badge.text }}
                       >
-                        <Icon className="h-3.5 w-3.5 shrink-0" />
+                        <Icon className="h-2.5 w-2.5 sm:h-3.5 sm:w-3.5 shrink-0" />
                         {badge.label}
                       </motion.span>
                     );
@@ -199,13 +199,13 @@ export default function HirePageClient() {
                 </div>
               </div>
 
-              {/* 4 Scope Guide Cards — crisp 2x2 editorial grid on mobile */}
-              <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
+              {/* 4 Scope Guide Cards — ultra-compact 4-in-a-row strip on mobile, full 2x2 on sm+ */}
+              <div className="grid grid-cols-4 sm:grid-cols-2 gap-1.5 sm:gap-4">
                 {[
-                  { icon: Building2, title: 'Company / Client', text: 'Add your organization details so the request is easy to track.', color: '#2457FF', textOn: '#FFFFFF' },
-                  { icon: Briefcase, title: 'Project Scope', text: 'Describe the work, expected outcome, and collaboration style.', color: '#FF3535', textOn: '#FFFFFF' },
-                  { icon: CalendarDays, title: 'Timeline', text: 'Let me know if the work is urgent, flexible, or planned.', color: '#FFD83D', textOn: '#101010' },
-                  { icon: DollarSign, title: 'Budget Range', text: 'Sharing a range helps match the request to the right solution.', color: '#101010', textOn: '#FFFFFF' },
+                  { icon: Building2, title: 'Company / Client', short: 'Client', text: 'Add your organization details so the request is easy to track.', color: '#2457FF', textOn: '#FFFFFF' },
+                  { icon: Briefcase, title: 'Project Scope', short: 'Scope', text: 'Describe the work, expected outcome, and collaboration style.', color: '#FF3535', textOn: '#FFFFFF' },
+                  { icon: CalendarDays, title: 'Timeline', short: 'Timeline', text: 'Let me know if the work is urgent, flexible, or planned.', color: '#FFD83D', textOn: '#101010' },
+                  { icon: DollarSign, title: 'Budget Range', short: 'Budget', text: 'Sharing a range helps match the request to the right solution.', color: '#101010', textOn: '#FFFFFF' },
                 ].map((item, idx) => {
                   const Icon = item.icon;
                   return (
@@ -215,23 +215,26 @@ export default function HirePageClient() {
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.45, delay: 0.14 + idx * 0.06, ease: POP_EASE.editorial }}
                       whileHover={{ y: -3 }}
-                      className="border-2 border-[#101010] bg-[#FFFFFF] p-3 sm:p-4 pop-shadow-sm transition-shadow hover:shadow-[6px_6px_0px_#2457FF]"
+                      className="border-[1.5px] sm:border-2 border-[#101010] bg-[#FFFFFF] p-2 sm:p-4 text-center sm:text-left pop-shadow-sm transition-shadow hover:shadow-[6px_6px_0px_#2457FF]"
                     >
                       <div
-                        className="inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center border-2 border-[#101010]"
+                        className="mx-auto sm:mx-0 inline-flex h-6 w-6 sm:h-9 sm:w-9 items-center justify-center border border-[#101010] sm:border-2"
                         style={{ backgroundColor: item.color, color: item.textOn }}
                       >
-                        <Icon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                        <Icon className="h-3 w-3 sm:h-4 sm:w-4" />
                       </div>
-                      <h3 className="mt-2 sm:mt-3 text-[10px] sm:text-xs font-black uppercase tracking-[0.08em] sm:tracking-[0.12em] text-[#101010] leading-tight">{item.title}</h3>
-                      <p className="mt-1 sm:mt-1.5 text-[11px] sm:text-sm leading-snug sm:leading-relaxed text-[#101010]/70">{item.text}</p>
+                      <h3 className="mt-1 sm:mt-3 text-[8px] sm:text-xs font-black uppercase tracking-[0.06em] sm:tracking-[0.12em] text-[#101010] leading-tight">
+                        <span className="sm:hidden">{item.short}</span>
+                        <span className="hidden sm:inline">{item.title}</span>
+                      </h3>
+                      <p className="hidden sm:block mt-1.5 text-sm leading-relaxed text-[#101010]/70">{item.text}</p>
                     </motion.div>
                   );
                 })}
               </div>
 
-              {/* Direct Email Copy + Location + Socials */}
-              <div className="space-y-3">
+              {/* Direct Email Copy + Location + Socials — hidden above form on mobile to keep form immediately visible */}
+              <div className="hidden sm:block space-y-3">
                 <div className="flex items-center justify-between gap-2 border-2 border-[#101010] bg-[#FFFFFF] p-3.5 sm:p-4 pop-shadow-sm">
                   <a
                     href={`mailto:${email}`}
@@ -303,9 +306,9 @@ export default function HirePageClient() {
                 className="relative z-10 border-2 border-[#101010] bg-[#FFFFFF] pop-shadow-blue"
               >
                 {/* Header Strip */}
-                <div className="flex items-center justify-between border-b-2 border-[#101010] bg-[#101010] px-5 sm:px-8 py-3.5 text-[#FFFFFF]">
-                  <div className="flex items-center gap-2.5 text-[10px] font-black uppercase tracking-[0.22em]">
-                    <span className="h-2.5 w-2.5 rounded-full bg-[#FF3535] pop-pulse-scale" />
+                <div className="flex items-center justify-between border-b-[1.5px] sm:border-b-2 border-[#101010] bg-[#101010] px-3 sm:px-8 py-2 sm:py-3.5 text-[#FFFFFF]">
+                  <div className="flex items-center gap-2 text-[9px] sm:text-[10px] font-black uppercase tracking-[0.18em] sm:tracking-[0.22em]">
+                    <span className="h-2 w-2 sm:h-2.5 sm:w-2.5 rounded-full bg-[#FF3535] pop-pulse-scale" />
                     <span>PROJECT BRIEF / HIRE FORM</span>
                   </div>
                   <span className="hidden sm:inline text-[10px] font-bold uppercase tracking-[0.2em] text-[#FFD83D]">
@@ -313,32 +316,32 @@ export default function HirePageClient() {
                   </span>
                 </div>
 
-                <form onSubmit={handleSubmit} className="bg-[#F3F3F3] p-3.5 sm:p-8">
+                <form onSubmit={handleSubmit} className="bg-[#F3F3F3] p-3 sm:p-8">
                   <AnimatePresence>
                     {status && (
                       <motion.div
                         initial={{ opacity: 0, y: 8, scale: 0.98 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: -6 }}
-                        className={`mb-4 sm:mb-5 flex items-center gap-2 border-2 border-[#101010] px-3 sm:px-4 py-2.5 sm:py-3 text-[11px] sm:text-xs font-black uppercase tracking-[0.12em] pop-shadow-sm ${status.type === 'success' ? 'bg-[#FFD83D] text-[#101010]' : 'bg-[#FF3535] text-[#FFFFFF]'}`}
+                        className={`mb-3 sm:mb-5 flex items-center gap-2 border-2 border-[#101010] px-3 sm:px-4 py-2 sm:py-3 text-[10px] sm:text-xs font-black uppercase tracking-[0.12em] pop-shadow-sm ${status.type === 'success' ? 'bg-[#FFD83D] text-[#101010]' : 'bg-[#FF3535] text-[#FFFFFF]'}`}
                       >
-                        {status.type === 'success' && <CheckCircle2 className="h-4 w-4 shrink-0" />}
+                        {status.type === 'success' && <CheckCircle2 className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />}
                         <span>{status.message}</span>
                       </motion.div>
                     )}
                   </AnimatePresence>
 
-                  <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
+                  <div className="grid grid-cols-2 gap-2 sm:gap-4">
                     {[
                       { id: 'pop-hire-full-name', label: 'Full Name *', value: formData.fullName, key: 'fullName', placeholder: 'Your name', type: 'text', required: true },
-                      { id: 'pop-hire-company', label: 'Company / Organization', value: formData.companyName, key: 'companyName', placeholder: 'Company name', type: 'text', required: false },
+                      { id: 'pop-hire-company', label: 'Company / Org', value: formData.companyName, key: 'companyName', placeholder: 'Company name', type: 'text', required: false },
                       { id: 'pop-hire-email', label: 'Email *', value: formData.email, key: 'email', placeholder: 'name@company.com', type: 'email', required: true },
-                      { id: 'pop-hire-phone', label: 'Phone', value: formData.phone, key: 'phone', placeholder: 'Optional phone number', type: 'text', required: false },
+                      { id: 'pop-hire-phone', label: 'Phone', value: formData.phone, key: 'phone', placeholder: 'Optional', type: 'text', required: false },
                       { id: 'pop-hire-website', label: 'Website', value: formData.website, key: 'website', placeholder: 'https://...', type: 'text', required: false },
-                      { id: 'pop-hire-role', label: 'Role / Title Needed', value: formData.role, key: 'role', placeholder: 'E.g. Developer, Designer', type: 'text', required: false },
+                      { id: 'pop-hire-role', label: 'Role Needed', value: formData.role, key: 'role', placeholder: 'Developer / AI', type: 'text', required: false },
                     ].map((f) => (
                       <div key={f.id}>
-                        <label htmlFor={f.id} className="mb-1.5 block text-[10px] font-black uppercase tracking-[0.18em] text-[#101010]">
+                        <label htmlFor={f.id} className="mb-1 sm:mb-1.5 block text-[8.5px] sm:text-[10px] font-black uppercase tracking-[0.12em] sm:tracking-[0.18em] text-[#101010]">
                           {f.label}
                         </label>
                         <input
@@ -354,7 +357,7 @@ export default function HirePageClient() {
                     ))}
 
                     <div>
-                      <label htmlFor="pop-hire-project-type" className="mb-1.5 block text-[10px] font-black uppercase tracking-[0.18em] text-[#101010]">Project Type</label>
+                      <label htmlFor="pop-hire-project-type" className="mb-1 sm:mb-1.5 block text-[8.5px] sm:text-[10px] font-black uppercase tracking-[0.12em] sm:tracking-[0.18em] text-[#101010]">Project Type</label>
                       <select
                         id="pop-hire-project-type"
                         value={formData.projectType}
@@ -366,7 +369,7 @@ export default function HirePageClient() {
                     </div>
 
                     <div>
-                      <label htmlFor="pop-hire-timeline" className="mb-1.5 block text-[10px] font-black uppercase tracking-[0.18em] text-[#101010]">Timeline</label>
+                      <label htmlFor="pop-hire-timeline" className="mb-1 sm:mb-1.5 block text-[8.5px] sm:text-[10px] font-black uppercase tracking-[0.12em] sm:tracking-[0.18em] text-[#101010]">Timeline</label>
                       <select
                         id="pop-hire-timeline"
                         value={formData.timeline}
@@ -378,7 +381,7 @@ export default function HirePageClient() {
                     </div>
 
                     <div className="col-span-2">
-                      <label htmlFor="pop-hire-budget" className="mb-1.5 block text-[10px] font-black uppercase tracking-[0.18em] text-[#101010]">Budget Range</label>
+                      <label htmlFor="pop-hire-budget" className="mb-1 sm:mb-1.5 block text-[8.5px] sm:text-[10px] font-black uppercase tracking-[0.12em] sm:tracking-[0.18em] text-[#101010]">Budget Range</label>
                       <input
                         id="pop-hire-budget"
                         value={formData.budget}
@@ -389,15 +392,15 @@ export default function HirePageClient() {
                     </div>
 
                     <div className="col-span-2">
-                      <label htmlFor="pop-hire-description" className="mb-1.5 block text-[10px] font-black uppercase tracking-[0.18em] text-[#101010]">Project Description *</label>
+                      <label htmlFor="pop-hire-description" className="mb-1 sm:mb-1.5 block text-[8.5px] sm:text-[10px] font-black uppercase tracking-[0.12em] sm:tracking-[0.18em] text-[#101010]">Project Description *</label>
                       <textarea
                         id="pop-hire-description"
-                        rows={5}
+                        rows={3}
                         value={formData.description}
                         onChange={(e) => handleChange('description', e.target.value)}
-                        placeholder="Describe your project goals, deliverables, and expectations..."
+                        placeholder="Describe your project goals and expectations..."
                         required
-                        className={`${popInputCls} resize-none`}
+                        className={`${popInputCls} sm:min-h-[120px] resize-none`}
                       />
                     </div>
                   </div>
@@ -405,10 +408,10 @@ export default function HirePageClient() {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="group mt-6 inline-flex w-full min-h-[52px] items-center justify-center gap-2 border-2 border-[#101010] bg-[#101010] px-6 py-3.5 text-xs font-black uppercase tracking-[0.2em] text-[#FFFFFF] pop-shadow-yellow hover:bg-[#FF3535] disabled:opacity-60 transition-colors cursor-pointer"
+                    className="group mt-3 sm:mt-6 inline-flex w-full min-h-[40px] sm:min-h-[52px] items-center justify-center gap-2 border-2 border-[#101010] bg-[#101010] px-5 py-2.5 sm:px-6 sm:py-3.5 text-[10px] sm:text-xs font-black uppercase tracking-[0.18em] sm:tracking-[0.2em] text-[#FFFFFF] pop-shadow-yellow hover:bg-[#FF3535] disabled:opacity-60 transition-colors cursor-pointer"
                   >
                     <span>{loading ? 'Sending Request...' : 'Submit Hire Request'}</span>
-                    <Send className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5" />
+                    <Send className="h-3.5 w-3.5 sm:h-4 sm:w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5" />
                   </button>
                 </form>
               </motion.div>
