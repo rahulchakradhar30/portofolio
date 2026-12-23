@@ -70,15 +70,6 @@ export default function PopHeader({
     }
   }, [menuOpen]);
 
-  const monogram =
-    brandName
-      .trim()
-      .split(/\s+/)
-      .map((w) => w[0])
-      .join("")
-      .slice(0, 2)
-      .toUpperCase() || "RC";
-
   return (
     <>
       <header className="sticky top-0 z-50 w-full bg-[#FFFFFF] border-b-2 border-[#101010]">
@@ -88,28 +79,9 @@ export default function PopHeader({
           style={reducedMotion ? { scaleX: 0 } : { scaleX }}
         />
 
-        <div className="mx-auto flex h-16 md:h-20 max-w-[1600px] items-center justify-between px-4 sm:px-6 lg:px-12">
-          {/* Brand Mark */}
-          <a
-            href="#home"
-            className="group flex items-center gap-3 focus:outline-none"
-            aria-label={brandName}
-          >
-            <span className="flex h-10 w-10 items-center justify-center border-2 border-[#101010] bg-[#FFD83D] text-sm font-black tracking-tight text-[#101010] pop-shadow-sm transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
-              {monogram}
-            </span>
-            <span className="hidden sm:flex flex-col leading-none">
-              <span className="text-sm font-black uppercase tracking-[-0.02em] text-[#101010]">
-                {brandName}
-              </span>
-              <span className="mt-1 text-[10px] font-bold uppercase tracking-[0.22em] text-[#2457FF]">
-                Pop Art Edition
-              </span>
-            </span>
-          </a>
-
+        <div className="mx-auto flex h-16 md:h-20 max-w-[1600px] items-center justify-end lg:justify-between px-4 sm:px-6 lg:px-12">
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-1" aria-label="Primary navigation">
+          <nav className="hidden lg:flex items-center gap-1 -ml-3.5" aria-label="Primary navigation">
             {navSections.map((sec) => {
               const href = SECTION_HASH_MAP[sec.id] || `#${sec.id}`;
               const isActive = activeId === sec.id;
