@@ -219,20 +219,20 @@ export default function PopMobileDock({ sections = [] }: PopMobileDockProps) {
 
       {/* Floating Bottom Dock with Integrated Menu Button */}
       <div
-        style={{ bottom: "max(14px, env(safe-area-inset-bottom))" }}
+        style={{ bottom: "max(10px, env(safe-area-inset-bottom))" }}
         className="fixed left-3 right-3 z-50 lg:hidden pointer-events-none flex justify-center"
       >
         <nav
           aria-label="Mobile navigation dock"
-          className="pointer-events-auto relative w-full max-w-[420px] border-2 border-[#101010] bg-[#FFFFFF] pop-shadow-md overflow-hidden"
+          className="pointer-events-auto relative w-full max-w-[376px] border-2 border-[#101010] bg-[#FFFFFF] pop-shadow-md overflow-hidden"
         >
           {/* Micro Scroll-Progress Hairline */}
           <motion.div
-            className="h-[3px] w-full bg-[#2457FF] origin-left"
+            className="h-[2.5px] w-full bg-[#2457FF] origin-left"
             style={{ scaleX }}
           />
 
-          <div className="flex items-center justify-between gap-1 p-1.5">
+          <div className="flex items-center justify-between gap-1 p-1">
             {isEnabled &&
               dockItems.map((item) => {
                 const meta = ITEM_META[item.id];
@@ -262,8 +262,8 @@ export default function PopMobileDock({ sections = [] }: PopMobileDockProps) {
                 );
 
                 const itemClass = isHighlight
-                  ? "relative flex h-[48px] flex-[1.08] flex-col items-center justify-center gap-0.5 border-2 border-[#101010] bg-[#2457FF] text-[9px] font-black uppercase tracking-[0.1em] text-[#FFFFFF] active:bg-[#101010] transition-colors"
-                  : `relative flex h-[48px] flex-1 flex-col items-center justify-center gap-0.5 text-[9px] font-black uppercase tracking-[0.1em] transition-colors ${
+                  ? "relative flex h-[44px] flex-[1.08] flex-col items-center justify-center gap-0.5 border-2 border-[#101010] bg-[#2457FF] text-[8.5px] font-black uppercase tracking-[0.09em] text-[#FFFFFF] active:bg-[#101010] transition-colors"
+                  : `relative flex h-[44px] flex-1 flex-col items-center justify-center gap-0.5 text-[8.5px] font-black uppercase tracking-[0.09em] transition-colors ${
                       isActive ? "text-[#101010]" : "text-[#101010]/65"
                     }`;
 
@@ -300,7 +300,7 @@ export default function PopMobileDock({ sections = [] }: PopMobileDockProps) {
               onClick={() => setMenuOpen((prev) => !prev)}
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
-              className={`relative flex h-[48px] flex-1 flex-col items-center justify-center gap-0.5 border-2 border-[#101010] text-[9px] font-black uppercase tracking-[0.1em] transition-colors cursor-pointer ${
+              className={`relative flex h-[44px] flex-1 flex-col items-center justify-center gap-0.5 border-2 border-[#101010] text-[8.5px] font-black uppercase tracking-[0.09em] transition-colors cursor-pointer ${
                 menuOpen
                   ? "bg-[#FF3535] text-[#FFFFFF]"
                   : "bg-[#101010] text-[#FFFFFF] active:bg-[#2457FF]"
