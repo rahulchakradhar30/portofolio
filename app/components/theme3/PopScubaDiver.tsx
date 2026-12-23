@@ -20,11 +20,12 @@ export default function PopScubaDiver() {
 
     const w0 = window.innerWidth;
     const h0 = window.innerHeight;
-    let currentX = w0 * 0.7;
-    let currentY = h0 * 0.2;
+    let currentX = w0 * 0.62;
+    let currentY = h0 * 0.28;
     let targetY = currentY;
-    let currentTilt = -4;
-    let facingRight = false;
+    let currentTilt = -3;
+    let facingRight = false; // start swimming LEFT straight across the center!
+    let vx = w0 < 640 ? -0.58 : -0.92;
     let lastScrollY = window.scrollY;
     let scrollPitch = 0;
     let time = 0;
@@ -34,7 +35,7 @@ export default function PopScubaDiver() {
       const h = window.innerHeight;
       const docHeight = Math.max(1, document.documentElement.scrollHeight - h);
       const progress = Math.max(0, Math.min(1, window.scrollY / docHeight));
-      targetY = h * (0.16 + progress * 0.5);
+      targetY = h * (0.18 + progress * 0.48);
       const delta = window.scrollY - lastScrollY;
       lastScrollY = window.scrollY;
       scrollPitch = Math.max(-14, Math.min(14, delta * 0.2));
@@ -45,29 +46,34 @@ export default function PopScubaDiver() {
     window.addEventListener("resize", updateScroll, { passive: true });
 
     const tick = () => {
-      time += 0.011;
+      time += 0.016;
       const w = window.innerWidth;
       const isMobile = w < 640;
       const diverHalfW = isMobile ? 54 : 92;
 
-      // Smooth full-width horizontal exploration (travels 12% → 88% of viewport!)
-      const minX = diverHalfW + 12;
-      const maxX = Math.max(minX + 40, w - diverHalfW - 12);
-      const normWave = (Math.cos(time * 0.26) + 1) * 0.5; // 1 → 0 → 1
-      const targetX = minX + normWave * (maxX - minX);
-      const dx = targetX - currentX;
+      // Steady constant-speed full-ocean crossing (never camps on left/right edges!)
+      const minX = diverHalfW + 8;
+      const maxX = Math.max(minX + 60, w - diverHalfW - 8);
+      const cruiseSpeed = isMobile ? 0.58 : 0.92;
 
-      if (dx > 0.25) facingRight = true;
-      else if (dx < -0.25) facingRight = false;
+      if (currentX <= minX) facingRight = true;
+      else if (currentX >= maxX) facingRight = false;
 
-      const buoyY = Math.sin(time * 1.15) * (isMobile ? 7 : 12);
-      const buoyRot = Math.sin(time * 0.9) * 2.5;
+      // Gentle deceleration only in the final 70px before turning smoothly
+      const distToEdge = facingRight ? maxX - currentX : currentX - minX;
+      const edgeEase = Math.min(1, Math.max(0.35, distToEdge / 70));
+      const desiredVx = (facingRight ? 1 : -1) * cruiseSpeed * edgeEase;
 
-      currentX += (targetX - currentX) * 0.032;
+      vx += (desiredVx - vx) * 0.08;
+      currentX += vx;
+
+      const buoyY = Math.sin(time * 1.15) * (isMobile ? 9 : 16);
+      const buoyRot = Math.sin(time * 0.85) * 3;
+
       currentY += (targetY - currentY) * 0.04;
       scrollPitch *= 0.94;
 
-      const desiredTilt = -3 + scrollPitch + buoyRot;
+      const desiredTilt = -2 + scrollPitch + buoyRot;
       currentTilt += (desiredTilt - currentTilt) * 0.06;
 
       // SVG naturally faces LEFT; mirror horizontally when swimming RIGHT
