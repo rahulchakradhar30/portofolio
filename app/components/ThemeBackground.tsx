@@ -32,6 +32,11 @@ export default function ThemeBackground() {
         <div
           aria-hidden="true"
           className="fixed inset-0 z-[-1] pointer-events-none bg-[#FFFFFF]"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, rgba(16, 16, 16, 0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(16, 16, 16, 0.045) 1px, transparent 1px)",
+            backgroundSize: "96px 96px",
+          }}
         />
         <PopAntigravityCanvas />
       </>

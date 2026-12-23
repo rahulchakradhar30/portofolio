@@ -57,9 +57,6 @@ export default function PopHero({ content, reducedMotion = false }: PopHeroProps
       ref={heroRef}
       className="relative w-full bg-transparent border-b-2 border-[#101010] overflow-x-clip"
     >
-      {/* Swiss architectural grid layer */}
-      <div className="popart-swiss-grid pointer-events-none absolute inset-0" />
-
       {/* Main Asymmetric Hero Canvas */}
       <div className="relative z-10 mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-12 pt-6 pb-10 md:pt-14 md:pb-20 lg:pt-16">
         {/* Top Metadata Strip */}

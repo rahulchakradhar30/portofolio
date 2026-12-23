@@ -21,7 +21,7 @@ html[data-theme-mode="popart"] {
 }
 
 html[data-theme-mode="popart"] body {
-  background-color: #ffffff;
+  background-color: transparent;
   color: #101010;
   font-family: var(--font-pop-body), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 }
@@ -41,11 +41,11 @@ html[data-theme-mode="popart"] ::selection {
   color: #101010;
 }
 
-/* Section surfaces */
+/* Section surfaces — transparent so global Swiss grid + Antigravity cursor field show through */
 html[data-theme-mode="popart"] .section-surface,
 html[data-theme-mode="popart"] .section-soft {
   background: transparent !important;
-  background-color: #ffffff !important;
+  background-color: transparent !important;
 }
 
 /* Paper system transformed to sharp White Pop Art */
