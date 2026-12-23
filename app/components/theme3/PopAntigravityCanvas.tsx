@@ -65,8 +65,8 @@ export default function PopAntigravityCanvas() {
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      // Slightly looser grid on mobile for smooth battery-friendly 60fps
-      const spacing = width < 768 ? 58 : 46;
+      // Uniform crisp dot-matrix spacing matching editorial reference
+      const spacing = width < 768 ? 34 : 30;
       const cols = Math.ceil(width / spacing) + 1;
       const rows = Math.ceil(height / spacing) + 1;
       const nextParticles: Particle[] = [];
@@ -82,7 +82,7 @@ export default function PopAntigravityCanvas() {
             y: oy,
             vx: 0,
             vy: 0,
-            phase: (r * 0.65 + c * 0.48) % (Math.PI * 2),
+            phase: 0,
             color: POP_PALETTE[(r + c) % POP_PALETTE.length],
           });
         }
@@ -117,64 +117,41 @@ export default function PopAntigravityCanvas() {
     };
 
     const render = () => {
-      time += isTouch ? 0.018 : 0.014;
+      time += 0.012;
       ctx.clearRect(0, 0, width, height);
 
-      // On mobile idle, glide a gentle autonomous shimmer wave across the canvas
-      const autoX = width * 0.5 + Math.sin(time * 0.55) * (width * 0.34);
-      const autoY = height * 0.48 + Math.cos(time * 0.42) * (height * 0.28);
+      // On mobile idle, gently glide a soft radial spotlight across the static dot grid
+      const autoX = width * 0.5 + Math.sin(time * 0.55) * (width * 0.32);
+      const autoY = height * 0.48 + Math.cos(time * 0.42) * (height * 0.26);
       const fx = pointer.active ? pointer.x : isTouch ? autoX : -9999;
       const fy = pointer.active ? pointer.y : isTouch ? autoY : -9999;
       const isEffectActive = pointer.active || isTouch;
+      const rad = pointer.active ? pointer.radius : isTouch ? 130 : pointer.radius;
+      const radSq = rad * rad;
 
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
-
-        const driftX = Math.sin(time + p.phase) * 3.5;
-        const driftY = Math.cos(time * 0.9 + p.phase) * 3.5;
-        const targetX = p.ox + driftX;
-        const targetY = p.oy + driftY;
-
-        const dx = p.x - fx;
-        const dy = p.y - fy;
+        const dx = p.ox - fx;
+        const dy = p.oy - fy;
         const distSq = dx * dx + dy * dy;
-        const rad = pointer.active ? pointer.radius : isTouch ? 120 : pointer.radius;
-        let energy = 0;
-        let angle = 0;
 
-        if (isEffectActive && distSq < rad * rad && distSq > 0.01) {
+        if (isEffectActive && distSq < radSq) {
           const dist = Math.sqrt(distSq);
-          const force = 1 - dist / rad;
-          const intensity = pointer.active ? 1 : 0.42;
-          energy = Math.sin(force * Math.PI * 0.85) * intensity;
-          const push = force * (pointer.active ? 26 : 10);
-          angle = Math.atan2(dy, dx);
-          p.vx += (Math.cos(angle) * push - (p.x - targetX)) * 0.09;
-          p.vy += (Math.sin(angle) * push - (p.y - targetY)) * 0.09;
-        } else {
-          p.vx += (targetX - p.x) * 0.075;
-          p.vy += (targetY - p.y) * 0.075;
-        }
+          const norm = 1 - dist / rad;
+          // Smooth radial spotlight curve (strong near cursor, soft fade at edge)
+          const intensity = norm * norm * (pointer.active ? 1 : 0.72);
+          const dotRadius = 1.5 + intensity * 2.1;
 
-        p.vx *= 0.82;
-        p.vy *= 0.82;
-        p.x += p.vx;
-        p.y += p.vy;
-
-        if (energy > 0.05) {
-          const dotRadius = 1.6 + energy * 2.2;
-
-          // Pure crisp full-stop dot (no trails / no lines)
           ctx.fillStyle = p.color;
-          ctx.globalAlpha = Math.min(0.95, 0.25 + energy * 0.7);
+          ctx.globalAlpha = 0.14 + intensity * 0.86;
           ctx.beginPath();
-          ctx.arc(p.x, p.y, dotRadius, 0, Math.PI * 2);
+          ctx.arc(p.ox, p.oy, dotRadius, 0, Math.PI * 2);
           ctx.fill();
         } else {
           ctx.fillStyle = "#101010";
-          ctx.globalAlpha = 0.14;
+          ctx.globalAlpha = 0.1;
           ctx.beginPath();
-          ctx.arc(p.x, p.y, 1.5, 0, Math.PI * 2);
+          ctx.arc(p.ox, p.oy, 1.45, 0, Math.PI * 2);
           ctx.fill();
         }
       }

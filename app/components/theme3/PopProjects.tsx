@@ -108,8 +108,8 @@ export default function PopProjects({
       {/* Full-Bleed Horizontal Looping Project Showcase Marquee */}
       {!loading && marqueeProjects.length > 0 && (
         <div
-          className="pop-marquee-wrapper relative z-10 -mx-8 sm:-mx-12 w-[calc(100%+4rem)] sm:w-[calc(100%+6rem)] my-5 sm:my-10 md:my-14 -rotate-[1.8deg] overflow-hidden border-y-[1.5px] sm:border-y-2 border-[#101010] bg-[#FFFFFF] py-1.5 sm:py-3.5 select-none pop-shadow-sm"
-          style={{ "--marquee-duration": "34s" } as React.CSSProperties}
+          className="pop-marquee-wrapper mb-5 sm:mb-10 md:mb-14 w-full overflow-hidden border-y-[1.5px] sm:border-y-2 border-[#101010] bg-[#FFFFFF] py-1.5 sm:py-3.5 select-none"
+          style={{ "--marquee-duration": "62s" } as React.CSSProperties}
           aria-hidden="true"
         >
           <div className="pop-marquee-track-right">

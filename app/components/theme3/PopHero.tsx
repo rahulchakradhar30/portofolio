@@ -238,7 +238,7 @@ export default function PopHero({ content, reducedMotion = false }: PopHeroProps
               "PRODUCT STRATEGY",
             ]}
             direction="left"
-            durationSeconds={28}
+            durationSeconds={52}
             accentColor="#FFD83D"
             className="text-xs sm:text-sm font-black uppercase tracking-[0.24em]"
           />
@@ -256,7 +256,7 @@ export default function PopHero({ content, reducedMotion = false }: PopHeroProps
               "DESIGN + CODE",
             ]}
             direction="right"
-            durationSeconds={30}
+            durationSeconds={56}
             accentColor="#FF3535"
             className="text-xs sm:text-sm font-black uppercase tracking-[0.24em]"
           />

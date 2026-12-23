@@ -27,8 +27,8 @@ export default function PopOutroFooter({
 
   return (
     <footer className="relative w-full bg-transparent text-[#101010] overflow-x-clip">
-      {/* Reverse Seamless Outro Marquee — angled crime-scene tape */}
-      <div className="relative z-20 -mx-8 sm:-mx-12 w-[calc(100%+4rem)] sm:w-[calc(100%+6rem)] my-4 sm:my-6 rotate-[1.8deg] border-y-2 border-[#101010] bg-[#FFD83D] py-2 sm:py-3 text-[#101010] pop-shadow-sm">
+      {/* Reverse Seamless Outro Marquee */}
+      <div className="border-b-2 border-[#101010] bg-[#FFD83D] py-2 sm:py-3 text-[#101010]">
         <PopMarquee
           items={[
             "READY FOR THE NEXT CHAPTER",
@@ -37,7 +37,7 @@ export default function PopOutroFooter({
             "BUILT WITH PRECISION",
           ]}
           direction="right"
-          durationSeconds={30}
+          durationSeconds={56}
           accentColor="#FF3535"
           className="text-xs sm:text-sm font-black uppercase tracking-[0.22em]"
         />
