@@ -236,52 +236,42 @@ html[data-theme-mode="popart"] .bg-\[\#eadbbf\]\/45 {
 
 /* ==========================================================================
    LIVING ZERO-GRAVITY MOTION SYSTEM (Desktop + Mobile, All Pages & Sub-pages)
-   Uses standalone CSS `translate` / `rotate` / `scale` properties so it NEVER
-   conflicts with Framer Motion's `transform` animations or 3D pointer tilt.
+   - Background stays 100% static (only foreground elements float).
+   - Uses standalone CSS `translate` / `rotate` / `scale` properties so it NEVER
+     conflicts with Framer Motion's `transform` animations or 3D pointer tilt.
    ========================================================================== */
 
 :root {
-  --zg-y: 3.5px;
-  --zg-x: 2px;
-  --zg-rot: 0.38deg;
-  --zg-text-y: 1.8px;
+  --zg-y: 6px;
+  --zg-x: 3px;
+  --zg-rot: 0.65deg;
+  --zg-text-y: 3.5px;
+  --zg-btn-y: 3.5px;
 }
 
 @media (max-width: 767px) {
   :root {
-    --zg-y: 2.5px;
-    --zg-x: 1.25px;
-    --zg-rot: 0.25deg;
-    --zg-text-y: 1.3px;
+    --zg-y: 4px;
+    --zg-x: 2px;
+    --zg-rot: 0.42deg;
+    --zg-text-y: 2.2px;
+    --zg-btn-y: 2.5px;
   }
 }
 
-/* Ambient drafting-grid orbital drift */
-@keyframes pop-grid-drift {
-  0% {
-    background-position: 0px 0px;
-  }
-  50% {
-    background-position: 48px 24px;
-  }
-  100% {
-    background-position: 96px 48px;
-  }
-}
-
-/* Organic low-gravity buoyancy variants */
+/* Organic low-gravity buoyancy variants (noticeable yet refined) */
 @keyframes pop-zg-a {
   0%, 100% {
     translate: 0px 0px;
     rotate: 0deg;
   }
   33% {
-    translate: calc(var(--zg-x) * 0.6) calc(var(--zg-y) * -1);
+    translate: calc(var(--zg-x) * 0.65) calc(var(--zg-y) * -1);
     rotate: var(--zg-rot);
   }
   66% {
-    translate: calc(var(--zg-x) * -0.5) calc(var(--zg-y) * 0.55);
-    rotate: calc(var(--zg-rot) * -0.7);
+    translate: calc(var(--zg-x) * -0.55) calc(var(--zg-y) * 0.6);
+    rotate: calc(var(--zg-rot) * -0.75);
   }
 }
 
@@ -291,22 +281,52 @@ html[data-theme-mode="popart"] .bg-\[\#eadbbf\]\/45 {
     rotate: 0deg;
   }
   28% {
-    translate: calc(var(--zg-x) * -0.7) calc(var(--zg-y) * 0.5);
+    translate: calc(var(--zg-x) * -0.75) calc(var(--zg-y) * 0.55);
     rotate: calc(var(--zg-rot) * -0.8);
   }
   62% {
-    translate: calc(var(--zg-x) * 0.8) calc(var(--zg-y) * -0.95);
-    rotate: calc(var(--zg-rot) * 0.65);
+    translate: calc(var(--zg-x) * 0.85) calc(var(--zg-y) * -0.95);
+    rotate: calc(var(--zg-rot) * 0.7);
   }
 }
 
-/* Ultra-calm editorial drift for display headings & text */
+@keyframes pop-zg-hero-frame {
+  0%, 100% {
+    translate: 0px 0px;
+    rotate: 0deg;
+  }
+  25% {
+    translate: 3px -7px;
+    rotate: 0.55deg;
+  }
+  50% {
+    translate: -2px -2px;
+    rotate: -0.35deg;
+  }
+  75% {
+    translate: -3px 5px;
+    rotate: -0.5deg;
+  }
+}
+
+/* Calm editorial float for display headings & copy */
 @keyframes pop-zg-text {
+  0%, 100% {
+    translate: 0px 0px;
+    rotate: 0deg;
+  }
+  50% {
+    translate: 0px calc(var(--zg-text-y) * -1);
+    rotate: calc(var(--zg-rot) * 0.35);
+  }
+}
+
+@keyframes pop-zg-copy {
   0%, 100% {
     translate: 0px 0px;
   }
   50% {
-    translate: 0px calc(var(--zg-text-y) * -1);
+    translate: 0px calc(var(--zg-text-y) * -0.75);
   }
 }
 
@@ -316,13 +336,13 @@ html[data-theme-mode="popart"] .bg-\[\#eadbbf\]\/45 {
     translate: 0px 0px;
     rotate: 0deg;
   }
-  45% {
-    translate: 0px calc(var(--zg-y) * -0.85);
-    rotate: calc(var(--zg-rot) * 1.4);
+  42% {
+    translate: 0px calc(var(--zg-btn-y) * -1);
+    rotate: calc(var(--zg-rot) * 1.15);
   }
-  78% {
-    translate: 0px calc(var(--zg-y) * 0.3);
-    rotate: calc(var(--zg-rot) * -0.8);
+  76% {
+    translate: 0px calc(var(--zg-btn-y) * 0.4);
+    rotate: calc(var(--zg-rot) * -0.75);
   }
 }
 
@@ -332,95 +352,115 @@ html[data-theme-mode="popart"] .bg-\[\#eadbbf\]\/45 {
     scale: 1;
   }
   50% {
-    scale: 1.028;
+    scale: 1.045;
   }
 }
 
-/* Apply living drift to the global Swiss registration grid */
-html[data-theme-mode="popart"] .popart-swiss-grid {
-  animation: pop-grid-drift 42s linear infinite;
-}
-
-/* Cards & editorial tiles across home + all sub-pages (desynchronized prime rhythms) */
+/* Cards, Dossier table, Portrait frame & editorial tiles across ALL pages */
 html[data-theme-mode="popart"] main article,
-html[data-theme-mode="popart"] main .paper-card {
-  animation: pop-zg-a 7.4s ease-in-out infinite;
+html[data-theme-mode="popart"] main .paper-card,
+html[data-theme-mode="popart"] main .pop-shadow-blue,
+html[data-theme-mode="popart"] main .pop-shadow-red,
+html[data-theme-mode="popart"] main .pop-shadow-yellow,
+html[data-theme-mode="popart"] main .pop-shadow-md {
+  animation: pop-zg-a 6.2s ease-in-out infinite;
   will-change: translate, rotate;
 }
 
+/* Hero portrait & About dossier get signature unhurried orbital float */
+html[data-theme-mode="popart"] section#home .pop-shadow-blue,
+html[data-theme-mode="popart"] section#about .pop-shadow-blue {
+  animation: pop-zg-hero-frame 6.8s ease-in-out infinite;
+}
+
+/* Desynchronize neighboring cards using prime durations & negative delays */
 html[data-theme-mode="popart"] main :nth-child(2n) > article,
 html[data-theme-mode="popart"] main :nth-child(2n) > div > article,
-html[data-theme-mode="popart"] main .paper-card:nth-of-type(2n) {
+html[data-theme-mode="popart"] main .paper-card:nth-of-type(2n),
+html[data-theme-mode="popart"] main #roadmap article:nth-of-type(2n) {
   animation-name: pop-zg-b;
-  animation-duration: 8.9s;
-  animation-delay: -2.4s;
+  animation-duration: 7.3s;
+  animation-delay: -2.1s;
 }
 
 html[data-theme-mode="popart"] main :nth-child(3n) > article,
 html[data-theme-mode="popart"] main :nth-child(3n) > div > article,
-html[data-theme-mode="popart"] main .paper-card:nth-of-type(3n) {
-  animation-duration: 6.7s;
-  animation-delay: -4.1s;
+html[data-theme-mode="popart"] main .paper-card:nth-of-type(3n),
+html[data-theme-mode="popart"] main #roadmap article:nth-of-type(3n) {
+  animation-duration: 5.7s;
+  animation-delay: -3.6s;
 }
 
 html[data-theme-mode="popart"] main :nth-child(5n) > article,
 html[data-theme-mode="popart"] main :nth-child(5n) > div > article,
 html[data-theme-mode="popart"] main .paper-card:nth-of-type(5n) {
-  animation-duration: 10.3s;
-  animation-delay: -1.7s;
+  animation-duration: 8.1s;
+  animation-delay: -1.4s;
 }
 
 /* Display typography gently suspended in low gravity */
 html[data-theme-mode="popart"] main h1,
 html[data-theme-mode="popart"] main h2,
 html[data-theme-mode="popart"] footer h2 {
-  animation: pop-zg-text 7.8s ease-in-out infinite;
+  animation: pop-zg-text 5.9s ease-in-out infinite;
   will-change: translate;
 }
 
 html[data-theme-mode="popart"] main section:nth-of-type(2n) h2 {
-  animation-duration: 9.2s;
-  animation-delay: -3.1s;
+  animation-duration: 6.7s;
+  animation-delay: -2.6s;
 }
 
+/* Manifesto, card copy, subtitles & headings subtly breathe */
 html[data-theme-mode="popart"] main section p,
+html[data-theme-mode="popart"] main section h3,
 html[data-theme-mode="popart"] footer p {
-  animation: pop-zg-text 10.6s ease-in-out infinite;
-  animation-delay: -1.9s;
+  animation: pop-zg-copy 7.4s ease-in-out infinite;
+  animation-delay: -1.7s;
 }
 
-/* Chips, badges & pills gently bobbing out-of-phase */
+html[data-theme-mode="popart"] main section:nth-of-type(2n) p,
+html[data-theme-mode="popart"] main section:nth-of-type(3n) h3 {
+  animation-duration: 8.6s;
+  animation-delay: -3.3s;
+}
+
+/* ALL buttons, CTAs, chips, pills & badges gently bob out-of-phase */
 html[data-theme-mode="popart"] main .paper-chip,
+html[data-theme-mode="popart"] main .paper-button,
+html[data-theme-mode="popart"] main .paper-button-primary,
+html[data-theme-mode="popart"] main section a[class*="border-"],
+html[data-theme-mode="popart"] main section button[class*="border-"],
 html[data-theme-mode="popart"] main [class*="pop-shadow-sm"]:not(article):not(.pop-marquee-wrapper div) {
-  animation: pop-zg-badge 6.3s ease-in-out infinite;
+  animation: pop-zg-badge 5.3s ease-in-out infinite;
 }
 
 html[data-theme-mode="popart"] main .paper-chip:nth-of-type(2n),
+html[data-theme-mode="popart"] main section a[class*="border-"]:nth-of-type(2n),
+html[data-theme-mode="popart"] main section button[class*="border-"]:nth-of-type(2n),
 html[data-theme-mode="popart"] main [class*="pop-shadow-sm"]:nth-of-type(2n):not(article):not(.pop-marquee-wrapper div) {
-  animation-duration: 7.7s;
-  animation-delay: -2.8s;
+  animation-duration: 6.5s;
+  animation-delay: -2.4s;
 }
 
-/* Buttons feel suspended until engaged (magnetic stability on hover/focus) */
-html[data-theme-mode="popart"] main .paper-button,
-html[data-theme-mode="popart"] main .paper-button-primary {
-  animation: pop-zg-badge 7.1s ease-in-out infinite;
-  animation-delay: -1.2s;
-}
-
-/* Living photography breathing inside framed previews */
+/* Living photography breathing inside framed previews (including Hero portrait!) */
 html[data-theme-mode="popart"] main article img,
-html[data-theme-mode="popart"] main section figure img {
-  animation: pop-zg-photo 11.5s ease-in-out infinite;
+html[data-theme-mode="popart"] main section figure img,
+html[data-theme-mode="popart"] section#home .pop-shadow-blue img {
+  animation: pop-zg-photo 8.5s ease-in-out infinite;
   will-change: scale;
 }
 
 /* Ground interactive elements smoothly on hover/focus for tactile precision */
 html[data-theme-mode="popart"] main article:hover,
 html[data-theme-mode="popart"] main article:hover img,
+html[data-theme-mode="popart"] main .pop-shadow-blue:hover,
+html[data-theme-mode="popart"] main .pop-shadow-blue:hover img,
 html[data-theme-mode="popart"] main .paper-card:hover,
 html[data-theme-mode="popart"] main .paper-button:hover,
 html[data-theme-mode="popart"] main .paper-button-primary:hover,
+html[data-theme-mode="popart"] main section a[class*="border-"]:hover,
+html[data-theme-mode="popart"] main section button[class*="border-"]:hover,
 html[data-theme-mode="popart"] main [class*="pop-shadow-sm"]:hover,
 html[data-theme-mode="popart"] main a:focus-visible,
 html[data-theme-mode="popart"] main button:focus-visible {
@@ -446,20 +486,27 @@ html[data-theme-mode="popart"] .pop-marquee-wrapper .pop-marquee-track-right {
 
 /* Respect accessibility reduced-motion preference */
 @media (prefers-reduced-motion: reduce) {
-  html[data-theme-mode="popart"] .popart-swiss-grid,
   html[data-theme-mode="popart"] main article,
   html[data-theme-mode="popart"] main .paper-card,
+  html[data-theme-mode="popart"] main .pop-shadow-blue,
+  html[data-theme-mode="popart"] main .pop-shadow-red,
+  html[data-theme-mode="popart"] main .pop-shadow-yellow,
+  html[data-theme-mode="popart"] main .pop-shadow-md,
   html[data-theme-mode="popart"] main h1,
   html[data-theme-mode="popart"] main h2,
   html[data-theme-mode="popart"] footer h2,
   html[data-theme-mode="popart"] main section p,
+  html[data-theme-mode="popart"] main section h3,
   html[data-theme-mode="popart"] footer p,
   html[data-theme-mode="popart"] main .paper-chip,
   html[data-theme-mode="popart"] main .paper-button,
   html[data-theme-mode="popart"] main .paper-button-primary,
+  html[data-theme-mode="popart"] main section a[class*="border-"],
+  html[data-theme-mode="popart"] main section button[class*="border-"],
   html[data-theme-mode="popart"] main [class*="pop-shadow-sm"],
   html[data-theme-mode="popart"] main article img,
-  html[data-theme-mode="popart"] main section figure img {
+  html[data-theme-mode="popart"] main section figure img,
+  html[data-theme-mode="popart"] section#home .pop-shadow-blue img {
     animation: none !important;
   }
 }
