@@ -285,162 +285,246 @@ export default function PopOceanBackdrop() {
         </div>
       ))}
 
-      {/* ─── ONLY 2 CURIOUS CURSOR-FOLLOWING FISH ─── */}
+      {/* ─── ONLY 2 CURIOUS CURSOR-FOLLOWING FISH (High-Detail Tropical Species) ─── */}
+      {/* Seeker 1: Royal Blue Tang with signature palette mark & yellow fan tail */}
       <div
         ref={(el) => {
           seekerRefs.current[0] = el;
         }}
-        className="absolute top-0 left-0 opacity-[0.34] sm:opacity-[0.42] will-change-transform"
+        className="absolute top-0 left-0 opacity-[0.38] sm:opacity-[0.46] will-change-transform"
       >
-        <svg width="56" height="28" viewBox="0 0 92 44" fill="none" className="w-11 h-auto sm:w-14">
-          <g className="pop-tail-wag" style={{ transformOrigin: "20px 22px" }}>
-            <path d="M22 22 L4 8 L11 22 L4 36 Z" fill="#FFD83D" stroke="#101010" strokeWidth="2.4" strokeLinejoin="round" />
+        <svg width="68" height="38" viewBox="0 0 112 62" fill="none" className="w-12 h-auto sm:w-[68px]">
+          <g className="pop-tail-wag" style={{ transformOrigin: "26px 31px" }}>
+            <path d="M28 31 C16 18, 8 10, 4 12 C9 23, 9 39, 4 50 C8 52, 16 44, 28 31 Z" fill="#FFD83D" stroke="#101010" strokeWidth="2.4" strokeLinejoin="round" />
+            <path d="M24 31 L10 18 M24 31 L10 44" stroke="#101010" strokeWidth="1.2" opacity="0.55" />
           </g>
-          <path d="M20 22 C33 7, 66 7, 84 22 C66 37, 33 37, 20 22 Z" fill="#2457FF" stroke="#101010" strokeWidth="2.4" />
-          <path d="M46 9 L56 3 L60 12" fill="#FF3535" stroke="#101010" strokeWidth="2" strokeLinejoin="round" />
-          <circle cx="71" cy="19" r="3.4" fill="#FFFFFF" stroke="#101010" strokeWidth="2" />
-          <circle cx="72" cy="19" r="1.4" fill="#101010" />
+          {/* Dorsal & anal crest fins */}
+          <path d="M36 16 C50 4, 74 5, 86 18" fill="#2457FF" stroke="#101010" strokeWidth="2.3" strokeLinejoin="round" />
+          <path d="M38 46 C52 57, 72 56, 82 44" fill="#2457FF" stroke="#101010" strokeWidth="2.3" strokeLinejoin="round" />
+          {/* Body */}
+          <path d="M24 31 C36 8, 82 8, 106 31 C82 54, 36 54, 24 31 Z" fill="#2457FF" stroke="#101010" strokeWidth="2.4" strokeLinejoin="round" />
+          {/* Subtle light belly sheen */}
+          <path d="M34 38 C54 48, 80 48, 98 35 C78 44, 52 44, 34 38 Z" fill="#FFFFFF" fillOpacity="0.38" />
+          {/* Iconic palette tang curve */}
+          <path d="M34 26 C46 14, 72 14, 82 28 C70 22, 48 22, 34 31 Z" fill="#101010" />
+          {/* Gill plate & pectoral fin */}
+          <path d="M77 20 C72 28, 72 36, 77 42" stroke="#101010" strokeWidth="2" strokeLinecap="round" fill="none" />
+          <path d="M68 35 L52 44 L58 34 Z" fill="#FFD83D" stroke="#101010" strokeWidth="1.8" strokeLinejoin="round" />
+          {/* Crisp scale arc accents */}
+          <path d="M52 28 A6 6 0 0 1 52 36 M60 27 A6 6 0 0 1 60 35" stroke="#FFFFFF" strokeWidth="1.2" opacity="0.45" fill="none" />
+          {/* Dual-highlight glossy eye */}
+          <circle cx="89" cy="27" r="4.8" fill="#FFFFFF" stroke="#101010" strokeWidth="2" />
+          <circle cx="90.2" cy="27" r="2.2" fill="#101010" />
+          <circle cx="88.6" cy="25.2" r="1.1" fill="#FFFFFF" />
         </svg>
       </div>
 
+      {/* Seeker 2: Pop Red Clownfish with crisp white bands */}
       <div
         ref={(el) => {
           seekerRefs.current[1] = el;
         }}
-        className="absolute top-0 left-0 opacity-[0.32] sm:opacity-[0.4] will-change-transform"
+        className="absolute top-0 left-0 opacity-[0.36] sm:opacity-[0.44] will-change-transform"
       >
-        <svg width="48" height="24" viewBox="0 0 92 44" fill="none" className="w-9 h-auto sm:w-12">
-          <g className="pop-tail-wag" style={{ transformOrigin: "20px 22px", animationDelay: "-0.3s" }}>
-            <path d="M22 22 L4 9 L11 22 L4 35 Z" fill="#2457FF" stroke="#101010" strokeWidth="2.5" strokeLinejoin="round" />
+        <svg width="60" height="32" viewBox="0 0 112 62" fill="none" className="w-11 h-auto sm:w-[60px]">
+          <g className="pop-tail-wag" style={{ transformOrigin: "26px 31px", animationDelay: "-0.4s" }}>
+            <path d="M28 31 C16 17, 6 12, 4 20 C6 26, 6 36, 4 42 C6 50, 16 45, 28 31 Z" fill="#FFD83D" stroke="#101010" strokeWidth="2.4" strokeLinejoin="round" />
           </g>
-          <path d="M20 22 C33 7, 66 7, 84 22 C66 37, 33 37, 20 22 Z" fill="#FF3535" stroke="#101010" strokeWidth="2.5" />
-          <path d="M48 9 L57 4 L61 12" fill="#FFD83D" stroke="#101010" strokeWidth="2" strokeLinejoin="round" />
-          <circle cx="71" cy="19" r="3.4" fill="#FFFFFF" stroke="#101010" strokeWidth="2" />
-          <circle cx="72" cy="19" r="1.4" fill="#101010" />
+          <path d="M40 16 C48 6, 66 6, 74 15" fill="#FF3535" stroke="#101010" strokeWidth="2.2" strokeLinejoin="round" />
+          <path d="M44 46 C52 55, 68 55, 74 46" fill="#FF3535" stroke="#101010" strokeWidth="2.2" strokeLinejoin="round" />
+          <path d="M24 31 C38 8, 82 8, 106 31 C82 54, 38 54, 24 31 Z" fill="#FF3535" stroke="#101010" strokeWidth="2.5" strokeLinejoin="round" />
+          {/* Classic white clownfish bands */}
+          <path d="M42 15 C48 25, 48 37, 42 47 L52 49 C58 37, 58 25, 52 13 Z" fill="#FFFFFF" stroke="#101010" strokeWidth="1.9" />
+          <path d="M72 14 C78 24, 78 38, 72 48 L80 45 C85 36, 85 26, 80 17 Z" fill="#FFFFFF" stroke="#101010" strokeWidth="1.9" />
+          {/* Pectoral fin */}
+          <path d="M68 35 L54 45 L60 34 Z" fill="#FFD83D" stroke="#101010" strokeWidth="1.8" strokeLinejoin="round" />
+          {/* Expressive glossy eye */}
+          <circle cx="91" cy="27" r="4.6" fill="#FFFFFF" stroke="#101010" strokeWidth="2" />
+          <circle cx="92" cy="27" r="2.2" fill="#101010" />
+          <circle cx="90.4" cy="25.2" r="1.1" fill="#FFFFFF" />
         </svg>
       </div>
 
-      {/* ─── CALM PATROL FISH (own peaceful paths, never crowd cursor) ─── */}
+      {/* ─── CALM PATROL FISH (Upgraded Detailed Marine Species) ─── */}
+      {/* Patrol 1: Sleek Editorial Blue Angelfish / Reef Cruiser */}
       <div
         ref={(el) => {
           patrolRefs.current[0] = el;
         }}
-        className="pop-fish-right absolute top-[16%] left-0 opacity-[0.26] sm:opacity-[0.3]"
+        className="pop-fish-right absolute top-[16%] left-0 opacity-[0.28] sm:opacity-[0.34]"
         style={{ animationDuration: "52s", animationDelay: "-5s" }}
       >
-        <svg width="88" height="42" viewBox="0 0 92 44" fill="none" className="w-12 h-auto sm:w-[88px]">
-          <g className="pop-tail-wag" style={{ transformOrigin: "20px 22px" }}>
-            <path d="M22 22 L4 8 L10 22 L4 36 Z" fill="#FFD83D" stroke="#101010" strokeWidth="2" strokeLinejoin="round" />
+        <svg width="108" height="58" viewBox="0 0 124 68" fill="none" className="w-16 h-auto sm:w-[108px]">
+          <g className="pop-tail-wag" style={{ transformOrigin: "30px 34px" }}>
+            <path d="M32 34 L6 10 L16 34 L6 58 Z" fill="#FFD83D" stroke="#101010" strokeWidth="2.3" strokeLinejoin="round" />
+            <path d="M26 34 L12 20 M26 34 L12 48" stroke="#101010" strokeWidth="1.2" opacity="0.5" />
           </g>
-          <path d="M20 22 C32 6, 66 6, 84 22 C66 38, 32 38, 20 22 Z" fill="#2457FF" stroke="#101010" strokeWidth="2" />
-          <path d="M46 9 L58 2 L62 11" fill="#FF3535" stroke="#101010" strokeWidth="1.8" strokeLinejoin="round" />
-          <path d="M48 34 L56 41 L60 33" fill="#FFD83D" stroke="#101010" strokeWidth="1.8" strokeLinejoin="round" />
-          <path d="M42 12 C45 18, 45 26, 42 32" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" />
-          <path d="M52 10 C55 18, 55 26, 52 34" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" />
-          <circle cx="71" cy="19" r="3.2" fill="#FFFFFF" stroke="#101010" strokeWidth="1.8" />
-          <circle cx="72" cy="19" r="1.4" fill="#101010" />
+          {/* Sweeping dorsal fin */}
+          <path d="M40 20 C52 2, 74 2, 92 18" fill="#FF3535" stroke="#101010" strokeWidth="2.2" strokeLinejoin="round" />
+          {/* Lower pelvic fin */}
+          <path d="M44 48 C56 64, 74 62, 86 48" fill="#FFD83D" stroke="#101010" strokeWidth="2.2" strokeLinejoin="round" />
+          {/* Body */}
+          <path d="M28 34 C44 10, 88 10, 118 34 C88 58, 44 58, 28 34 Z" fill="#2457FF" stroke="#101010" strokeWidth="2.5" strokeLinejoin="round" />
+          {/* Top dorsal highlight sheen */}
+          <path d="M42 22 C60 15, 84 15, 102 25 C84 20, 62 20, 42 22 Z" fill="#FFFFFF" fillOpacity="0.45" />
+          {/* Crisp editorial chevron stripes */}
+          <path d="M50 18 C56 28, 56 40, 50 50" stroke="#FFFFFF" strokeWidth="3.5" strokeLinecap="round" />
+          <path d="M62 15 C68 27, 68 41, 62 53" stroke="#FFFFFF" strokeWidth="3.5" strokeLinecap="round" />
+          <path d="M74 17 C80 28, 80 40, 74 51" stroke="#FFD83D" strokeWidth="2.8" strokeLinecap="round" />
+          {/* Curved gill plate + pectoral fin */}
+          <path d="M88 22 C82 30, 82 38, 88 46" stroke="#101010" strokeWidth="2" strokeLinecap="round" fill="none" />
+          <path d="M78 38 L62 48 L68 37 Z" fill="#FFD83D" stroke="#101010" strokeWidth="1.8" strokeLinejoin="round" />
+          {/* Eye */}
+          <circle cx="101" cy="30" r="4.8" fill="#FFFFFF" stroke="#101010" strokeWidth="2" />
+          <circle cx="102.2" cy="30" r="2.2" fill="#101010" />
+          <circle cx="100.4" cy="28.3" r="1.1" fill="#FFFFFF" />
         </svg>
       </div>
 
+      {/* Patrol 2: Pop Art Tropical Mini School (3 staggered detailed swimmers) */}
       <div
         ref={(el) => {
           patrolRefs.current[1] = el;
         }}
-        className="pop-fish-left absolute top-[50%] right-0 opacity-[0.22] sm:opacity-[0.27]"
+        className="pop-fish-left absolute top-[50%] right-0 opacity-[0.26] sm:opacity-[0.32]"
         style={{ animationDuration: "46s", animationDelay: "-12s" }}
       >
         <div className="flex items-center gap-3">
-          <svg width="56" height="28" viewBox="0 0 92 44" fill="none" className="w-10 h-auto sm:w-14 -scale-x-100">
-            <g className="pop-tail-wag" style={{ transformOrigin: "20px 22px" }}>
-              <path d="M22 22 L4 9 L11 22 L4 35 Z" fill="#2457FF" stroke="#101010" strokeWidth="2.2" strokeLinejoin="round" />
+          <svg width="64" height="34" viewBox="0 0 112 62" fill="none" className="w-11 h-auto sm:w-16 -scale-x-100">
+            <g className="pop-tail-wag" style={{ transformOrigin: "26px 31px" }}>
+              <path d="M28 31 L6 12 L13 31 L6 50 Z" fill="#2457FF" stroke="#101010" strokeWidth="2.4" strokeLinejoin="round" />
             </g>
-            <path d="M20 22 C33 7, 66 7, 84 22 C66 37, 33 37, 20 22 Z" fill="#FF3535" stroke="#101010" strokeWidth="2.2" />
-            <circle cx="70" cy="19" r="3" fill="#FFFFFF" stroke="#101010" strokeWidth="1.8" />
+            <path d="M40 16 C52 6, 70 7, 82 17" fill="#FFD83D" stroke="#101010" strokeWidth="2.1" strokeLinejoin="round" />
+            <path d="M24 31 C38 9, 82 9, 106 31 C82 53, 38 53, 24 31 Z" fill="#FF3535" stroke="#101010" strokeWidth="2.5" />
+            <path d="M52 16 C57 26, 57 36, 52 46" stroke="#FFFFFF" strokeWidth="3.2" strokeLinecap="round" />
+            <path d="M68 15 C73 25, 73 37, 68 47" stroke="#101010" strokeWidth="2" opacity="0.55" strokeLinecap="round" />
+            <circle cx="90" cy="27" r="4.4" fill="#FFFFFF" stroke="#101010" strokeWidth="2" />
+            <circle cx="91" cy="27" r="1.9" fill="#101010" />
           </svg>
-          <svg width="42" height="22" viewBox="0 0 92 44" fill="none" className="hidden sm:block mt-5 -scale-x-100">
-            <g className="pop-tail-wag" style={{ transformOrigin: "20px 22px", animationDelay: "-0.3s" }}>
-              <path d="M22 22 L4 9 L11 22 L4 35 Z" fill="#FF3535" stroke="#101010" strokeWidth="2.4" strokeLinejoin="round" />
+          <svg width="48" height="26" viewBox="0 0 112 62" fill="none" className="hidden sm:block mt-6 -scale-x-100">
+            <g className="pop-tail-wag" style={{ transformOrigin: "26px 31px", animationDelay: "-0.35s" }}>
+              <path d="M28 31 L6 12 L13 31 L6 50 Z" fill="#FF3535" stroke="#101010" strokeWidth="2.6" strokeLinejoin="round" />
             </g>
-            <path d="M20 22 C33 7, 66 7, 84 22 C66 37, 33 37, 20 22 Z" fill="#FFD83D" stroke="#101010" strokeWidth="2.4" />
-            <circle cx="70" cy="19" r="3" fill="#101010" />
+            <path d="M24 31 C38 9, 82 9, 106 31 C82 53, 38 53, 24 31 Z" fill="#FFD83D" stroke="#101010" strokeWidth="2.6" />
+            <path d="M56 16 C61 26, 61 36, 56 46" stroke="#101010" strokeWidth="2.6" strokeLinecap="round" />
+            <circle cx="90" cy="27" r="4.4" fill="#FFFFFF" stroke="#101010" strokeWidth="2" />
+            <circle cx="91" cy="27" r="1.9" fill="#101010" />
           </svg>
-          <svg width="36" height="18" viewBox="0 0 92 44" fill="none" className="hidden sm:block -mt-4 -scale-x-100">
-            <g className="pop-tail-wag" style={{ transformOrigin: "20px 22px", animationDelay: "-0.6s" }}>
-              <path d="M22 22 L4 9 L11 22 L4 35 Z" fill="#FFD83D" stroke="#101010" strokeWidth="2.6" strokeLinejoin="round" />
+          <svg width="40" height="22" viewBox="0 0 112 62" fill="none" className="hidden sm:block -mt-5 -scale-x-100">
+            <g className="pop-tail-wag" style={{ transformOrigin: "26px 31px", animationDelay: "-0.7s" }}>
+              <path d="M28 31 L6 12 L13 31 L6 50 Z" fill="#12B886" stroke="#101010" strokeWidth="2.8" strokeLinejoin="round" />
             </g>
-            <path d="M20 22 C33 7, 66 7, 84 22 C66 37, 33 37, 20 22 Z" fill="#FFFFFF" stroke="#101010" strokeWidth="2.6" />
-            <circle cx="70" cy="19" r="3" fill="#2457FF" />
+            <path d="M24 31 C38 9, 82 9, 106 31 C82 53, 38 53, 24 31 Z" fill="#FFFFFF" stroke="#101010" strokeWidth="2.8" />
+            <path d="M58 18 C62 27, 62 35, 58 44" stroke="#2457FF" strokeWidth="3.2" strokeLinecap="round" />
+            <circle cx="90" cy="27" r="4.2" fill="#101010" />
           </svg>
         </div>
       </div>
 
+      {/* Patrol 3: Sunshine Butterflyfish with diamond body & bold ink stripes */}
       <div
         ref={(el) => {
           patrolRefs.current[2] = el;
         }}
-        className="pop-fish-right absolute top-[72%] left-0 opacity-[0.24] sm:opacity-[0.28]"
+        className="pop-fish-right absolute top-[72%] left-0 opacity-[0.28] sm:opacity-[0.34]"
         style={{ animationDuration: "58s", animationDelay: "-21s" }}
       >
-        <svg width="74" height="38" viewBox="0 0 92 44" fill="none" className="w-12 h-auto sm:w-[74px]">
-          <g className="pop-tail-wag" style={{ transformOrigin: "20px 22px" }}>
-            <path d="M22 22 L4 10 L12 22 L4 34 Z" fill="#FFFFFF" stroke="#101010" strokeWidth="2" strokeLinejoin="round" />
+        <svg width="86" height="62" viewBox="0 0 112 80" fill="none" className="w-14 h-auto sm:w-[86px]">
+          <g className="pop-tail-wag" style={{ transformOrigin: "28px 40px" }}>
+            <path d="M30 40 L6 20 L14 40 L6 60 Z" fill="#FFFFFF" stroke="#101010" strokeWidth="2.3" strokeLinejoin="round" />
           </g>
-          <path d="M20 22 C32 8, 65 8, 84 22 C65 36, 32 36, 20 22 Z" fill="#FFD83D" stroke="#101010" strokeWidth="2" />
-          <circle cx="48" cy="22" r="3" fill="#2457FF" />
-          <circle cx="38" cy="18" r="2" fill="#FF3535" />
-          <circle cx="70" cy="19" r="3" fill="#FFFFFF" stroke="#101010" strokeWidth="1.8" />
-          <circle cx="71" cy="19" r="1.2" fill="#101010" />
+          {/* Diamond Butterflyfish silhouette */}
+          <path d="M26 40 C38 8, 72 4, 96 34 L108 40 L96 46 C72 76, 38 72, 26 40 Z" fill="#FFD83D" stroke="#101010" strokeWidth="2.5" strokeLinejoin="round" />
+          {/* Tall dorsal & anal red rim */}
+          <path d="M44 16 C58 6, 76 10, 88 26" stroke="#FF3535" strokeWidth="4.5" strokeLinecap="round" fill="none" />
+          <path d="M46 64 C60 72, 76 68, 88 54" stroke="#2457FF" strokeWidth="4" strokeLinecap="round" fill="none" />
+          {/* Classic vertical stripes */}
+          <path d="M50 16 L48 64" stroke="#101010" strokeWidth="3" strokeLinecap="round" />
+          <path d="M68 12 L66 68" stroke="#101010" strokeWidth="3" strokeLinecap="round" />
+          {/* False eye spot near tail (authentic butterflyfish detail!) */}
+          <circle cx="40" cy="30" r="4.5" fill="#101010" />
+          <circle cx="40" cy="30" r="2" fill="#FFFFFF" />
+          {/* Real eye */}
+          <circle cx="88" cy="35" r="4.5" fill="#FFFFFF" stroke="#101010" strokeWidth="2" />
+          <circle cx="89" cy="35" r="2" fill="#101010" />
+          <circle cx="87.4" cy="33.5" r="1" fill="#FFFFFF" />
         </svg>
       </div>
 
-      {/* ─── DRIFTING JELLYFISH ─── */}
-      <div className="pop-jelly absolute right-[4%] sm:right-[9%] top-[24%] opacity-[0.2] sm:opacity-[0.26]">
-        <svg width="76" height="118" viewBox="0 0 76 118" fill="none" className="w-11 h-auto sm:w-[76px]">
+      {/* ─── DRIFTING MULTI-LAYERED JELLYFISH ─── */}
+      <div className="pop-jelly absolute right-[4%] sm:right-[9%] top-[24%] opacity-[0.22] sm:opacity-[0.29]">
+        <svg width="88" height="134" viewBox="0 0 88 134" fill="none" className="w-12 h-auto sm:w-[88px]">
+          {/* Soft inner dome glow */}
           <path
-            d="M10 44 C10 14, 66 14, 66 44 C56 38, 48 46, 38 40 C28 46, 20 38, 10 44 Z"
+            d="M14 48 C14 14, 74 14, 74 48 C62 42, 54 50, 44 43 C34 50, 26 42, 14 48 Z"
             fill="#2457FF"
-            fillOpacity="0.22"
+            fillOpacity="0.28"
             stroke="#101010"
-            strokeWidth="2"
+            strokeWidth="2.2"
+            strokeLinejoin="round"
           />
-          <circle cx="28" cy="29" r="3" fill="#FFD83D" stroke="#101010" strokeWidth="1.2" />
-          <circle cx="46" cy="25" r="2.5" fill="#FF3535" stroke="#101010" strokeWidth="1.2" />
+          {/* Translucent inner radial ribs */}
+          <path d="M44 18 C36 28, 34 38, 34 45" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" opacity="0.8" />
+          <path d="M44 18 C52 28, 54 38, 54 45" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" opacity="0.8" />
+          <path d="M44 18 L44 43" stroke="#FFD83D" strokeWidth="1.8" strokeLinecap="round" opacity="0.7" />
+          {/* Decorative Pop spots */}
+          <circle cx="30" cy="31" r="3.2" fill="#FFD83D" stroke="#101010" strokeWidth="1.3" />
+          <circle cx="56" cy="28" r="2.6" fill="#FF3535" stroke="#101010" strokeWidth="1.3" />
+          <circle cx="44" cy="33" r="1.8" fill="#FFFFFF" />
+          {/* 6 graceful ribbon tentacles */}
           <g className="pop-tentacles">
-            <path d="M18 42 C12 62, 24 78, 16 106" stroke="#101010" strokeWidth="1.7" strokeLinecap="round" fill="none" />
-            <path d="M31 43 C38 64, 24 84, 34 114" stroke="#2457FF" strokeWidth="1.7" strokeLinecap="round" fill="none" />
-            <path d="M45 43 C39 66, 54 84, 44 112" stroke="#FF3535" strokeWidth="1.6" strokeLinecap="round" fill="none" />
-            <path d="M58 42 C66 64, 52 82, 60 104" stroke="#101010" strokeWidth="1.7" strokeLinecap="round" fill="none" />
+            <path d="M18 46 C10 68, 26 88, 16 118" stroke="#101010" strokeWidth="1.8" strokeLinecap="round" fill="none" />
+            <path d="M29 47 C36 72, 20 94, 30 128" stroke="#2457FF" strokeWidth="2.2" strokeLinecap="round" fill="none" />
+            <path d="M39 46 C32 68, 46 86, 38 114" stroke="#FFD83D" strokeWidth="1.8" strokeLinecap="round" fill="none" />
+            <path d="M49 46 C56 68, 42 86, 50 116" stroke="#FF3535" strokeWidth="2" strokeLinecap="round" fill="none" />
+            <path d="M59 47 C52 72, 68 94, 58 126" stroke="#2457FF" strokeWidth="1.8" strokeLinecap="round" fill="none" />
+            <path d="M70 46 C78 68, 62 88, 72 114" stroke="#101010" strokeWidth="1.7" strokeLinecap="round" fill="none" />
           </g>
         </svg>
       </div>
 
-      {/* ─── SWIMMING POP ART OCTOPUS ─── */}
-      <div className="pop-octopus absolute bottom-5 sm:bottom-8 left-[12%] sm:left-[18%] opacity-[0.25] sm:opacity-[0.3]">
-        <svg width="112" height="96" viewBox="0 0 112 96" fill="none" className="w-16 h-auto sm:w-[112px]">
+      {/* ─── DETAILED POP ART OCTOPUS (with suction-cup dots!) ─── */}
+      <div className="pop-octopus absolute bottom-5 sm:bottom-8 left-[12%] sm:left-[18%] opacity-[0.27] sm:opacity-[0.33]">
+        <svg width="124" height="106" viewBox="0 0 124 106" fill="none" className="w-[72px] h-auto sm:w-[124px]">
           <g className="pop-tentacles">
-            <path d="M28 52 C14 62, 6 76, 16 86 C22 92, 28 84, 24 78" stroke="#FF3535" strokeWidth="7" strokeLinecap="round" fill="none" />
-            <path d="M28 52 C14 62, 6 76, 16 86 C22 92, 28 84, 24 78" stroke="#101010" strokeWidth="1.6" strokeLinecap="round" fill="none" />
-            <path d="M42 56 C32 70, 34 86, 46 88" stroke="#FF3535" strokeWidth="7" strokeLinecap="round" fill="none" />
-            <path d="M42 56 C32 70, 34 86, 46 88" stroke="#101010" strokeWidth="1.6" strokeLinecap="round" fill="none" />
-            <path d="M56 58 C56 74, 48 86, 58 92" stroke="#FF3535" strokeWidth="7" strokeLinecap="round" fill="none" />
-            <path d="M56 58 C56 74, 48 86, 58 92" stroke="#101010" strokeWidth="1.6" strokeLinecap="round" fill="none" />
-            <path d="M70 56 C80 70, 78 86, 66 88" stroke="#FF3535" strokeWidth="7" strokeLinecap="round" fill="none" />
-            <path d="M70 56 C80 70, 78 86, 66 88" stroke="#101010" strokeWidth="1.6" strokeLinecap="round" fill="none" />
-            <path d="M84 52 C98 62, 106 76, 96 86 C90 92, 84 84, 88 78" stroke="#FF3535" strokeWidth="7" strokeLinecap="round" fill="none" />
-            <path d="M84 52 C98 62, 106 76, 96 86 C90 92, 84 84, 88 78" stroke="#101010" strokeWidth="1.6" strokeLinecap="round" fill="none" />
+            {/* Back curls */}
+            <path d="M30 56 C14 68, 6 82, 18 94 C24 100, 32 90, 26 84" stroke="#FF3535" strokeWidth="8" strokeLinecap="round" fill="none" />
+            <path d="M30 56 C14 68, 6 82, 18 94 C24 100, 32 90, 26 84" stroke="#101010" strokeWidth="1.8" strokeLinecap="round" fill="none" />
+            <path d="M94 56 C110 68, 118 82, 106 94 C100 100, 92 90, 98 84" stroke="#FF3535" strokeWidth="8" strokeLinecap="round" fill="none" />
+            <path d="M94 56 C110 68, 118 82, 106 94 C100 100, 92 90, 98 84" stroke="#101010" strokeWidth="1.8" strokeLinecap="round" fill="none" />
+            {/* Mid curls */}
+            <path d="M46 60 C34 76, 36 94, 50 96" stroke="#FF3535" strokeWidth="8" strokeLinecap="round" fill="none" />
+            <path d="M46 60 C34 76, 36 94, 50 96" stroke="#101010" strokeWidth="1.8" strokeLinecap="round" fill="none" />
+            <path d="M78 60 C90 76, 88 94, 74 96" stroke="#FF3535" strokeWidth="8" strokeLinecap="round" fill="none" />
+            <path d="M78 60 C90 76, 88 94, 74 96" stroke="#101010" strokeWidth="1.8" strokeLinecap="round" fill="none" />
+            {/* Center arm */}
+            <path d="M62 62 C62 80, 54 94, 66 100" stroke="#FF3535" strokeWidth="8" strokeLinecap="round" fill="none" />
+            <path d="M62 62 C62 80, 54 94, 66 100" stroke="#101010" strokeWidth="1.8" strokeLinecap="round" fill="none" />
+            {/* Suction cup accents */}
+            <circle cx="16" cy="80" r="1.8" fill="#FFD83D" />
+            <circle cx="40" cy="82" r="1.8" fill="#FFD83D" />
+            <circle cx="60" cy="86" r="1.8" fill="#FFD83D" />
+            <circle cx="84" cy="82" r="1.8" fill="#FFD83D" />
+            <circle cx="108" cy="80" r="1.8" fill="#FFD83D" />
           </g>
+          {/* Expressive rounded mantle */}
           <path
-            d="M28 48 C24 22, 42 8, 56 8 C70 8, 88 22, 84 48 C82 58, 70 60, 56 60 C42 60, 30 58, 28 48 Z"
+            d="M32 52 C26 22, 46 8, 62 8 C78 8, 98 22, 92 52 C90 62, 76 65, 62 65 C48 65, 34 62, 32 52 Z"
             fill="#FF3535"
             stroke="#101010"
-            strokeWidth="2.4"
+            strokeWidth="2.5"
           />
-          <circle cx="44" cy="22" r="3.5" fill="#FFD83D" opacity="0.9" />
-          <circle cx="67" cy="26" r="2.6" fill="#FFFFFF" opacity="0.85" />
-          <circle cx="45" cy="41" r="5" fill="#FFFFFF" stroke="#101010" strokeWidth="2" />
-          <circle cx="46" cy="41" r="2.2" fill="#101010" />
-          <circle cx="67" cy="41" r="5" fill="#FFFFFF" stroke="#101010" strokeWidth="2" />
-          <circle cx="68" cy="41" r="2.2" fill="#101010" />
+          {/* Mantle shine & Pop spots */}
+          <path d="M44 24 C48 16, 56 14, 62 14" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" opacity="0.65" fill="none" />
+          <circle cx="75" cy="24" r="4" fill="#FFD83D" stroke="#101010" strokeWidth="1.2" />
+          <circle cx="82" cy="33" r="2.2" fill="#FFFFFF" opacity="0.9" />
+          {/* Glossy dual-highlight eyes */}
+          <circle cx="50" cy="44" r="5.8" fill="#FFFFFF" stroke="#101010" strokeWidth="2.2" />
+          <circle cx="51.2" cy="44" r="2.6" fill="#101010" />
+          <circle cx="49.4" cy="42.2" r="1.2" fill="#FFFFFF" />
+          <circle cx="74" cy="44" r="5.8" fill="#FFFFFF" stroke="#101010" strokeWidth="2.2" />
+          <circle cx="75.2" cy="44" r="2.6" fill="#101010" />
+          <circle cx="73.4" cy="42.2" r="1.2" fill="#FFFFFF" />
         </svg>
       </div>
 

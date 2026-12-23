@@ -64,7 +64,7 @@ export default function PopSkills({
       id="skills"
       className="relative w-full bg-transparent py-8 pb-24 sm:py-20 md:py-28 border-b-2 border-[#101010] overflow-x-clip"
     >
-      <div className="mx-auto max-w-[1600px] px-3 sm:px-6 lg:px-12">
+      <div className="mx-auto w-full max-w-[1600px] px-3 sm:px-6 lg:px-12">
         <SectionIndexRule
           index={sectionIndex}
           label="Skills & Expertise"
@@ -73,11 +73,11 @@ export default function PopSkills({
         />
 
         {/* Header Row */}
-        <div className="mb-6 sm:mb-10 md:mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-6">
+        <div className="mb-6 sm:mb-10 md:mb-12 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-3 sm:gap-6 text-left">
           <div>
             <h2
               id="skills-heading"
-              className="font-bold uppercase leading-[0.9] tracking-[-0.035em] text-[#101010] text-[clamp(1.65rem,7.2vw,2.6rem)] sm:text-[clamp(2.2rem,5.2vw,4.8rem)]"
+              className="font-bold uppercase leading-[0.9] tracking-[-0.035em] text-[#101010] text-left text-[clamp(1.65rem,7.2vw,2.6rem)] sm:text-[clamp(2.2rem,5.2vw,4.8rem)]"
             >
               <span>{headingLead} </span>
               {headingAccent && (
@@ -135,7 +135,7 @@ export default function PopSkills({
         </div>
       )}
 
-      <div className="mx-auto max-w-[1600px] px-3 sm:px-6 lg:px-12">
+      <div className="mx-auto w-full max-w-[1600px] px-3 sm:px-6 lg:px-12">
         {loading ? (
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-5">
             <div className="col-span-2 h-44 sm:h-56 border-2 border-[#101010] bg-[#FFFFFF] animate-pulse" />

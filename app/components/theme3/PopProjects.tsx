@@ -61,7 +61,7 @@ export default function PopProjects({
       id="projects"
       className="relative w-full bg-transparent py-8 pb-24 sm:py-20 md:py-28 border-b-2 border-[#101010] overflow-x-clip"
     >
-      <div className="mx-auto max-w-[1600px] px-3 sm:px-6 lg:px-12">
+      <div className="mx-auto w-full max-w-[1600px] px-3 sm:px-6 lg:px-12">
         <SectionIndexRule
           index={sectionIndex}
           label="Selected Projects / Case Studies"
@@ -70,11 +70,11 @@ export default function PopProjects({
         />
 
         {/* Header Row */}
-        <div className="mb-6 sm:mb-10 md:mb-12 flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-6">
+        <div className="mb-6 sm:mb-10 md:mb-12 flex flex-col md:flex-row items-start md:items-end justify-between gap-3 sm:gap-6 text-left">
           <div>
             <h2
               id="projects-heading"
-              className="font-bold uppercase leading-[0.88] tracking-[-0.035em] text-[#101010] text-[clamp(1.7rem,7.5vw,2.8rem)] sm:text-[clamp(2.4rem,5.8vw,5.4rem)]"
+              className="font-bold uppercase leading-[0.88] tracking-[-0.035em] text-[#101010] text-left text-[clamp(1.7rem,7.5vw,2.8rem)] sm:text-[clamp(2.4rem,5.8vw,5.4rem)]"
             >
               <span>{headingLead} </span>
               {headingAccent && (
@@ -143,7 +143,7 @@ export default function PopProjects({
         </div>
       )}
 
-      <div className="mx-auto max-w-[1600px] px-3 sm:px-6 lg:px-12">
+      <div className="mx-auto w-full max-w-[1600px] px-3 sm:px-6 lg:px-12">
         {loading ? (
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
             <div className="col-span-2 h-72 sm:h-96 border-2 border-[#101010] bg-[#F3F3F3] animate-pulse" />

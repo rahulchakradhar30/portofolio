@@ -315,6 +315,24 @@ export function PopRoadmap({
           reducedMotion={reducedMotion}
         />
 
+        {/* Bold Editorial Heading matching Skills, Projects & Certifications */}
+        <div className="mb-6 sm:mb-10 md:mb-12 text-left">
+          <h2
+            id="roadmap-heading"
+            className="font-bold uppercase leading-[0.9] tracking-[-0.035em] text-[#101010] text-[clamp(1.65rem,7.2vw,2.6rem)] sm:text-[clamp(2.2rem,5.2vw,4.8rem)]"
+          >
+            <span>ACADEMIC </span>
+            <span className="text-[#FF3535]">
+              <PopTypewriterText
+                text="TRACK"
+                cursorColor="#2457FF"
+                speedMs={70}
+                reducedMotion={reducedMotion}
+              />
+            </span>
+          </h2>
+        </div>
+
         {/* Paper Rocket & Animated Dashed Flight Path (- - - - >) — Tablet/Desktop only (mobile uses corner badges) */}
         <div className="relative mb-4 sm:mb-8 hidden sm:block">
           <div className="relative h-11 sm:h-16 w-full flex items-center">
