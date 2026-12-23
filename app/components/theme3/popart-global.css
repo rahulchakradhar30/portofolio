@@ -105,15 +105,28 @@ html[data-theme-mode="popart"] .paper-button-primary:hover {
 }
 
 /* Override hardcoded warm-brown paper gradients & fills on sub-pages */
-html[data-theme-mode="popart"] .bg-gradient-to-br.from-\[\#fbf7f0\].to-\[\#f4eadb\],
-html[data-theme-mode="popart"] .bg-gradient-to-br.from-\[\#faf5ec\],
+html[data-theme-mode="popart"] [class*="from-[#fbf7f0]"],
+html[data-theme-mode="popart"] [class*="from-[#faf5ec]"],
+html[data-theme-mode="popart"] [class*="linear-gradient(140deg,#fbf7f0"],
 html[data-theme-mode="popart"] .bg-\[\#fbf7f0\],
 html[data-theme-mode="popart"] .bg-\[\#f7efe4\],
 html[data-theme-mode="popart"] .bg-\[\#f4eadb\],
+html[data-theme-mode="popart"] .bg-\[\#ede0cf\],
 html[data-theme-mode="popart"] .bg-\[\#f1e5d2\],
 html[data-theme-mode="popart"] .bg-\[\#fdfbf7\] {
   background: #ffffff !important;
   background-image: none !important;
+}
+
+html[data-theme-mode="popart"] [class*="border-[#7a5f47]"],
+html[data-theme-mode="popart"] [class*="border-[#8d6b4e]"] {
+  border-color: #101010 !important;
+}
+
+html[data-theme-mode="popart"] .bg-\[\#c4a884\],
+html[data-theme-mode="popart"] .bg-\[\#eadbbf\] {
+  background-color: #ffd83d !important;
+  color: #101010 !important;
 }
 
 html[data-theme-mode="popart"] .bg-gradient-to-l.from-\[\#8d6b4e\],

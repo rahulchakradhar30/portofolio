@@ -82,17 +82,27 @@ export async function generateMetadata(): Promise<Metadata> {
 
 import ThemeRenderer from "./components/ThemeRenderer";
 import { normalizeHomepageConfig } from "@/app/lib/homepageConfig";
+import { getActiveThemeMode } from "@/app/lib/themeResolver";
 
 export default async function Home() {
   const content = (await serverFirebaseHelpers.getPortfolioContent()) as PortfolioContent | null;
   const homepageConfig = normalizeHomepageConfig(content?.homepageConfig);
+  const initialThemeMode = getActiveThemeMode(content?.themeConfig);
+  const initialAnimationEngine = content?.animationConfig?.animationEngine;
+  const initialBrandName = content?.introBrandText || content?.siteCopy?.headerBrand || PRIMARY_NAME;
+  const initialSubtitle = content?.introSubtitle || content?.heroSubtitle;
 
   // Render visible sections in order
   const activeSections = homepageConfig.sections.filter((sec) => sec.visible !== false);
 
   return (
     <main>
-      <IntroOverlay>
+      <IntroOverlay
+        initialThemeMode={initialThemeMode}
+        initialAnimationEngine={initialAnimationEngine}
+        initialBrandName={initialBrandName}
+        initialSubtitle={initialSubtitle}
+      >
         <ThemeRenderer initialSections={activeSections} />
       </IntroOverlay>
     </main>

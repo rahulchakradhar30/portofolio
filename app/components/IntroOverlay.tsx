@@ -7,15 +7,34 @@ import { usePortfolioContent } from "./PortfolioContentProvider";
 import { useMotionPreferences } from "./MotionProvider";
 import { PRIMARY_NAME } from "@/app/lib/seoSchemas";
 import { getActiveThemeMode } from "@/app/lib/themeResolver";
+import type { ThemeMode } from "@/app/lib/types";
 import PopIntro from "./theme3/PopIntro";
 import styles from "./IntroOverlay.module.css";
 
-export default function IntroOverlay({ children }: { children?: React.ReactNode }) {
+interface IntroOverlayProps {
+  children?: React.ReactNode;
+  initialThemeMode?: ThemeMode;
+  initialAnimationEngine?: "classic" | "popart";
+  initialBrandName?: string;
+  initialSubtitle?: string;
+}
+
+export default function IntroOverlay({
+  children,
+  initialThemeMode = "paper",
+  initialAnimationEngine,
+  initialBrandName,
+  initialSubtitle,
+}: IntroOverlayProps) {
   const { content, loading } = usePortfolioContent();
   const { reducedMotion } = useMotionPreferences();
-  const themeMode = getActiveThemeMode(content?.themeConfig);
-  const isPopArtIntro =
-    themeMode === "popart" || content?.animationConfig?.animationEngine === "popart";
+  const themeMode = content
+    ? getActiveThemeMode(content.themeConfig)
+    : initialThemeMode;
+  const animEngine = content
+    ? content.animationConfig?.animationEngine
+    : initialAnimationEngine;
+  const isPopArtIntro = themeMode === "popart" || animEngine === "popart";
   
   // 'ssr': Server-side or initial hydration, where we hide children to prevent layout flashes.
   // 'playing': Intro is active and playing.
@@ -105,8 +124,12 @@ export default function IntroOverlay({ children }: { children?: React.ReactNode 
     return () => clearTimeout(timeout);
   }, [phase, status, content]);
 
-  const brandText = content?.introBrandText || content?.siteCopy?.headerBrand || PRIMARY_NAME;
-  const subtitle = content?.introSubtitle || "Portfolio";
+  const brandText =
+    content?.introBrandText ||
+    content?.siteCopy?.headerBrand ||
+    initialBrandName ||
+    PRIMARY_NAME;
+  const subtitle = content?.introSubtitle || initialSubtitle || "Portfolio";
   const logoUrl = content?.introLogoUrl || content?.profileImage;
   const hasLogoPhase = (content?.introEnableLogoAnimation !== false) && !!logoUrl;
 
@@ -115,7 +138,7 @@ export default function IntroOverlay({ children }: { children?: React.ReactNode 
       return (
         <PopIntro
           brandName={brandText}
-          subtitle={content?.introSubtitle || content?.heroSubtitle}
+          subtitle={content?.introSubtitle || content?.heroSubtitle || initialSubtitle}
           reducedMotion={reducedMotion}
           alwaysShowOnMount={content?.introFirstLoadOnly === false}
         />
