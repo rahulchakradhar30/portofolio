@@ -6,8 +6,8 @@ import { ArrowUp, ArrowUpRight } from "lucide-react";
 import type { PortfolioContent } from "@/app/lib/types";
 import {
   MagneticButton,
-  MaskLineReveal,
   PopMarquee,
+  PopTypewriterText,
 } from "./motion/motionPrimitives";
 
 interface PopOutroFooterProps {
@@ -69,11 +69,15 @@ export default function PopOutroFooter({
               FIN. / CLOSING STATEMENT
             </span>
             <h2 className="font-bold uppercase leading-[0.9] tracking-[-0.035em] text-[clamp(2.8rem,8vw,7.8rem)]">
-              <MaskLineReveal reducedMotion={reducedMotion}>
-                <span>
-                  MAKE IT <span className="text-[#2457FF]">UNFORGETTABLE.</span>
-                </span>
-              </MaskLineReveal>
+              <span>MAKE IT </span>
+              <span className="text-[#2457FF]">
+                <PopTypewriterText
+                  text="UNFORGETTABLE."
+                  cursorColor="#FFD83D"
+                  speedMs={62}
+                  reducedMotion={reducedMotion}
+                />
+              </span>
             </h2>
           </div>
 

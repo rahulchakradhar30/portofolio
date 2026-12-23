@@ -10,6 +10,7 @@ import { BackButton } from "@/app/components/NavigationContext";
 import { usePortfolioContent } from "@/app/components/PortfolioContentProvider";
 import { getActiveThemeMode } from "@/app/lib/themeResolver";
 import { getPopAccent, getPopAccentText } from "@/app/components/theme3/popArtTokens";
+import { PopTypewriterText } from "@/app/components/theme3/motion/motionPrimitives";
 import "@/app/components/theme3/theme3.css";
 
 interface CertificationsPageClientProps {
@@ -37,8 +38,11 @@ export default function CertificationsPageClient({ initialCertifications }: Cert
             <span className="inline-block border-2 border-[#101010] bg-[#FF3535] px-3 py-1 text-[10px] font-black uppercase tracking-[0.22em] text-[#FFFFFF] mb-4">
               VERIFIED / {certifications.length} CREDENTIALS
             </span>
-            <h1 className="font-black uppercase leading-[0.88] tracking-[-0.045em] text-[#101010] text-[clamp(2.6rem,6.6vw,5.8rem)]">
-              ALL <span className="text-[#2457FF]">CERTIFICATIONS</span>
+            <h1 className="font-bold uppercase leading-[0.9] tracking-[-0.035em] text-[#101010] text-[clamp(2.6rem,6.6vw,5.8rem)]">
+              <span>ALL </span>
+              <span className="text-[#2457FF]">
+                <PopTypewriterText text="CERTIFICATIONS" cursorColor="#FF3535" speedMs={50} immediate />
+              </span>
             </h1>
             <p className="mt-4 max-w-2xl text-sm sm:text-base font-medium leading-relaxed text-[#101010]/75">
               Credentials, recognitions, and verified learning milestones with full evidence.

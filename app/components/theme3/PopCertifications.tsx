@@ -8,7 +8,7 @@ import { ArrowRight, Award } from "lucide-react";
 import type { Certification } from "@/app/lib/types";
 import { prioritizeFeatured } from "@/app/lib/contentOrdering";
 import { POP_EASE, POP_VIEWPORT } from "./motion/transitions";
-import { MaskLineReveal, SectionIndexRule } from "./motion/motionPrimitives";
+import { PopTypewriterText, SectionIndexRule } from "./motion/motionPrimitives";
 import { getPopAccent, getPopAccentText } from "./popArtTokens";
 
 interface PopCertificationsProps {
@@ -51,13 +51,17 @@ export default function PopCertifications({
         <div className="mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
           <h2
             id="certifications-heading"
-            className="font-black uppercase leading-[0.9] tracking-[-0.04em] text-[#101010] text-[clamp(2.2rem,5vw,4.5rem)]"
+            className="font-bold uppercase leading-[0.9] tracking-[-0.035em] text-[#101010] text-[clamp(2.2rem,5vw,4.5rem)]"
           >
-            <MaskLineReveal reducedMotion={reducedMotion}>
-              <span>
-                VERIFIED <span className="text-[#2457FF]">CREDENTIALS</span>
-              </span>
-            </MaskLineReveal>
+            <span>VERIFIED </span>
+            <span className="text-[#2457FF]">
+              <PopTypewriterText
+                text="CREDENTIALS"
+                cursorColor="#FF3535"
+                speedMs={50}
+                reducedMotion={reducedMotion}
+              />
+            </span>
           </h2>
 
           <Link
@@ -85,11 +89,17 @@ export default function PopCertifications({
               return (
                 <motion.article
                   key={cert.id}
-                  initial={reducedMotion ? false : { opacity: 0, y: 24 }}
-                  whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
+                  initial={
+                    reducedMotion
+                      ? false
+                      : { opacity: 0, y: 28, rotate: idx % 2 === 0 ? -1.5 : 1.5 }
+                  }
+                  whileInView={
+                    reducedMotion ? undefined : { opacity: 1, y: 0, rotate: 0 }
+                  }
                   viewport={POP_VIEWPORT}
                   transition={{
-                    duration: 0.6,
+                    duration: 0.62,
                     delay: (idx % 3) * 0.08,
                     ease: POP_EASE.editorial,
                   }}

@@ -9,6 +9,7 @@ import SkillIcon from "@/app/components/SkillIcon";
 import { usePortfolioContent } from "@/app/components/PortfolioContentProvider";
 import { getActiveThemeMode } from "@/app/lib/themeResolver";
 import { getPopAccent } from "@/app/components/theme3/popArtTokens";
+import { PopCounter, PopTypewriterText } from "@/app/components/theme3/motion/motionPrimitives";
 import "@/app/components/theme3/theme3.css";
 
 interface SkillsPageClientProps {
@@ -36,8 +37,11 @@ export default function SkillsPageClient({ initialSkills }: SkillsPageClientProp
             <span className="inline-block border-2 border-[#101010] bg-[#FFD83D] px-3 py-1 text-[10px] font-black uppercase tracking-[0.22em] text-[#101010] mb-4">
               CAPABILITY INDEX / {skills.length} SKILLS
             </span>
-            <h1 className="font-black uppercase leading-[0.88] tracking-[-0.045em] text-[#101010] text-[clamp(2.8rem,7vw,6.2rem)]">
-              ALL <span className="text-[#2457FF]">SKILLS</span>
+            <h1 className="font-bold uppercase leading-[0.9] tracking-[-0.035em] text-[#101010] text-[clamp(2.8rem,7vw,6.2rem)]">
+              <span>ALL </span>
+              <span className="text-[#2457FF]">
+                <PopTypewriterText text="SKILLS" cursorColor="#FF3535" speedMs={75} immediate />
+              </span>
             </h1>
             <p className="mt-4 max-w-2xl text-sm sm:text-base font-medium leading-relaxed text-[#101010]/75">
               A complete directory of technical, engineering, and creative capabilities.
@@ -69,9 +73,7 @@ export default function SkillsPageClient({ initialSkills }: SkillsPageClientProp
                         >
                           <SkillIcon title={skill.title} icon={skill.icon} className="h-7 w-7" />
                         </div>
-                        <span className="text-xl font-black tracking-[-0.03em] text-[#101010]">
-                          {pct}%
-                        </span>
+                        <PopCounter value={pct} suffix="%" className="text-xl font-bold tracking-[-0.03em] text-[#101010]" />
                       </div>
                       <h2 className="text-lg font-black uppercase tracking-[-0.02em] text-[#101010]">
                         {skill.title}

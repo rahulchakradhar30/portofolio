@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import type { ExperienceItem } from "@/app/lib/types";
 import { POP_EASE, POP_VIEWPORT } from "./motion/transitions";
-import { MaskLineReveal, SectionIndexRule } from "./motion/motionPrimitives";
+import { PopTypewriterText, SectionIndexRule } from "./motion/motionPrimitives";
 import { getPopAccent, getPopAccentText } from "./popArtTokens";
 
 interface PopExperienceProps {
@@ -48,13 +48,17 @@ export default function PopExperience({
 
         <h2
           id="experience-heading"
-          className="mb-12 font-black uppercase leading-[0.9] tracking-[-0.04em] text-[#101010] text-[clamp(2.2rem,5vw,4.5rem)]"
+          className="mb-12 font-bold uppercase leading-[0.9] tracking-[-0.035em] text-[#101010] text-[clamp(2.2rem,5vw,4.5rem)]"
         >
-          <MaskLineReveal reducedMotion={reducedMotion}>
-            <span>
-              TRACK <span className="text-[#FF3535]">RECORD</span>
-            </span>
-          </MaskLineReveal>
+          <span>TRACK </span>
+          <span className="text-[#FF3535]">
+            <PopTypewriterText
+              text="RECORD"
+              cursorColor="#2457FF"
+              speedMs={65}
+              reducedMotion={reducedMotion}
+            />
+          </span>
         </h2>
 
         {loading ? (
@@ -77,12 +81,12 @@ export default function PopExperience({
               return (
                 <motion.article
                   key={item.id}
-                  initial={reducedMotion ? false : { opacity: 0, y: 24 }}
-                  whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
+                  initial={reducedMotion ? false : { opacity: 0, x: -36 }}
+                  whileInView={reducedMotion ? undefined : { opacity: 1, x: 0 }}
                   viewport={POP_VIEWPORT}
                   transition={{
-                    duration: 0.65,
-                    delay: idx * 0.08,
+                    duration: 0.62,
+                    delay: idx * 0.09,
                     ease: POP_EASE.editorial,
                   }}
                   className="grid grid-cols-1 lg:grid-cols-12 gap-6 py-8 md:py-10 border-b-2 border-[#101010] hover:bg-[#F3F3F3]/60 transition-colors px-2 sm:px-4"

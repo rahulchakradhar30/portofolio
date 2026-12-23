@@ -8,7 +8,7 @@ import type { Skill } from "@/app/lib/types";
 import { prioritizeFeatured } from "@/app/lib/contentOrdering";
 import SkillIcon from "../SkillIcon";
 import { POP_EASE, POP_VIEWPORT } from "./motion/transitions";
-import { MaskLineReveal, SectionIndexRule } from "./motion/motionPrimitives";
+import { PopCounter, PopTypewriterText, SectionIndexRule } from "./motion/motionPrimitives";
 import { getPopAccent } from "./popArtTokens";
 
 interface PopSkillsProps {
@@ -49,13 +49,17 @@ export default function PopSkills({
         <div className="mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
           <h2
             id="skills-heading"
-            className="font-black uppercase leading-[0.9] tracking-[-0.04em] text-[#101010] text-[clamp(2.2rem,5.2vw,4.8rem)]"
+            className="font-bold uppercase leading-[0.9] tracking-[-0.035em] text-[#101010] text-[clamp(2.2rem,5.2vw,4.8rem)]"
           >
-            <MaskLineReveal reducedMotion={reducedMotion}>
-              <span>
-                CORE <span className="text-[#2457FF]">ARSENAL</span>
-              </span>
-            </MaskLineReveal>
+            <span>CORE </span>
+            <span className="text-[#2457FF]">
+              <PopTypewriterText
+                text="ARSENAL"
+                cursorColor="#FF3535"
+                speedMs={65}
+                reducedMotion={reducedMotion}
+              />
+            </span>
           </h2>
 
           <Link
@@ -85,15 +89,15 @@ export default function PopSkills({
               return (
                 <motion.article
                   key={skill.id}
-                  initial={reducedMotion ? false : { opacity: 0, y: 24 }}
-                  whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
+                  initial={reducedMotion ? false : { opacity: 0, scale: 0.92, y: 20 }}
+                  whileInView={reducedMotion ? undefined : { opacity: 1, scale: 1, y: 0 }}
                   viewport={POP_VIEWPORT}
                   transition={{
-                    duration: 0.55,
-                    delay: (idx % 4) * 0.06,
+                    duration: 0.5,
+                    delay: (idx % 4) * 0.07,
                     ease: POP_EASE.editorial,
                   }}
-                  whileHover={reducedMotion ? undefined : { y: -4 }}
+                  whileHover={reducedMotion ? undefined : { y: -5 }}
                   className="group flex flex-col justify-between border-2 border-[#101010] bg-[#FFFFFF] p-5 pop-shadow-sm"
                 >
                   <div>
@@ -106,9 +110,12 @@ export default function PopSkills({
                       >
                         <SkillIcon icon={skill.icon} title={skill.title} className="h-6 w-6" />
                       </div>
-                      <span className="text-lg font-black tracking-[-0.03em] text-[#101010]">
-                        {pct}%
-                      </span>
+                      <PopCounter
+                        value={pct}
+                        suffix="%"
+                        reducedMotion={reducedMotion}
+                        className="text-lg font-bold tracking-[-0.03em] text-[#101010]"
+                      />
                     </div>
 
                     <h3 className="text-lg font-black uppercase tracking-[-0.02em] text-[#101010]">

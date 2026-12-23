@@ -11,6 +11,7 @@ import { BackButton } from "../components/NavigationContext";
 import { usePortfolioContent } from "../components/PortfolioContentProvider";
 import { getActiveThemeMode } from "@/app/lib/themeResolver";
 import { getPopAccent, getPopAccentText } from "../components/theme3/popArtTokens";
+import { PopTypewriterText } from "../components/theme3/motion/motionPrimitives";
 import "@/app/components/theme3/theme3.css";
 
 interface AllProjectsClientProps {
@@ -51,8 +52,11 @@ export default function AllProjectsClient({ initialProjects }: AllProjectsClient
             <span className="inline-block border-2 border-[#101010] bg-[#2457FF] px-3 py-1 text-[10px] font-black uppercase tracking-[0.22em] text-[#FFFFFF] mb-4">
               ARCHIVE / {projects.length} WORKS
             </span>
-            <h1 className="font-black uppercase leading-[0.88] tracking-[-0.045em] text-[#101010] text-[clamp(2.8rem,7vw,6.2rem)]">
-              ALL <span className="text-[#FF3535]">PROJECTS</span>
+            <h1 className="font-bold uppercase leading-[0.9] tracking-[-0.035em] text-[#101010] text-[clamp(2.8rem,7vw,6.2rem)]">
+              <span>ALL </span>
+              <span className="text-[#FF3535]">
+                <PopTypewriterText text="PROJECTS" cursorColor="#2457FF" speedMs={65} reducedMotion={reducedMotion} immediate />
+              </span>
             </h1>
             <p className="mt-4 max-w-2xl text-sm sm:text-base font-medium leading-relaxed text-[#101010]/75">
               Complete archive of shipped AI systems, full-stack applications, and creative engineering case studies.

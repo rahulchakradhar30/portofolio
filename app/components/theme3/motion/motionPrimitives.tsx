@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   motion,
+  useInView,
   useMotionValue,
   useScroll,
   useSpring,
@@ -387,5 +388,135 @@ export function SectionIndexRule({
         />
       )}
     </div>
+  );
+}
+
+interface PopTypewriterTextProps {
+  text: string;
+  className?: string;
+  cursorColor?: string;
+  speedMs?: number;
+  startDelayMs?: number;
+  reducedMotion?: boolean;
+  immediate?: boolean;
+}
+
+/**
+ * Scroll-triggered typewriter animation with a crisp Pop Art block cursor.
+ * Starts typing when the element scrolls into view (or immediately on Hero).
+ */
+export function PopTypewriterText({
+  text,
+  className = "",
+  cursorColor = "#FF3535",
+  speedMs = 55,
+  startDelayMs = 120,
+  reducedMotion = false,
+  immediate = false,
+}: PopTypewriterTextProps) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, amount: "some" });
+  const shouldStart = immediate || inView;
+  const [displayedCount, setDisplayedCount] = useState(reducedMotion ? text.length : 0);
+
+  useEffect(() => {
+    if (reducedMotion) {
+      setDisplayedCount(text.length);
+      return;
+    }
+    if (!shouldStart) return;
+
+    let intervalId: number | undefined;
+    const delayId = window.setTimeout(() => {
+      let current = 0;
+      intervalId = window.setInterval(() => {
+        current += 1;
+        setDisplayedCount(current);
+        if (current >= text.length && intervalId !== undefined) {
+          window.clearInterval(intervalId);
+        }
+      }, speedMs);
+    }, startDelayMs);
+
+    return () => {
+      window.clearTimeout(delayId);
+      if (intervalId !== undefined) window.clearInterval(intervalId);
+    };
+  }, [shouldStart, text, speedMs, startDelayMs, reducedMotion]);
+
+  const visibleText = text.slice(0, displayedCount);
+  const isDone = displayedCount >= text.length;
+
+  return (
+    <span ref={ref} className={`inline-flex items-baseline ${className}`} aria-label={text}>
+      <span aria-hidden="true">{visibleText || "\u200B"}</span>
+      {!reducedMotion && (
+        <motion.span
+          aria-hidden="true"
+          animate={{ opacity: [1, 1, 0, 0] }}
+          transition={{
+            duration: isDone ? 0.9 : 0.45,
+            repeat: Infinity,
+            times: [0, 0.49, 0.5, 1],
+          }}
+          className="ml-1 inline-block h-[0.78em] w-[0.14em] shrink-0 translate-y-[0.04em]"
+          style={{ backgroundColor: cursorColor }}
+        />
+      )}
+    </span>
+  );
+}
+
+interface PopCounterProps {
+  value: number;
+  suffix?: string;
+  durationMs?: number;
+  className?: string;
+  reducedMotion?: boolean;
+}
+
+/**
+ * Scroll-triggered number count-up for stats and skill percentages.
+ */
+export function PopCounter({
+  value,
+  suffix = "",
+  durationMs = 950,
+  className = "",
+  reducedMotion = false,
+}: PopCounterProps) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, amount: "some" });
+  const [display, setDisplay] = useState(reducedMotion ? value : 0);
+
+  useEffect(() => {
+    if (reducedMotion) {
+      setDisplay(value);
+      return;
+    }
+    if (!inView) return;
+
+    const start = performance.now();
+    let rafId = 0;
+
+    const tick = (now: number) => {
+      const progress = Math.min(1, (now - start) / durationMs);
+      // Cubic ease-out
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setDisplay(Math.round(eased * value));
+      if (progress < 1) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [inView, value, durationMs, reducedMotion]);
+
+  return (
+    <span ref={ref} className={className}>
+      {display}
+      {suffix}
+    </span>
   );
 }

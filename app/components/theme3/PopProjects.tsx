@@ -9,8 +9,8 @@ import type { Project } from "@/app/lib/types";
 import { prioritizeFeatured } from "@/app/lib/contentOrdering";
 import { POP_EASE, POP_VIEWPORT } from "./motion/transitions";
 import {
-  MaskLineReveal,
   PopTiltCard,
+  PopTypewriterText,
   SectionIndexRule,
 } from "./motion/motionPrimitives";
 import { getPopAccent, getPopAccentText } from "./popArtTokens";
@@ -53,13 +53,17 @@ export default function PopProjects({
         <div className="mb-12 md:mb-16 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <h2
             id="projects-heading"
-            className="font-black uppercase leading-[0.88] tracking-[-0.04em] text-[#101010] text-[clamp(2.4rem,5.8vw,5.4rem)]"
+            className="font-bold uppercase leading-[0.88] tracking-[-0.035em] text-[#101010] text-[clamp(2.4rem,5.8vw,5.4rem)]"
           >
-            <MaskLineReveal reducedMotion={reducedMotion}>
-              <span>
-                FEATURED <span className="text-[#FF3535]">WORKS</span>
-              </span>
-            </MaskLineReveal>
+            <span>FEATURED </span>
+            <span className="text-[#FF3535]">
+              <PopTypewriterText
+                text="WORKS"
+                cursorColor="#2457FF"
+                speedMs={70}
+                reducedMotion={reducedMotion}
+              />
+            </span>
           </h2>
 
           <Link
@@ -123,11 +127,29 @@ export default function PopProjects({
                       }}
                       className={`group flex h-full flex-col border-2 border-[#101010] bg-[#FFFFFF] pop-shadow-sm transition-shadow duration-300 ${shadowClass}`}
                     >
-                      {/* Project Image Preview */}
-                      <Link
-                        href={`/projects/${project.id}`}
-                        className="relative block aspect-[16/10] w-full overflow-hidden border-b-2 border-[#101010] bg-[#F3F3F3]"
+                      {/* Project Image Preview with clip-path shutter wipe */}
+                      <motion.div
+                        initial={
+                          reducedMotion
+                            ? false
+                            : { clipPath: "inset(0% 0% 100% 0%)" }
+                        }
+                        whileInView={
+                          reducedMotion
+                            ? undefined
+                            : { clipPath: "inset(0% 0% 0% 0%)" }
+                        }
+                        viewport={POP_VIEWPORT}
+                        transition={{
+                          duration: 0.78,
+                          delay: (idx % 2) * 0.1,
+                          ease: POP_EASE.kinetic,
+                        }}
                       >
+                        <Link
+                          href={`/projects/${project.id}`}
+                          className="relative block aspect-[16/10] w-full overflow-hidden border-b-2 border-[#101010] bg-[#F3F3F3]"
+                        >
                         {project.image ? (
                           <Image
                             src={project.image}
@@ -164,7 +186,8 @@ export default function PopProjects({
                             </span>
                           )}
                         </div>
-                      </Link>
+                        </Link>
+                      </motion.div>
 
                       {/* Editorial Body */}
                       <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">

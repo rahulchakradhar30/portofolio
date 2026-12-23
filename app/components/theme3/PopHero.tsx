@@ -12,7 +12,7 @@ import {
   MaskLineReveal,
   ParallaxLayer,
   PopMarquee,
-  SplitCharReveal,
+  PopTypewriterText,
 } from "./motion/motionPrimitives";
 
 interface PopHeroProps {
@@ -103,10 +103,11 @@ export default function PopHero({ content, reducedMotion = false }: PopHeroProps
               </MaskLineReveal>
               <div className="mt-1 sm:mt-2 flex flex-wrap items-baseline gap-x-4">
                 <span className="inline-block bg-[#2457FF] px-3 sm:px-4 py-1 text-[#FFFFFF] border-2 border-[#101010] pop-shadow-sm">
-                  <SplitCharReveal
+                  <PopTypewriterText
                     text={secondLine}
-                    delay={0.22}
-                    stagger={0.022}
+                    cursorColor="#FFD83D"
+                    speedMs={68}
+                    startDelayMs={320}
                     reducedMotion={reducedMotion}
                     immediate
                   />

@@ -6,8 +6,8 @@ import { ArrowUpRight, GraduationCap } from "lucide-react";
 import type { PortfolioContent } from "@/app/lib/types";
 import { POP_EASE, POP_VIEWPORT } from "./motion/transitions";
 import {
-  MaskLineReveal,
   PopReveal,
+  PopTypewriterText,
   SectionIndexRule,
 } from "./motion/motionPrimitives";
 import { getPopAccent, getPopAccentText } from "./popArtTokens";
@@ -52,11 +52,15 @@ export function PopAbout({
           <div className="lg:col-span-7">
             <h2
               id="about-heading"
-              className="font-black uppercase leading-[0.94] tracking-[-0.035em] text-[#101010] text-[clamp(2.2rem,5vw,4.8rem)]"
+              className="font-bold uppercase leading-[0.94] tracking-[-0.03em] text-[#101010] text-[clamp(2.2rem,5vw,4.6rem)]"
             >
-              <MaskLineReveal reducedMotion={reducedMotion}>
-                <span>{heading}</span>
-              </MaskLineReveal>
+              <PopTypewriterText
+                text={heading}
+                cursorColor="#2457FF"
+                speedMs={32}
+                startDelayMs={80}
+                reducedMotion={reducedMotion}
+              />
             </h2>
 
             <div className="mt-8 flex flex-wrap gap-2.5">
@@ -155,11 +159,17 @@ export function PopRoadmap({
             return (
               <motion.article
                 key={item.id}
-                initial={reducedMotion ? false : { opacity: 0, y: 24 }}
-                whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
+                initial={
+                  reducedMotion
+                    ? false
+                    : { opacity: 0, x: idx % 2 === 0 ? -28 : 28, y: 16 }
+                }
+                whileInView={
+                  reducedMotion ? undefined : { opacity: 1, x: 0, y: 0 }
+                }
                 viewport={POP_VIEWPORT}
                 transition={{
-                  duration: 0.6,
+                  duration: 0.62,
                   delay: idx * 0.08,
                   ease: POP_EASE.editorial,
                 }}

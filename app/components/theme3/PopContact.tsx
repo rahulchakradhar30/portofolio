@@ -6,8 +6,8 @@ import { ArrowUpRight, CheckCircle2, Mail, MapPin, Send } from "lucide-react";
 import type { PortfolioContent } from "@/app/lib/types";
 import {
   MagneticButton,
-  MaskLineReveal,
   PopReveal,
+  PopTypewriterText,
   SectionIndexRule,
 } from "./motion/motionPrimitives";
 
@@ -105,13 +105,17 @@ export default function PopContact({
             <div>
               <h2
                 id="contact-heading"
-                className="font-black uppercase leading-[0.88] tracking-[-0.04em] text-[#101010] text-[clamp(2.4rem,5.2vw,4.8rem)]"
+                className="font-bold uppercase leading-[0.88] tracking-[-0.035em] text-[#101010] text-[clamp(2.4rem,5.2vw,4.8rem)]"
               >
-                <MaskLineReveal reducedMotion={reducedMotion}>
-                  <span>
-                    LET&apos;S BUILD <span className="text-[#2457FF]">BOLD.</span>
-                  </span>
-                </MaskLineReveal>
+                <span>LET&apos;S BUILD </span>
+                <span className="text-[#2457FF]">
+                  <PopTypewriterText
+                    text="BOLD."
+                    cursorColor="#FF3535"
+                    speedMs={80}
+                    reducedMotion={reducedMotion}
+                  />
+                </span>
               </h2>
 
               <PopReveal delay={0.12} reducedMotion={reducedMotion}>
