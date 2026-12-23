@@ -40,6 +40,7 @@ export default function IntroOverlay({
   // 'playing': Intro is active and playing.
   // 'done': Intro has finished or was skipped, show homepage normally.
   const [status, setStatus] = useState<"ssr" | "playing" | "done">("ssr");
+  const [heroRevealed, setHeroRevealed] = useState(false);
   
   const [phase, setPhase] = useState<"text" | "logo" | "exit" | "complete">("text");
   
@@ -135,11 +136,15 @@ export default function IntroOverlay({
 
   const renderIntroOverlay = () => {
     if (isPopArtIntro) {
+      const configuredMs = content?.introDuration
+        ? Math.max(1500, Math.min(8000, Number(content.introDuration) * 1000))
+        : 3200;
       return (
         <PopIntro
           brandName={brandText}
           subtitle={content?.introSubtitle || content?.heroSubtitle || initialSubtitle}
-          reducedMotion={reducedMotion}
+          durationMs={configuredMs}
+          onRevealStart={() => setHeroRevealed(true)}
           alwaysShowOnMount={content?.introFirstLoadOnly === false}
         />
       );
@@ -234,7 +239,7 @@ export default function IntroOverlay({
       */}
       <div 
         style={
-          status !== "done" 
+          status !== "done" && !heroRevealed
             ? { display: 'none' } 
             : { display: 'contents' }
         }

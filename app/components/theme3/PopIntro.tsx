@@ -1,46 +1,65 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { POP_EASE } from "./motion/transitions";
 
 interface PopIntroProps {
   brandName: string;
   subtitle?: string;
+  /** Admin-configurable duration in milliseconds (defaults to 3200ms). */
+  durationMs?: number;
+  /** Called right as the wave curtain begins sweeping upward so the Hero blends underneath. */
+  onRevealStart?: () => void;
   reducedMotion?: boolean;
   alwaysShowOnMount?: boolean;
 }
 
-const SESSION_KEY = "popart_intro_seen_v1";
+const SESSION_KEY = "popart_ocean_intro_seen_v1";
+
+interface IntroBubble {
+  left: string;
+  size: number;
+  delay: number;
+  duration: number;
+}
+
+const INTRO_BUBBLES: IntroBubble[] = [
+  { left: "6%", size: 10, delay: 0.05, duration: 2.2 },
+  { left: "14%", size: 16, delay: 0.25, duration: 2.6 },
+  { left: "22%", size: 7, delay: 0.12, duration: 1.9 },
+  { left: "31%", size: 13, delay: 0.4, duration: 2.5 },
+  { left: "40%", size: 9, delay: 0.18, duration: 2.1 },
+  { left: "49%", size: 18, delay: 0.32, duration: 2.8 },
+  { left: "58%", size: 8, delay: 0.08, duration: 2.0 },
+  { left: "67%", size: 14, delay: 0.45, duration: 2.4 },
+  { left: "75%", size: 11, delay: 0.22, duration: 2.3 },
+  { left: "83%", size: 7, delay: 0.36, duration: 1.8 },
+  { left: "91%", size: 15, delay: 0.15, duration: 2.7 },
+  { left: "96%", size: 9, delay: 0.28, duration: 2.1 },
+];
 
 /**
- * Organic, fibrous torn-paper SVG edge (matching a real ripped paper sheet).
- * ViewBox: 0 0 1440 80. Top sheet fills above the curve; bottom sheet fills below.
+ * White Pop Art Ocean Bootstrap Intro — "Deep Dive → Surface Break".
+ * - Duration is fully controlled by Admin (`content.introDuration`, default 3.2s).
+ * - No Skip button for an uninterrupted, studio-grade opening.
+ * - Sweeps upward as a layered Electric Blue + Sunshine Yellow + White wave crest
+ *   to blend seamlessly into the pure #FFFFFF Hero section underneath.
  */
-const TORN_EDGE_TOP_WHITE =
-  "M0,0 L1440,0 L1440,42 L1418,36 L1401,46 L1382,34 L1360,44 L1344,39 L1321,50 L1298,40 L1281,47 L1259,31 L1237,45 L1220,38 L1196,49 L1178,35 L1155,46 L1132,39 L1111,52 L1089,37 L1068,48 L1045,33 L1022,45 L1001,38 L978,51 L956,36 L934,47 L912,32 L890,46 L869,39 L846,54 L824,35 L802,48 L779,31 L758,44 L735,37 L713,52 L691,36 L668,47 L646,34 L624,49 L602,38 L580,53 L557,35 L535,48 L512,33 L491,46 L468,39 L446,52 L423,36 L402,47 L379,34 L357,49 L335,38 L313,51 L290,33 L268,46 L246,39 L224,52 L201,35 L179,48 L156,32 L134,46 L112,38 L90,51 L68,36 L45,47 L22,35 L0,44 Z";
-
-const TORN_EDGE_TOP_GREY =
-  "M0,0 L1440,0 L1440,28 L1416,23 L1398,32 L1380,21 L1358,31 L1342,26 L1320,36 L1296,26 L1278,33 L1257,19 L1235,32 L1218,25 L1194,35 L1176,22 L1153,33 L1130,26 L1109,38 L1087,24 L1066,34 L1043,20 L1020,32 L999,25 L976,37 L954,23 L932,34 L910,20 L888,33 L867,26 L844,40 L822,22 L800,34 L777,19 L756,31 L733,24 L711,38 L689,23 L666,34 L644,21 L622,36 L600,25 L578,39 L555,22 L533,34 L510,20 L489,33 L466,26 L444,38 L421,23 L400,34 L377,21 L355,36 L333,25 L311,37 L288,20 L266,33 L244,26 L222,38 L199,22 L177,34 L154,19 L132,33 L110,25 L88,37 L66,23 L43,34 L20,22 L0,30 Z";
-
-const TORN_EDGE_BOTTOM_WHITE =
-  "M0,80 L1440,80 L1440,34 L1419,42 L1398,31 L1377,44 L1356,35 L1335,47 L1312,33 L1290,45 L1268,36 L1246,49 L1224,32 L1202,44 L1180,35 L1158,48 L1135,34 L1113,46 L1091,31 L1069,43 L1047,36 L1025,49 L1002,33 L980,45 L958,34 L936,47 L914,32 L891,44 L869,36 L847,50 L825,33 L803,45 L781,34 L758,48 L736,31 L714,44 L692,35 L670,49 L648,33 L626,45 L603,34 L581,47 L559,32 L537,44 L515,35 L493,48 L470,33 L448,45 L426,34 L404,49 L382,32 L360,44 L337,35 L315,48 L293,34 L271,46 L249,31 L227,44 L205,36 L182,49 L160,33 L138,45 L116,34 L94,48 L72,32 L50,44 L27,35 L0,42 Z";
-
-const TORN_EDGE_BOTTOM_GREY =
-  "M0,80 L1440,80 L1440,48 L1420,56 L1399,45 L1378,58 L1357,49 L1336,61 L1313,47 L1291,59 L1269,50 L1247,63 L1225,46 L1203,58 L1181,49 L1159,62 L1136,48 L1114,60 L1092,45 L1070,57 L1048,50 L1026,63 L1003,47 L981,59 L959,48 L937,61 L915,46 L892,58 L870,50 L848,64 L826,47 L804,59 L782,48 L759,62 L737,45 L715,58 L693,49 L671,63 L649,47 L627,59 L604,48 L582,61 L560,46 L538,58 L516,49 L494,62 L471,47 L449,59 L427,48 L405,63 L383,46 L361,58 L338,49 L316,62 L294,48 L272,60 L250,45 L228,58 L206,50 L183,63 L161,47 L139,59 L117,48 L95,62 L73,46 L51,58 L28,49 L0,56 Z";
-
 export default function PopIntro({
   brandName,
   subtitle = "AI / ML • FULL STACK • CREATIVE TECH",
-  reducedMotion = false,
+  durationMs = 3200,
+  onRevealStart,
   alwaysShowOnMount = false,
 }: PopIntroProps) {
   const [visible, setVisible] = useState(false);
-  // phase: "closed" -> "torn" (window opens showing name) -> "exit" (sheets rip fully off screen)
-  const [phase, setPhase] = useState<"closed" | "torn" | "exit">("closed");
+  const [phase, setPhase] = useState<"dive" | "reveal" | "surface">("dive");
+  const [depth, setDepth] = useState(0);
+
+  const safeDuration = Math.max(1500, Math.min(8000, durationMs || 3200));
 
   useEffect(() => {
-    if (reducedMotion) return;
     if (!alwaysShowOnMount) {
       try {
         const seen = sessionStorage.getItem(SESSION_KEY);
@@ -52,151 +71,249 @@ export default function PopIntro({
     }
 
     setVisible(true);
-    setPhase("closed");
+    setPhase("dive");
+    setDepth(0);
 
-    const t1 = window.setTimeout(() => setPhase("torn"), 320);
-    const t2 = window.setTimeout(() => setPhase("exit"), 1850);
-    const t3 = window.setTimeout(() => setVisible(false), 2550);
+    const revealAt = Math.round(safeDuration * 0.16);
+    const surfaceAt = Math.round(safeDuration * 0.74);
+    const doneAt = safeDuration;
+
+    const t1 = window.setTimeout(() => setPhase("reveal"), revealAt);
+    const t2 = window.setTimeout(() => {
+      onRevealStart?.();
+      setPhase("surface");
+    }, surfaceAt);
+    const t3 = window.setTimeout(() => setVisible(false), doneAt);
+
+    // Smooth rapid submarine depth counter (000M → 360M)
+    const start = performance.now();
+    const targetDepth = 360;
+    const countDuration = surfaceAt;
+    let rafId = 0;
+
+    const tick = (now: number) => {
+      const progress = Math.min(1, (now - start) / Math.max(1, countDuration));
+      // Smooth ease-out cubic
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setDepth(Math.round(eased * targetDepth));
+      if (progress < 1) rafId = window.requestAnimationFrame(tick);
+    };
+    rafId = window.requestAnimationFrame(tick);
 
     return () => {
       window.clearTimeout(t1);
       window.clearTimeout(t2);
       window.clearTimeout(t3);
+      window.cancelAnimationFrame(rafId);
     };
-  }, [reducedMotion, alwaysShowOnMount]);
+  }, [alwaysShowOnMount, safeDuration, onRevealStart]);
 
-  const displayName = (brandName || "RAHUL CHAKRADHAR").trim().toUpperCase();
-  const nameWords = displayName.split(/\s+/);
-  const nameLead = nameWords.length >= 2 ? nameWords.slice(0, -1).join(" ") : displayName;
-  const nameAccent = nameWords.length >= 2 ? nameWords[nameWords.length - 1] : "";
-  const subParts = subtitle.split(/[•|·]/).map((s) => s.trim()).filter(Boolean);
-  const firstSub = subParts[0] || "PORTFOLIO";
-  const restSub = subParts.slice(1).join("  •  ");
+  const { nameLead, nameAccent, subText } = useMemo(() => {
+    const clean = (brandName || "RAHUL CHAKRADHAR").trim().toUpperCase();
+    const words = clean.split(/\s+/);
+    const lead = words.length >= 2 ? words.slice(0, -1).join(" ") : clean;
+    const accent = words.length >= 2 ? words[words.length - 1] : "";
+    const parts = subtitle
+      .split(/[•|·]/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+    return {
+      nameLead: lead,
+      nameAccent: accent,
+      subText: parts.slice(0, 3).join("  •  ") || "PORTFOLIO",
+    };
+  }, [brandName, subtitle]);
 
-  const topY = phase === "closed" ? "0%" : phase === "torn" ? "-22%" : "-112%";
-  const bottomY = phase === "closed" ? "0%" : phase === "torn" ? "22%" : "112%";
+  const exitDuration = Math.max(0.55, (safeDuration * 0.28) / 1000);
+  const formattedDepth = String(depth).padStart(3, "0");
 
   return (
     <AnimatePresence>
       {visible && (
         <motion.div
-          key="pop-torn-paper-intro"
-          initial={{ opacity: 1 }}
-          exit={{ opacity: 0, transition: { duration: 0.35, ease: POP_EASE.editorial } }}
-          className="fixed inset-0 z-[9990] flex items-center justify-center bg-[#101010] text-[#FFFFFF] overflow-hidden"
+          key="pop-ocean-bootstrap-intro"
+          initial={{ y: "0%" }}
+          animate={phase === "surface" ? { y: "-108%" } : { y: "0%" }}
+          exit={{ opacity: 0, transition: { duration: 0.25 } }}
+          transition={{ duration: exitDuration, ease: [0.76, 0, 0.24, 1] }}
+          className="fixed inset-0 z-[9990] flex flex-col items-center justify-center bg-[#2457FF] text-[#FFFFFF] overflow-visible"
           role="presentation"
         >
-          {/* Subtle Swiss grid inside the recessed dark band */}
+          {/* Inner clipped ocean world */}
+          <div className="relative flex h-full w-full items-center justify-center overflow-hidden">
+            {/* Crisp white architectural registration grid */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 opacity-15"
+              style={{
+                backgroundImage:
+                  "linear-gradient(to right, rgba(255,255,255,0.6) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.6) 1px, transparent 1px)",
+                backgroundSize: "72px 72px",
+              }}
+            />
+
+            {/* Rising Pop Art glossy bubbles */}
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+              {INTRO_BUBBLES.map((b, i) => (
+                <motion.span
+                  key={i}
+                  initial={{ y: "105vh", opacity: 0, scale: 0.7 }}
+                  animate={{ y: "-15vh", opacity: [0, 0.55, 0.45, 0], scale: 1.08 }}
+                  transition={{
+                    duration: b.duration,
+                    delay: b.delay,
+                    repeat: Infinity,
+                    ease: "linear",
+                  }}
+                  style={{
+                    left: b.left,
+                    width: b.size,
+                    height: b.size,
+                  }}
+                  className="absolute rounded-full border-2 border-[#FFFFFF]/70 bg-[#FFFFFF]/15"
+                />
+              ))}
+            </div>
+
+            {/* Swimming silhouette fish 1 (Left → Right) */}
+            <motion.div
+              aria-hidden="true"
+              initial={{ x: "-18vw", y: "-18vh" }}
+              animate={{ x: "118vw", y: "-14vh" }}
+              transition={{ duration: Math.max(2.2, safeDuration / 1000), ease: "easeInOut" }}
+              className="pointer-events-none absolute left-0 top-1/2 opacity-90"
+            >
+              <svg width="86" height="42" viewBox="0 0 92 44" fill="none" className="w-14 sm:w-[86px] h-auto">
+                <g className="pop-tail-wag" style={{ transformOrigin: "20px 22px" }}>
+                  <path d="M22 22 L4 8 L10 22 L4 36 Z" fill="#FFD83D" stroke="#101010" strokeWidth="2.5" strokeLinejoin="round" />
+                </g>
+                <path d="M20 22 C32 6, 66 6, 84 22 C66 38, 32 38, 20 22 Z" fill="#FFFFFF" stroke="#101010" strokeWidth="2.5" />
+                <path d="M46 9 L58 2 L62 11" fill="#FF3535" stroke="#101010" strokeWidth="2" strokeLinejoin="round" />
+                <circle cx="71" cy="19" r="3.4" fill="#101010" />
+              </svg>
+            </motion.div>
+
+            {/* Swimming silhouette fish 2 (Right → Left) */}
+            <motion.div
+              aria-hidden="true"
+              initial={{ x: "115vw", y: "19vh" }}
+              animate={{ x: "-20vw", y: "16vh" }}
+              transition={{ duration: Math.max(2.4, (safeDuration * 1.05) / 1000), ease: "easeInOut" }}
+              className="pointer-events-none absolute left-0 top-1/2 opacity-85"
+            >
+              <svg width="68" height="34" viewBox="0 0 92 44" fill="none" className="w-11 sm:w-[68px] h-auto -scale-x-100">
+                <g className="pop-tail-wag" style={{ transformOrigin: "20px 22px" }}>
+                  <path d="M22 22 L4 9 L11 22 L4 35 Z" fill="#FFFFFF" stroke="#101010" strokeWidth="2.5" strokeLinejoin="round" />
+                </g>
+                <path d="M20 22 C33 7, 66 7, 84 22 C66 37, 33 37, 20 22 Z" fill="#FFD83D" stroke="#101010" strokeWidth="2.5" />
+                <circle cx="70" cy="19" r="3.2" fill="#101010" />
+              </svg>
+            </motion.div>
+
+            {/* Top-left subtle ocean coordinate badge */}
+            <div className="pointer-events-none absolute top-5 left-5 sm:top-8 sm:left-10 flex items-center gap-2 text-[9px] sm:text-[11px] font-mono font-bold uppercase tracking-[0.22em] text-[#FFFFFF]/85">
+              <span className="h-2 w-2 rounded-full bg-[#FFD83D] pop-pulse-scale" />
+              <span>DIVING IN</span>
+            </div>
+
+            {/* Centerpiece Breach Typography */}
+            <div className="relative z-10 flex w-full max-w-5xl flex-col items-center px-6 text-center select-none">
+              <motion.div
+                initial={{ opacity: 0, y: 18, scale: 0.94 }}
+                animate={
+                  phase === "dive"
+                    ? { opacity: 0, y: 18, scale: 0.94 }
+                    : phase === "reveal"
+                    ? { opacity: 1, y: 0, scale: 1 }
+                    : { opacity: 0, y: -32, scale: 1.03 }
+                }
+                transition={{ duration: 0.55, ease: POP_EASE.editorial }}
+                className="flex flex-col items-center"
+              >
+                <div className="overflow-hidden">
+                  <motion.h2
+                    initial={{ y: "105%" }}
+                    animate={phase === "dive" ? { y: "105%" } : { y: "0%" }}
+                    transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+                    className="font-bold uppercase leading-[0.95] tracking-[-0.03em] text-[#FFFFFF] text-[clamp(2.2rem,9.5vw,6rem)]"
+                  >
+                    {nameLead}
+                  </motion.h2>
+                </div>
+
+                {nameAccent && (
+                  <motion.span
+                    initial={{ opacity: 0, scale: 0.86, rotate: -2 }}
+                    animate={
+                      phase === "dive"
+                        ? { opacity: 0, scale: 0.86, rotate: -2 }
+                        : { opacity: 1, scale: 1, rotate: -1 }
+                    }
+                    transition={{ duration: 0.5, delay: 0.14, ease: POP_EASE.editorial }}
+                    className="mt-2 sm:mt-3 inline-block border-2 sm:border-[3px] border-[#101010] bg-[#FFD83D] px-4 py-1 sm:px-6 sm:py-1.5 font-bold uppercase leading-[0.95] tracking-[-0.03em] text-[#101010] text-[clamp(2rem,8.5vw,5.2rem)] pop-shadow-md"
+                  >
+                    {nameAccent}
+                  </motion.span>
+                )}
+
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={phase === "dive" ? { opacity: 0, y: 10 } : { opacity: 1, y: 0 }}
+                  transition={{ duration: 0.45, delay: 0.28 }}
+                  className="mt-5 sm:mt-6 flex items-center gap-2 text-[9px] sm:text-xs font-black uppercase tracking-[0.22em] sm:tracking-[0.3em] text-[#FFFFFF]/90"
+                >
+                  <span className="h-2 w-2 rounded-full bg-[#FF3535] border border-[#101010]" />
+                  <span>{subText}</span>
+                </motion.div>
+              </motion.div>
+            </div>
+
+            {/* Bottom Depth Gauge & Progress Bar */}
+            <div className="pointer-events-none absolute bottom-6 sm:bottom-10 left-5 right-5 sm:left-10 sm:right-10 flex flex-col gap-2.5">
+              <div className="flex items-end justify-between font-mono text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#FFFFFF]/90">
+                <span>DEPTH GAUGE</span>
+                <span className="text-lg sm:text-2xl font-black tracking-[0.06em] text-[#FFD83D]">
+                  -{formattedDepth}M
+                </span>
+              </div>
+              <div className="h-[4px] w-full bg-[#FFFFFF]/25 overflow-hidden border border-[#101010]">
+                <motion.div
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={{
+                    duration: (safeDuration * 0.78) / 1000,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  style={{ transformOrigin: "left center" }}
+                  className="h-full w-full bg-[#FFD83D]"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* ─── LAYERED POP ART WAVE CREST (sweeps seamlessly off bottom edge to reveal pure white Hero!) ─── */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0"
-            style={{
-              backgroundImage:
-                "linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px)",
-              backgroundSize: "72px 72px",
-            }}
-          />
-
-          {/* Centered Revealed Name & Subtitle inside the torn paper gap */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96, filter: "blur(6px)" }}
-            animate={
-              phase === "closed"
-                ? { opacity: 0, scale: 0.96, filter: "blur(6px)" }
-                : phase === "torn"
-                ? { opacity: 1, scale: 1, filter: "blur(0px)" }
-                : { opacity: 0, scale: 1.04, filter: "blur(4px)" }
-            }
-            transition={{ duration: 0.55, ease: POP_EASE.editorial }}
-            className="relative z-10 flex w-full max-w-5xl flex-col items-center px-6 text-center select-none"
+            className="pointer-events-none absolute left-0 right-0 -bottom-[54px] sm:-bottom-[86px] h-[56px] sm:h-[88px] w-full overflow-hidden"
           >
-            <div className="mb-3 inline-flex items-center gap-2 border border-[#FFFFFF]/30 bg-[#FFD83D] px-2.5 py-0.5 text-[9px] sm:hidden font-black uppercase tracking-[0.22em] text-[#101010]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#FF3535]" />
-              ED. 2026
-            </div>
-
-            <h2 className="font-bold uppercase leading-[0.94] tracking-[0.02em] sm:tracking-[0.04em] text-[#FFFFFF] text-[clamp(2rem,9.5vw,5.2rem)]">
-              <span className="sm:hidden flex flex-col items-center gap-1.5">
-                <span>{nameLead}</span>
-                {nameAccent && (
-                  <span className="inline-block border-2 border-[#FFFFFF] bg-[#2457FF] px-3 py-0.5 text-[#FFFFFF]">
-                    {nameAccent}
-                  </span>
-                )}
-              </span>
-              <span className="hidden sm:inline">{displayName}</span>
-            </h2>
-
-            <div className="mt-3 sm:mt-4 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] sm:tracking-[0.3em]">
-              <span className="text-[#FF3535]">{firstSub}</span>
-              {restSub && <span className="hidden sm:inline text-[#FFFFFF]/70">•  {restSub}</span>}
-            </div>
-          </motion.div>
-
-          {/* TOP TORN PAPER SHEET (clean #F3F3F3 sheet + organic white fiber edge + soft shadow) */}
-          <motion.div
-            aria-hidden="true"
-            initial={{ y: "0%" }}
-            animate={{ y: topY }}
-            transition={{
-              duration: phase === "torn" ? 0.72 : 0.68,
-              ease: POP_EASE.kinetic,
-            }}
-            className="pointer-events-none fixed left-0 right-0 top-0 z-20 flex flex-col"
-            style={{
-              height: "52vh",
-              filter: "drop-shadow(0px 10px 16px rgba(0, 0, 0, 0.35))",
-            }}
-          >
-            {/* Solid soft-grey paper body */}
-            <div className="flex-1 w-full bg-[#F3F3F3]" />
-            {/* Organic Torn Edge SVG (white fiber rim + #F3F3F3 torn body) */}
             <svg
-              viewBox="0 0 1440 80"
+              viewBox="0 0 1440 90"
               preserveAspectRatio="none"
-              className="block h-[34px] sm:h-[76px] w-full -mt-[1px] shrink-0"
+              className="block h-full w-full"
             >
-              <path d={TORN_EDGE_TOP_WHITE} fill="#FFFFFF" />
-              <path d={TORN_EDGE_TOP_GREY} fill="#F3F3F3" />
+              {/* Crisp black ink rim + blue body + sunshine yellow wave crest */}
+              <path
+                d="M0,0 L1440,0 L1440,42 C1310,78 1190,18 1040,48 C890,78 760,20 620,50 C480,80 340,18 190,48 C100,66 40,56 0,44 Z"
+                fill="#2457FF"
+              />
+              <path
+                d="M0,44 C40,56 100,66 190,48 C340,18 480,80 620,50 C760,20 890,78 1040,48 C1190,18 1310,78 1440,42 L1440,60 C1310,92 1190,34 1040,64 C890,94 760,36 620,66 C480,96 340,34 190,64 C100,82 40,72 0,60 Z"
+                fill="#FFD83D"
+                stroke="#101010"
+                strokeWidth="3"
+              />
             </svg>
-          </motion.div>
-
-          {/* BOTTOM TORN PAPER SHEET (organic white fiber edge + clean #F3F3F3 sheet + soft shadow) */}
-          <motion.div
-            aria-hidden="true"
-            initial={{ y: "0%" }}
-            animate={{ y: bottomY }}
-            transition={{
-              duration: phase === "torn" ? 0.72 : 0.68,
-              ease: POP_EASE.kinetic,
-            }}
-            className="pointer-events-none fixed bottom-0 left-0 right-0 z-20 flex flex-col"
-            style={{
-              height: "52vh",
-              filter: "drop-shadow(0px -10px 16px rgba(0, 0, 0, 0.35))",
-            }}
-          >
-            {/* Organic Torn Edge SVG (white fiber rim + #F3F3F3 torn body) */}
-            <svg
-              viewBox="0 0 1440 80"
-              preserveAspectRatio="none"
-              className="block h-[34px] sm:h-[76px] w-full -mb-[1px] shrink-0"
-            >
-              <path d={TORN_EDGE_BOTTOM_WHITE} fill="#FFFFFF" />
-              <path d={TORN_EDGE_BOTTOM_GREY} fill="#F3F3F3" />
-            </svg>
-            {/* Solid soft-grey paper body */}
-            <div className="flex-1 w-full bg-[#F3F3F3]" />
-          </motion.div>
-
-          {/* Subtle Skip Button */}
-          <button
-            type="button"
-            onClick={() => setVisible(false)}
-            className="fixed top-5 right-5 z-40 border-2 border-[#101010] bg-[#FFFFFF] px-3 py-1.5 text-[10px] font-black uppercase tracking-[0.2em] text-[#101010] pop-shadow-sm hover:bg-[#FFD83D] transition-colors cursor-pointer"
-          >
-            Skip →
-          </button>
+          </div>
         </motion.div>
       )}
     </AnimatePresence>
