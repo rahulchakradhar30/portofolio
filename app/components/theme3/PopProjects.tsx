@@ -1,10 +1,10 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Code2 } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Code2, Star } from "lucide-react";
 import type { Project } from "@/app/lib/types";
 import { prioritizeFeatured } from "@/app/lib/contentOrdering";
 import { usePortfolioContent } from "../PortfolioContentProvider";
@@ -28,8 +28,10 @@ export default function PopProjects({
 }: PopProjectsProps) {
   const [projects, setProjects] = useState<Project[]>([]);
   const [loading, setLoading] = useState(true);
+
   const { content } = usePortfolioContent();
   const siteCopy = getSiteCopy(content);
+
   const headingParts = (content?.siteCopy?.projectsHeading?.trim() || "FEATURED WORKS").split(/\s+/);
   const headingLead = headingParts.length > 1 ? headingParts.slice(0, -1).join(" ") : headingParts[0];
   const headingAccent = headingParts.length > 1 ? headingParts[headingParts.length - 1] : "";
@@ -42,12 +44,22 @@ export default function PopProjects({
       .finally(() => setLoading(false));
   }, []);
 
-  const ordered = prioritizeFeatured(projects).slice(0, 6);
+  // Show Admin-selected featured projects on homepage (fallback to top 5 if none marked featured)
+  const primaryProjects = useMemo(() => {
+    const ordered = prioritizeFeatured(projects);
+    const featured = ordered.filter((p) => Boolean(p.featured));
+    return featured.length > 0 ? featured : ordered.slice(0, 5);
+  }, [projects]);
+
+  const marqueeProjects = useMemo(() => {
+    if (projects.length === 0) return [];
+    return projects.length < 5 ? [...projects, ...projects, ...projects] : projects;
+  }, [projects]);
 
   return (
     <section
       id="projects"
-      className="relative w-full bg-transparent py-14 sm:py-20 md:py-28 border-b-2 border-[#101010]"
+      className="relative w-full bg-transparent py-14 sm:py-20 md:py-28 border-b-2 border-[#101010] overflow-x-clip"
     >
       <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-12">
         <SectionIndexRule
@@ -57,63 +69,102 @@ export default function PopProjects({
           reducedMotion={reducedMotion}
         />
 
-        <div className="mb-12 md:mb-16 flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <h2
-            id="projects-heading"
-            className="font-bold uppercase leading-[0.88] tracking-[-0.035em] text-[#101010] text-[clamp(2.4rem,5.8vw,5.4rem)]"
-          >
-            <span>{headingLead} </span>
-            {headingAccent && (
-              <span className="text-[#FF3535]">
-                <PopTypewriterText
-                  text={headingAccent}
-                  cursorColor="#2457FF"
-                  speedMs={70}
-                  reducedMotion={reducedMotion}
-                />
-              </span>
+        {/* Header Row */}
+        <div className="mb-10 md:mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div>
+            <h2
+              id="projects-heading"
+              className="font-bold uppercase leading-[0.88] tracking-[-0.035em] text-[#101010] text-[clamp(2.4rem,5.8vw,5.4rem)]"
+            >
+              <span>{headingLead} </span>
+              {headingAccent && (
+                <span className="text-[#FF3535]">
+                  <PopTypewriterText
+                    text={headingAccent}
+                    cursorColor="#2457FF"
+                    speedMs={70}
+                    reducedMotion={reducedMotion}
+                  />
+                </span>
+              )}
+            </h2>
+            {siteCopy.projectsSubtitle && (
+              <p className="mt-3 max-w-xl text-sm sm:text-base font-medium text-[#101010]/70">
+                {siteCopy.projectsSubtitle}
+              </p>
             )}
-          </h2>
+          </div>
 
-          <Link
-            href="/projects"
-            className="inline-flex w-fit items-center gap-2 border-2 border-[#101010] bg-[#FFD83D] px-5 py-3 text-xs font-black uppercase tracking-[0.18em] text-[#101010] pop-shadow-sm hover:bg-[#101010] hover:text-[#FFFFFF] transition-colors"
-          >
-            {siteCopy.projectsViewMore || "All Projects"} ({projects.length})
-            <ArrowRight className="h-4 w-4" />
-          </Link>
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="border-2 border-[#101010] bg-[#FFFFFF] px-3 py-2 text-[10px] font-black uppercase tracking-[0.18em] text-[#101010]">
+              {primaryProjects.length} Featured · {projects.length} Total
+            </span>
+            <Link
+              href="/projects"
+              className="inline-flex w-fit items-center gap-2 border-2 border-[#101010] bg-[#FFD83D] px-5 py-2.5 text-xs font-black uppercase tracking-[0.18em] text-[#101010] pop-shadow-sm hover:bg-[#101010] hover:text-[#FFFFFF] transition-colors"
+            >
+              {siteCopy.projectsViewMore || "All Projects"} ({projects.length})
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
         </div>
+      </div>
 
-        {loading ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {[0, 1].map((n) => (
-              <div
-                key={n}
-                className="h-96 border-2 border-[#101010] bg-[#F3F3F3] animate-pulse"
-              />
+      {/* Full-Bleed Horizontal Looping Project Showcase Marquee */}
+      {!loading && marqueeProjects.length > 0 && (
+        <div
+          className="pop-marquee-wrapper mb-10 md:mb-14 w-full overflow-hidden border-y-2 border-[#101010] bg-[#FFFFFF] py-3.5 select-none"
+          style={{ "--marquee-duration": "34s" } as React.CSSProperties}
+          aria-hidden="true"
+        >
+          <div className="pop-marquee-track-right">
+            {[0, 1].map((copyIdx) => (
+              <div key={copyIdx} className="flex shrink-0 items-center">
+                {marqueeProjects.map((project, idx) => {
+                  const accent = getPopAccent(idx);
+                  return (
+                    <div
+                      key={`${copyIdx}-${project.id}-${idx}`}
+                      className="mx-3 flex shrink-0 items-center gap-2.5 border-2 border-[#101010] bg-[#F3F3F3] px-3.5 py-2 pop-shadow-sm"
+                    >
+                      <span
+                        className="h-2.5 w-2.5 rounded-full border border-[#101010] shrink-0"
+                        style={{ backgroundColor: accent }}
+                      />
+                      <span className="whitespace-nowrap text-[11px] font-black uppercase tracking-[0.14em] text-[#101010]">
+                        {project.title}
+                      </span>
+                      {project.category && (
+                        <span className="whitespace-nowrap text-[9px] font-bold uppercase tracking-[0.14em] text-[#101010]/55">
+                          / {project.category}
+                        </span>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
             ))}
           </div>
-        ) : ordered.length === 0 ? (
+        </div>
+      )}
+
+      <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-12">
+        {loading ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="md:col-span-2 h-96 border-2 border-[#101010] bg-[#F3F3F3] animate-pulse" />
+            <div className="h-96 border-2 border-[#101010] bg-[#F3F3F3] animate-pulse" />
+          </div>
+        ) : primaryProjects.length === 0 ? (
           <div className="border-2 border-[#101010] bg-[#F3F3F3] p-12 text-center">
             <p className="text-sm font-black uppercase tracking-[0.2em] text-[#101010]/60">
-              No projects published yet.
+              {siteCopy.projectsEmpty || "No projects published yet."}
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10">
-            {ordered.map((project, idx) => {
-              // Asymmetric editorial layout cadence: 7/5, 5/7, 6/6
-              const colSpan =
-                idx === 0
-                  ? "md:col-span-7"
-                  : idx === 1
-                  ? "md:col-span-5"
-                  : idx === 2
-                  ? "md:col-span-5"
-                  : idx === 3
-                  ? "md:col-span-7"
-                  : "md:col-span-6";
-
+          /* Asymmetric Bento Grid — #1 Featured Project Spans 2 Columns with 3D Pointer Tilt */
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            {primaryProjects.map((project, idx) => {
+              const isHeroProject = idx === 0 && primaryProjects.length >= 2;
               const accent = getPopAccent(idx);
               const shadowClass =
                 idx % 3 === 0
@@ -123,18 +174,23 @@ export default function PopProjects({
                   : "hover:shadow-[9px_9px_0px_#FFD83D]";
 
               return (
-                <div key={project.id} className={colSpan}>
+                <div
+                  key={project.id}
+                  className={isHeroProject ? "sm:col-span-2 lg:col-span-2" : ""}
+                >
                   <PopTiltCard reducedMotion={reducedMotion} className="h-full">
                     <motion.article
-                      initial={reducedMotion ? false : { opacity: 0, y: 36 }}
+                      initial={reducedMotion ? false : { opacity: 0, y: 32 }}
                       whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
                       viewport={POP_VIEWPORT}
                       transition={{
-                        duration: 0.72,
-                        delay: (idx % 2) * 0.1,
+                        duration: 0.65,
+                        delay: (idx % 3) * 0.08,
                         ease: POP_EASE.editorial,
                       }}
-                      className={`group flex h-full flex-col border-2 border-[#101010] bg-[#FFFFFF] pop-shadow-sm transition-shadow duration-300 ${shadowClass}`}
+                      className={`group flex h-full flex-col border-2 border-[#101010] bg-[#FFFFFF] transition-shadow duration-300 ${shadowClass} ${
+                        isHeroProject ? "pop-shadow-blue" : "pop-shadow-sm"
+                      }`}
                     >
                       {/* Project Image Preview with clip-path shutter wipe */}
                       <motion.div
@@ -151,50 +207,58 @@ export default function PopProjects({
                         viewport={POP_VIEWPORT}
                         transition={{
                           duration: 0.78,
-                          delay: (idx % 2) * 0.1,
+                          delay: (idx % 3) * 0.08,
                           ease: POP_EASE.kinetic,
                         }}
                       >
                         <Link
                           href={`/projects/${project.id}`}
-                          className="relative block aspect-[16/10] w-full overflow-hidden border-b-2 border-[#101010] bg-[#F3F3F3]"
+                          className={`relative block w-full overflow-hidden border-b-2 border-[#101010] bg-[#F3F3F3] ${
+                            isHeroProject ? "aspect-[16/9]" : "aspect-[16/10]"
+                          }`}
                         >
-                        {project.image ? (
-                          <Image
-                            src={project.image}
-                            alt={project.title}
-                            fill
-                            sizes="(max-width: 768px) 100vw, 60vw"
-                            className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                          />
-                        ) : (
-                          <div
-                            className="flex h-full w-full items-center justify-center p-8 font-black text-4xl uppercase tracking-tighter"
-                            style={{
-                              backgroundColor: accent,
-                              color: getPopAccentText(accent),
-                            }}
-                          >
-                            {project.title.slice(0, 2)}
-                          </div>
-                        )}
-
-                        <div className="absolute top-3 left-3 flex items-center gap-2">
-                          <span
-                            className="border-2 border-[#101010] px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.18em]"
-                            style={{
-                              backgroundColor: accent,
-                              color: getPopAccentText(accent),
-                            }}
-                          >
-                            0{idx + 1}
-                          </span>
-                          {project.category && (
-                            <span className="border-2 border-[#101010] bg-[#FFFFFF] px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.16em] text-[#101010]">
-                              {project.category}
-                            </span>
+                          {project.image ? (
+                            <Image
+                              src={project.image}
+                              alt={project.title}
+                              fill
+                              sizes={isHeroProject ? "(max-width: 768px) 100vw, 66vw" : "(max-width: 768px) 100vw, 33vw"}
+                              className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                            />
+                          ) : (
+                            <div
+                              className="flex h-full w-full items-center justify-center p-8 font-black text-4xl uppercase tracking-tighter"
+                              style={{
+                                backgroundColor: accent,
+                                color: getPopAccentText(accent),
+                              }}
+                            >
+                              {project.title.slice(0, 2)}
+                            </div>
                           )}
-                        </div>
+
+                          <div className="absolute top-3 left-3 flex flex-wrap items-center gap-2">
+                            <span
+                              className="border-2 border-[#101010] px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.18em]"
+                              style={{
+                                backgroundColor: accent,
+                                color: getPopAccentText(accent),
+                              }}
+                            >
+                              {idx < 9 ? `0${idx + 1}` : idx + 1}
+                            </span>
+                            {isHeroProject && (
+                              <span className="inline-flex items-center gap-1 border-2 border-[#101010] bg-[#FFD83D] px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.16em] text-[#101010]">
+                                <Star className="h-3 w-3 fill-[#101010]" />
+                                Primary Spotlight
+                              </span>
+                            )}
+                            {project.category && (
+                              <span className="border-2 border-[#101010] bg-[#FFFFFF] px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.16em] text-[#101010]">
+                                {project.category}
+                              </span>
+                            )}
+                          </div>
                         </Link>
                       </motion.div>
 
@@ -202,17 +266,25 @@ export default function PopProjects({
                       <div className="flex flex-1 flex-col justify-between p-4 sm:p-7">
                         <div>
                           <Link href={`/projects/${project.id}`}>
-                            <h3 className="text-2xl sm:text-3xl font-black uppercase leading-[1.02] tracking-[-0.03em] text-[#101010] group-hover:text-[#2457FF] transition-colors">
+                            <h3
+                              className={`font-bold uppercase leading-[1.02] tracking-[-0.025em] text-[#101010] group-hover:text-[#2457FF] transition-colors ${
+                                isHeroProject ? "text-2xl sm:text-4xl" : "text-xl sm:text-2xl"
+                              }`}
+                            >
                               {project.title}
                             </h3>
                           </Link>
-                          <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#101010]/75 line-clamp-3">
+                          <p
+                            className={`mt-3 leading-relaxed text-[#101010]/75 ${
+                              isHeroProject ? "text-sm sm:text-base line-clamp-3 max-w-2xl" : "text-sm line-clamp-2"
+                            }`}
+                          >
                             {project.description}
                           </p>
 
                           {(project.tech || []).length > 0 && (
                             <div className="mt-5 flex flex-wrap gap-1.5">
-                              {project.tech.slice(0, 5).map((tech) => (
+                              {project.tech.slice(0, isHeroProject ? 6 : 4).map((tech) => (
                                 <span
                                   key={tech}
                                   className="border border-[#101010] bg-[#F3F3F3] px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.14em]"
