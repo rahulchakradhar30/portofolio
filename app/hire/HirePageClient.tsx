@@ -1,12 +1,31 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import type { ComponentType, FormEvent } from "react";
 import { BackButton } from "@/app/components/NavigationContext";
-import { ArrowLeft, Building2, Briefcase, CalendarDays, Mail, Phone, Globe, DollarSign, Users, Send } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  Building2,
+  Briefcase,
+  CalendarDays,
+  Check,
+  CheckCircle2,
+  Clock3,
+  Copy,
+  DollarSign,
+  Globe,
+  Mail,
+  MapPin,
+  Phone,
+  Send,
+  ShieldCheck,
+  Users,
+} from "lucide-react";
 import { usePortfolioContent } from "@/app/components/PortfolioContentProvider";
 import { getActiveThemeMode } from "@/app/lib/themeResolver";
+import { POP_EASE } from "@/app/components/theme3/motion/transitions";
 import { PopTypewriterText } from "@/app/components/theme3/motion/motionPrimitives";
 import "@/app/components/theme3/theme3.css";
 
@@ -84,172 +103,316 @@ export default function HirePageClient() {
     }
   };
 
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = async (emailToCopy: string) => {
+    try {
+      await navigator.clipboard.writeText(emailToCopy);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // clipboard unavailable
+    }
+  };
+
   if (isPopArt) {
+    const email = content?.email || "hello@rahulchakradhar.dev";
+    const location = content?.location || "Bengaluru, Karnataka";
+    const availability = content?.availabilityStatus?.trim() || "Open for Select Work";
+    const showAvailability = content?.availabilityEnabled !== false;
+    const socials = [
+      { label: "GitHub", href: content?.github },
+      { label: "LinkedIn", href: content?.linkedin },
+      { label: "Instagram", href: content?.instagram },
+    ].filter((s) => Boolean(s.href));
+
     const popInputCls =
-      "w-full border-2 border-[#101010] bg-[#FFFFFF] px-4 py-3 text-base sm:text-sm font-bold text-[#101010] placeholder:text-[#101010]/40 outline-none transition focus:bg-[#FFD83D]/15 focus:shadow-[4px_4px_0px_#2457FF]";
+      "w-full border-2 border-[#101010] bg-[#FFFFFF] px-4 py-3 text-base sm:text-sm font-bold text-[#101010] placeholder:text-[#101010]/40 outline-none transition-all duration-200 focus:bg-[#FFD83D]/15 focus:-translate-y-0.5 focus:shadow-[5px_5px_0px_#2457FF]";
+
+    const trustBadges = [
+      { icon: Clock3, label: "Fast Reply", color: "#FFD83D", text: "#101010" },
+      { icon: ShieldCheck, label: "Direct Inbox", color: "#2457FF", text: "#FFFFFF" },
+      { icon: Globe, label: "Remote Ready", color: "#FF3535", text: "#FFFFFF" },
+    ];
 
     return (
-      <main className="popart-root min-h-screen px-4 pb-20 pt-10 sm:px-6 sm:pt-14 lg:px-12 border-b-2 border-[#101010]">
-        <div className="mx-auto max-w-[1400px]">
-          <BackButton
-            fallback="/"
-            className="mb-8 inline-flex items-center gap-2 border-2 border-[#101010] bg-[#FFFFFF] px-4 py-2 text-xs font-black uppercase tracking-[0.18em] text-[#101010] pop-shadow-sm hover:bg-[#FFD83D] transition-colors"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            Back
-          </BackButton>
-
-          <div className="grid gap-10 lg:grid-cols-[1.02fr_0.98fr] lg:items-start">
-            <motion.section
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55 }}
-              className="border-2 border-[#101010] bg-[#FFFFFF] p-6 sm:p-8 pop-shadow-md"
+      <main className="popart-root min-h-screen px-4 pb-20 pt-8 sm:px-6 sm:pt-12 lg:px-12 border-b-2 border-[#101010] overflow-x-clip">
+        <div className="mx-auto max-w-[1440px]">
+          <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
+            <BackButton
+              fallback="/"
+              className="inline-flex items-center gap-2 border-2 border-[#101010] bg-[#FFFFFF] px-4 py-2 text-xs font-black uppercase tracking-[0.18em] text-[#101010] pop-shadow-sm hover:bg-[#FFD83D] transition-colors"
             >
-              <div className="inline-flex items-center gap-2 border-2 border-[#101010] bg-[#FFD83D] px-3 py-1 text-[10px] font-black uppercase tracking-[0.22em] text-[#101010]">
-                <Users className="h-3.5 w-3.5" />
-                Hire Request
-              </div>
-              <h1 className="mt-5 font-bold uppercase leading-[0.9] tracking-[-0.035em] text-[#101010] text-[clamp(2.2rem,5.2vw,4.2rem)] break-words">
-                <span>HIRE RAHUL </span>
-                <span className="text-[#2457FF]">
-                  <PopTypewriterText text="NOW." cursorColor="#FF3535" speedMs={75} immediate />
-                </span>
-              </h1>
-              <p className="mt-4 max-w-2xl text-sm sm:text-base font-medium leading-relaxed text-[#101010]/75">
-                For companies, founders, and teams hiring for web engineering, AI systems, design, or strategic digital execution. Share the scope below and it goes straight to the admin inbox.
-              </p>
+              <ArrowLeft className="h-4 w-4" />
+              Back
+            </BackButton>
 
-              <div className="mt-8 grid gap-4 sm:grid-cols-2">
+            {showAvailability && (
+              <div className="inline-flex items-center gap-2 border-2 border-[#101010] bg-[#FFFFFF] px-3.5 py-2 text-[10px] font-black uppercase tracking-[0.2em] pop-shadow-sm">
+                <span className="h-2.5 w-2.5 rounded-full bg-[#2457FF] pop-pulse-scale" />
+                {availability}
+              </div>
+            )}
+          </div>
+
+          <div className="grid gap-10 lg:grid-cols-[0.98fr_1.02fr] lg:items-start">
+            {/* Left High-Trust Brief Column */}
+            <motion.section
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, ease: POP_EASE.editorial }}
+              className="space-y-7"
+            >
+              <div className="border-2 border-[#101010] bg-[#FFFFFF] p-6 sm:p-8 pop-shadow-md">
+                <div className="inline-flex items-center gap-2 border-2 border-[#101010] bg-[#FFD83D] px-3 py-1 text-[10px] font-black uppercase tracking-[0.22em] text-[#101010]">
+                  <Users className="h-3.5 w-3.5" />
+                  Hire Request
+                </div>
+                <h1 className="mt-5 font-bold uppercase leading-[0.88] tracking-[-0.035em] text-[#101010] text-[clamp(2.3rem,5.4vw,4.4rem)] break-words">
+                  <span>HIRE RAHUL </span>
+                  <span className="text-[#2457FF]">
+                    <PopTypewriterText text="NOW." cursorColor="#FF3535" speedMs={75} immediate />
+                  </span>
+                </h1>
+                <p className="mt-4 max-w-2xl text-sm sm:text-base font-medium leading-relaxed text-[#101010]/75 border-l-4 border-[#FF3535] pl-4">
+                  For companies, founders, and teams hiring for web engineering, AI systems, design, or strategic digital execution. Share the scope and it lands straight in the admin inbox.
+                </p>
+
+                {/* Trust Badges */}
+                <div className="mt-6 flex flex-wrap gap-2">
+                  {trustBadges.map((badge, idx) => {
+                    const Icon = badge.icon;
+                    return (
+                      <motion.span
+                        key={badge.label}
+                        initial={{ opacity: 0, y: 10, scale: 0.92 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        transition={{ duration: 0.4, delay: 0.1 + idx * 0.08, ease: POP_EASE.editorial }}
+                        className="inline-flex items-center gap-1.5 border-2 border-[#101010] px-3 py-1.5 text-[10px] font-black uppercase tracking-[0.16em] pop-shadow-sm"
+                        style={{ backgroundColor: badge.color, color: badge.text }}
+                      >
+                        <Icon className="h-3.5 w-3.5 shrink-0" />
+                        {badge.label}
+                      </motion.span>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* 4 Scope Guide Cards */}
+              <div className="grid gap-4 sm:grid-cols-2">
                 {[
                   { icon: Building2, title: 'Company / Client', text: 'Add your organization details so the request is easy to track.', color: '#2457FF', textOn: '#FFFFFF' },
                   { icon: Briefcase, title: 'Project Scope', text: 'Describe the work, expected outcome, and collaboration style.', color: '#FF3535', textOn: '#FFFFFF' },
                   { icon: CalendarDays, title: 'Timeline', text: 'Let me know if the work is urgent, flexible, or planned.', color: '#FFD83D', textOn: '#101010' },
                   { icon: DollarSign, title: 'Budget Range', text: 'Sharing a range helps match the request to the right solution.', color: '#101010', textOn: '#FFFFFF' },
-                ].map((item) => {
+                ].map((item, idx) => {
                   const Icon = item.icon;
                   return (
-                    <div key={item.title} className="border-2 border-[#101010] bg-[#F3F3F3] p-4 pop-shadow-sm">
+                    <motion.div
+                      key={item.title}
+                      initial={{ opacity: 0, y: 16 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.45, delay: 0.14 + idx * 0.06, ease: POP_EASE.editorial }}
+                      whileHover={{ y: -3 }}
+                      className="border-2 border-[#101010] bg-[#FFFFFF] p-4 pop-shadow-sm transition-shadow hover:shadow-[6px_6px_0px_#2457FF]"
+                    >
                       <div
                         className="inline-flex h-9 w-9 items-center justify-center border-2 border-[#101010]"
                         style={{ backgroundColor: item.color, color: item.textOn }}
                       >
                         <Icon className="h-4 w-4" />
                       </div>
-                      <h3 className="mt-3 text-sm font-black uppercase tracking-[0.08em] text-[#101010]">{item.title}</h3>
+                      <h3 className="mt-3 text-xs font-black uppercase tracking-[0.12em] text-[#101010]">{item.title}</h3>
                       <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-[#101010]/70">{item.text}</p>
-                    </div>
+                    </motion.div>
                   );
                 })}
               </div>
+
+              {/* Direct Email Copy + Location + Socials */}
+              <div className="space-y-3">
+                <div className="flex items-center justify-between gap-2 border-2 border-[#101010] bg-[#FFFFFF] p-3.5 sm:p-4 pop-shadow-sm">
+                  <a
+                    href={`mailto:${email}`}
+                    className="flex min-w-0 items-center gap-3 font-bold text-sm hover:text-[#2457FF] transition-colors"
+                  >
+                    <Mail className="h-5 w-5 text-[#FF3535] shrink-0" />
+                    <span className="truncate">{email}</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => handleCopyEmail(email)}
+                    aria-label="Copy email address"
+                    className="inline-flex shrink-0 items-center gap-1 border-2 border-[#101010] bg-[#F3F3F3] px-2.5 py-1.5 text-[10px] font-black uppercase tracking-[0.14em] hover:bg-[#FFD83D] transition-colors cursor-pointer"
+                  >
+                    {copied ? (
+                      <>
+                        <Check className="h-3 w-3 text-[#2457FF]" />
+                        Copied
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3 w-3" />
+                        Copy
+                      </>
+                    )}
+                  </button>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-2 border-2 border-[#101010] bg-[#F3F3F3] px-3.5 py-2 text-xs font-bold">
+                    <MapPin className="h-4 w-4 text-[#2457FF] shrink-0" />
+                    {location}
+                  </div>
+                  {socials.length > 0 && (
+                    <div className="flex flex-wrap gap-2">
+                      {socials.map((s) => (
+                        <a
+                          key={s.label}
+                          href={s.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 border-2 border-[#101010] bg-[#FFFFFF] px-3 py-2 text-[10px] font-black uppercase tracking-[0.16em] hover:bg-[#101010] hover:text-[#FFFFFF] transition-colors"
+                        >
+                          {s.label}
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
             </motion.section>
 
-            <motion.form
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.06 }}
-              onSubmit={handleSubmit}
-              className="border-2 border-[#101010] bg-[#F3F3F3] p-5 sm:p-8 pop-shadow-blue"
-            >
-              <div className="flex items-center justify-between gap-4 border-b-2 border-[#101010] pb-4">
-                <div>
-                  <h2 className="text-2xl font-bold uppercase tracking-[-0.02em] text-[#101010]">Hire Form</h2>
-                  <p className="mt-1 text-xs sm:text-sm font-medium text-[#101010]/65">Submit your project details below.</p>
-                </div>
-                <div className="flex h-11 w-11 items-center justify-center border-2 border-[#101010] bg-[#2457FF] text-[#FFFFFF]">
-                  <Mail className="h-5 w-5" />
-                </div>
-              </div>
+            {/* Right Animated Hire Form Card */}
+            <div className="relative">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none hidden sm:block absolute -top-5 -right-5 h-16 w-16 bg-[#FFD83D] border-2 border-[#101010] pop-float-y z-0"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none hidden sm:block absolute -bottom-4 -left-4 h-10 w-10 rounded-full bg-[#FF3535] border-2 border-[#101010] pop-spin-slow z-0"
+              />
 
-              {status && (
-                <div className={`mt-5 border-2 border-[#101010] px-4 py-3 text-xs font-black uppercase tracking-[0.12em] ${status.type === 'success' ? 'bg-[#FFD83D] text-[#101010]' : 'bg-[#FF3535] text-[#FFFFFF]'}`}>
-                  {status.message}
-                </div>
-              )}
-
-              <div className="mt-6 grid gap-4 md:grid-cols-2">
-                {[
-                  { id: 'pop-hire-full-name', label: 'Full Name *', value: formData.fullName, key: 'fullName', placeholder: 'Your name', type: 'text', required: true },
-                  { id: 'pop-hire-company', label: 'Company / Organization', value: formData.companyName, key: 'companyName', placeholder: 'Company name', type: 'text', required: false },
-                  { id: 'pop-hire-email', label: 'Email *', value: formData.email, key: 'email', placeholder: 'name@company.com', type: 'email', required: true },
-                  { id: 'pop-hire-phone', label: 'Phone', value: formData.phone, key: 'phone', placeholder: 'Optional phone number', type: 'text', required: false },
-                  { id: 'pop-hire-website', label: 'Website', value: formData.website, key: 'website', placeholder: 'https://...', type: 'text', required: false },
-                  { id: 'pop-hire-role', label: 'Role / Title Needed', value: formData.role, key: 'role', placeholder: 'E.g. Developer, Designer', type: 'text', required: false },
-                ].map((f) => (
-                  <div key={f.id}>
-                    <label htmlFor={f.id} className="mb-1.5 block text-[10px] font-black uppercase tracking-[0.18em] text-[#101010]">
-                      {f.label}
-                    </label>
-                    <input
-                      id={f.id}
-                      type={f.type}
-                      value={f.value}
-                      onChange={(e) => handleChange(f.key, e.target.value)}
-                      placeholder={f.placeholder}
-                      required={f.required}
-                      className={popInputCls}
-                    />
-                  </div>
-                ))}
-
-                <div>
-                  <label htmlFor="pop-hire-project-type" className="mb-1.5 block text-[10px] font-black uppercase tracking-[0.18em] text-[#101010]">Project Type</label>
-                  <select
-                    id="pop-hire-project-type"
-                    value={formData.projectType}
-                    onChange={(e) => handleChange('projectType', e.target.value)}
-                    className={popInputCls}
-                  >
-                    {PROJECT_TYPES.map((type) => <option key={type} value={type}>{type}</option>)}
-                  </select>
-                </div>
-
-                <div>
-                  <label htmlFor="pop-hire-timeline" className="mb-1.5 block text-[10px] font-black uppercase tracking-[0.18em] text-[#101010]">Timeline</label>
-                  <select
-                    id="pop-hire-timeline"
-                    value={formData.timeline}
-                    onChange={(e) => handleChange('timeline', e.target.value)}
-                    className={popInputCls}
-                  >
-                    {TIMELINES.map((timeline) => <option key={timeline} value={timeline}>{timeline}</option>)}
-                  </select>
-                </div>
-
-                <div className="md:col-span-2">
-                  <label htmlFor="pop-hire-budget" className="mb-1.5 block text-[10px] font-black uppercase tracking-[0.18em] text-[#101010]">Budget Range</label>
-                  <input
-                    id="pop-hire-budget"
-                    value={formData.budget}
-                    onChange={(e) => handleChange('budget', e.target.value)}
-                    placeholder="E.g. $500 - $2,000 or negotiable"
-                    className={popInputCls}
-                  />
-                </div>
-
-                <div className="md:col-span-2">
-                  <label htmlFor="pop-hire-description" className="mb-1.5 block text-[10px] font-black uppercase tracking-[0.18em] text-[#101010]">Project Description *</label>
-                  <textarea
-                    id="pop-hire-description"
-                    rows={5}
-                    value={formData.description}
-                    onChange={(e) => handleChange('description', e.target.value)}
-                    placeholder="Describe your project goals, deliverables, and expectations..."
-                    required
-                    className={`${popInputCls} resize-none`}
-                  />
-                </div>
-              </div>
-
-              <button
-                type="submit"
-                disabled={loading}
-                className="mt-6 inline-flex w-full min-h-[50px] items-center justify-center gap-2 border-2 border-[#101010] bg-[#101010] px-6 py-3.5 text-xs font-black uppercase tracking-[0.2em] text-[#FFFFFF] pop-shadow-yellow hover:bg-[#FF3535] disabled:opacity-60 transition-colors cursor-pointer"
+              <motion.div
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.62, delay: 0.08, ease: POP_EASE.editorial }}
+                className="relative z-10 border-2 border-[#101010] bg-[#FFFFFF] pop-shadow-blue"
               >
-                {loading ? 'Sending Request...' : 'Submit Hire Request'}
-                <Send className="h-4 w-4" />
-              </button>
-            </motion.form>
+                {/* Header Strip */}
+                <div className="flex items-center justify-between border-b-2 border-[#101010] bg-[#101010] px-5 sm:px-8 py-3.5 text-[#FFFFFF]">
+                  <div className="flex items-center gap-2.5 text-[10px] font-black uppercase tracking-[0.22em]">
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#FF3535] pop-pulse-scale" />
+                    <span>PROJECT BRIEF / HIRE FORM</span>
+                  </div>
+                  <span className="hidden sm:inline text-[10px] font-bold uppercase tracking-[0.2em] text-[#FFD83D]">
+                    SECURE INBOX
+                  </span>
+                </div>
+
+                <form onSubmit={handleSubmit} className="bg-[#F3F3F3] p-5 sm:p-8">
+                  <AnimatePresence>
+                    {status && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 8, scale: 0.98 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: -6 }}
+                        className={`mb-5 flex items-center gap-2 border-2 border-[#101010] px-4 py-3 text-xs font-black uppercase tracking-[0.12em] pop-shadow-sm ${status.type === 'success' ? 'bg-[#FFD83D] text-[#101010]' : 'bg-[#FF3535] text-[#FFFFFF]'}`}
+                      >
+                        {status.type === 'success' && <CheckCircle2 className="h-4 w-4 shrink-0" />}
+                        <span>{status.message}</span>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+
+                  <div className="grid gap-4 md:grid-cols-2">
+                    {[
+                      { id: 'pop-hire-full-name', label: 'Full Name *', value: formData.fullName, key: 'fullName', placeholder: 'Your name', type: 'text', required: true },
+                      { id: 'pop-hire-company', label: 'Company / Organization', value: formData.companyName, key: 'companyName', placeholder: 'Company name', type: 'text', required: false },
+                      { id: 'pop-hire-email', label: 'Email *', value: formData.email, key: 'email', placeholder: 'name@company.com', type: 'email', required: true },
+                      { id: 'pop-hire-phone', label: 'Phone', value: formData.phone, key: 'phone', placeholder: 'Optional phone number', type: 'text', required: false },
+                      { id: 'pop-hire-website', label: 'Website', value: formData.website, key: 'website', placeholder: 'https://...', type: 'text', required: false },
+                      { id: 'pop-hire-role', label: 'Role / Title Needed', value: formData.role, key: 'role', placeholder: 'E.g. Developer, Designer', type: 'text', required: false },
+                    ].map((f) => (
+                      <div key={f.id}>
+                        <label htmlFor={f.id} className="mb-1.5 block text-[10px] font-black uppercase tracking-[0.18em] text-[#101010]">
+                          {f.label}
+                        </label>
+                        <input
+                          id={f.id}
+                          type={f.type}
+                          value={f.value}
+                          onChange={(e) => handleChange(f.key, e.target.value)}
+                          placeholder={f.placeholder}
+                          required={f.required}
+                          className={popInputCls}
+                        />
+                      </div>
+                    ))}
+
+                    <div>
+                      <label htmlFor="pop-hire-project-type" className="mb-1.5 block text-[10px] font-black uppercase tracking-[0.18em] text-[#101010]">Project Type</label>
+                      <select
+                        id="pop-hire-project-type"
+                        value={formData.projectType}
+                        onChange={(e) => handleChange('projectType', e.target.value)}
+                        className={popInputCls}
+                      >
+                        {PROJECT_TYPES.map((type) => <option key={type} value={type}>{type}</option>)}
+                      </select>
+                    </div>
+
+                    <div>
+                      <label htmlFor="pop-hire-timeline" className="mb-1.5 block text-[10px] font-black uppercase tracking-[0.18em] text-[#101010]">Timeline</label>
+                      <select
+                        id="pop-hire-timeline"
+                        value={formData.timeline}
+                        onChange={(e) => handleChange('timeline', e.target.value)}
+                        className={popInputCls}
+                      >
+                        {TIMELINES.map((timeline) => <option key={timeline} value={timeline}>{timeline}</option>)}
+                      </select>
+                    </div>
+
+                    <div className="md:col-span-2">
+                      <label htmlFor="pop-hire-budget" className="mb-1.5 block text-[10px] font-black uppercase tracking-[0.18em] text-[#101010]">Budget Range</label>
+                      <input
+                        id="pop-hire-budget"
+                        value={formData.budget}
+                        onChange={(e) => handleChange('budget', e.target.value)}
+                        placeholder="E.g. $500 - $2,000 or negotiable"
+                        className={popInputCls}
+                      />
+                    </div>
+
+                    <div className="md:col-span-2">
+                      <label htmlFor="pop-hire-description" className="mb-1.5 block text-[10px] font-black uppercase tracking-[0.18em] text-[#101010]">Project Description *</label>
+                      <textarea
+                        id="pop-hire-description"
+                        rows={5}
+                        value={formData.description}
+                        onChange={(e) => handleChange('description', e.target.value)}
+                        placeholder="Describe your project goals, deliverables, and expectations..."
+                        required
+                        className={`${popInputCls} resize-none`}
+                      />
+                    </div>
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    className="group mt-6 inline-flex w-full min-h-[52px] items-center justify-center gap-2 border-2 border-[#101010] bg-[#101010] px-6 py-3.5 text-xs font-black uppercase tracking-[0.2em] text-[#FFFFFF] pop-shadow-yellow hover:bg-[#FF3535] disabled:opacity-60 transition-colors cursor-pointer"
+                  >
+                    <span>{loading ? 'Sending Request...' : 'Submit Hire Request'}</span>
+                    <Send className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5" />
+                  </button>
+                </form>
+              </motion.div>
+            </div>
           </div>
         </div>
       </main>
