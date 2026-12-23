@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Space_Grotesk, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
@@ -133,14 +134,11 @@ export default async function RootLayout({
       className={`h-full antialiased ${spaceGrotesk.variable} ${plusJakartaSans.variable}`}
       suppressHydrationWarning
     >
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{if(location.pathname.indexOf('/admin')===0){delete document.documentElement.dataset.themeMode;return;}var m=localStorage.getItem('portfolio_theme_mode');if(m==='popart'||m==='spatial'||m==='paper'){document.documentElement.dataset.themeMode=m;}}catch(e){}})();`,
-          }}
-        />
-      </head>
+      <head />
       <body className="min-h-full flex flex-col bg-[var(--background)] text-[var(--foreground)]">
+        <Script id="theme-mode-init" strategy="beforeInteractive">
+          {`(function(){try{if(location.pathname.indexOf('/admin')===0){delete document.documentElement.dataset.themeMode;return;}var m=localStorage.getItem('portfolio_theme_mode');if(m==='popart'||m==='spatial'||m==='paper'){document.documentElement.dataset.themeMode=m;}}catch(e){}})();`}
+        </Script>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(globalJsonLd) }}
