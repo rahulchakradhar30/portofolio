@@ -224,22 +224,43 @@ export default function PopHero({ content, reducedMotion = false }: PopHeroProps
         </div>
       </div>
 
-      {/* Seamless Infinite Kinetic Pop Marquee Divider — angled crime-scene tape */}
-      <div className="relative z-20 -mx-8 sm:-mx-12 w-[calc(100%+4rem)] sm:w-[calc(100%+6rem)] my-4 sm:my-6 -rotate-[1.6deg] border-y-2 border-[#101010] bg-[#101010] py-2 sm:py-3.5 text-[#FFFFFF] pop-shadow-sm">
-        <PopMarquee
-          items={[
-            "AI / ML SYSTEMS",
-            "FULL STACK ENGINEERING",
-            "CREATIVE TECHNOLOGY",
-            "NEXT.JS ARCHITECTURE",
-            "INTERACTIVE DESIGN",
-            "PRODUCT STRATEGY",
-          ]}
-          direction="left"
-          durationSeconds={28}
-          accentColor="#FFD83D"
-          className="text-xs sm:text-sm font-black uppercase tracking-[0.24em]"
-        />
+      {/* Criss-Cross Crime-Scene Tape Marquee Dividers */}
+      <div className="relative z-20 my-5 sm:my-8">
+        {/* Band 1: Black, angled down-right, scrolling left */}
+        <div className="relative z-20 -mx-8 sm:-mx-12 w-[calc(100%+4rem)] sm:w-[calc(100%+6rem)] -rotate-[1.9deg] border-y-2 border-[#101010] bg-[#101010] py-2 sm:py-3.5 text-[#FFFFFF] pop-shadow-sm">
+          <PopMarquee
+            items={[
+              "AI / ML SYSTEMS",
+              "FULL STACK ENGINEERING",
+              "CREATIVE TECHNOLOGY",
+              "NEXT.JS ARCHITECTURE",
+              "INTERACTIVE DESIGN",
+              "PRODUCT STRATEGY",
+            ]}
+            direction="left"
+            durationSeconds={28}
+            accentColor="#FFD83D"
+            className="text-xs sm:text-sm font-black uppercase tracking-[0.24em]"
+          />
+        </div>
+
+        {/* Band 2: Sunshine Yellow, crossing opposite direction, scrolling right */}
+        <div className="relative z-10 -mx-8 sm:-mx-12 -mt-4 sm:-mt-6 w-[calc(100%+4rem)] sm:w-[calc(100%+6rem)] rotate-[1.9deg] border-y-2 border-[#101010] bg-[#FFD83D] py-2 sm:py-3.5 text-[#101010] pop-shadow-sm">
+          <PopMarquee
+            items={[
+              "BUILD. SHIP. ITERATE.",
+              "WHITE POP ART EDITION",
+              "AVAILABLE FOR SELECT WORK",
+              "ENGINEERED WITH PRECISION",
+              "BENGALURU · INDIA",
+              "DESIGN + CODE",
+            ]}
+            direction="right"
+            durationSeconds={30}
+            accentColor="#FF3535"
+            className="text-xs sm:text-sm font-black uppercase tracking-[0.24em]"
+          />
+        </div>
       </div>
     </section>
   );
