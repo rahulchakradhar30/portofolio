@@ -456,7 +456,9 @@ export default function ProjectsTab() {
               onChange={(e) => setFormData({ ...formData, featured: e.target.checked })}
               className="w-4 h-4 accent-[#8d6b4e]"
             />
-            <span className="text-sm text-gray-700 font-medium">Featured</span>
+            <span className="text-sm text-gray-700 font-medium">
+              Spotlight on homepage (top 3 selected appear in the Bento Spotlight)
+            </span>
           </label>
           <button onClick={handleAddProject} className="paper-button-primary w-full px-4 py-3 font-semibold">
             {editingProjectId ? "Update Project" : "Add Project"}

@@ -44,11 +44,11 @@ export default function PopProjects({
       .finally(() => setLoading(false));
   }, []);
 
-  // Show Admin-selected featured projects on homepage (fallback to top 5 if none marked featured)
+  // Show Admin-selected top 3 spotlight projects on homepage (fallback to first 3 if none marked featured)
   const primaryProjects = useMemo(() => {
     const ordered = prioritizeFeatured(projects);
     const featured = ordered.filter((p) => Boolean(p.featured));
-    return featured.length > 0 ? featured : ordered.slice(0, 5);
+    return (featured.length > 0 ? featured : ordered).slice(0, 3);
   }, [projects]);
 
   const marqueeProjects = useMemo(() => {
@@ -97,7 +97,7 @@ export default function PopProjects({
 
           <div className="flex flex-wrap items-center gap-3">
             <span className="border-2 border-[#101010] bg-[#FFFFFF] px-3 py-2 text-[10px] font-black uppercase tracking-[0.18em] text-[#101010]">
-              {primaryProjects.length} Featured · {projects.length} Total
+              {primaryProjects.length} Spotlight · {projects.length} Total
             </span>
             <Link
               href="/projects"
@@ -161,10 +161,20 @@ export default function PopProjects({
             </p>
           </div>
         ) : (
-          /* Asymmetric Bento Grid — #1 Featured Project Spans 2 Columns with 3D Pointer Tilt */
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          /* Balanced Asymmetric 3-Spotlight Bento Row (6 / 3 / 3) with 3D Pointer Tilt */
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6">
             {primaryProjects.map((project, idx) => {
-              const isHeroProject = idx === 0 && primaryProjects.length >= 2;
+              const isHeroProject = idx === 0;
+              const colSpan =
+                primaryProjects.length === 1
+                  ? "lg:col-span-12"
+                  : primaryProjects.length === 2
+                  ? idx === 0
+                    ? "lg:col-span-7"
+                    : "lg:col-span-5"
+                  : idx === 0
+                  ? "md:col-span-2 lg:col-span-6"
+                  : "lg:col-span-3";
               const accent = getPopAccent(idx);
               const shadowClass =
                 idx % 3 === 0
@@ -176,7 +186,7 @@ export default function PopProjects({
               return (
                 <div
                   key={project.id}
-                  className={isHeroProject ? "sm:col-span-2 lg:col-span-2" : ""}
+                  className={colSpan}
                 >
                   <PopTiltCard reducedMotion={reducedMotion} className="h-full">
                     <motion.article
@@ -247,12 +257,10 @@ export default function PopProjects({
                             >
                               {idx < 9 ? `0${idx + 1}` : idx + 1}
                             </span>
-                            {isHeroProject && (
-                              <span className="inline-flex items-center gap-1 border-2 border-[#101010] bg-[#FFD83D] px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.16em] text-[#101010]">
-                                <Star className="h-3 w-3 fill-[#101010]" />
-                                Primary Spotlight
-                              </span>
-                            )}
+                            <span className="inline-flex items-center gap-1 border-2 border-[#101010] bg-[#FFD83D] px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.16em] text-[#101010]">
+                              <Star className="h-3 w-3 fill-[#101010]" />
+                              {isHeroProject ? "Primary Spotlight" : `Spotlight 0${idx + 1}`}
+                            </span>
                             {project.category && (
                               <span className="border-2 border-[#101010] bg-[#FFFFFF] px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.16em] text-[#101010]">
                                 {project.category}

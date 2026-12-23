@@ -46,11 +46,11 @@ export default function PopCertifications({
       .finally(() => setLoading(false));
   }, []);
 
-  // Show Admin-selected featured certifications on homepage (fallback to top 5 if none marked featured)
+  // Show Admin-selected top 3 spotlight certifications on homepage (fallback to first 3 if none marked featured)
   const primaryCerts = useMemo(() => {
     const ordered = prioritizeFeatured(certs);
     const featured = ordered.filter((c) => Boolean(c.featured));
-    return featured.length > 0 ? featured : ordered.slice(0, 5);
+    return (featured.length > 0 ? featured : ordered).slice(0, 3);
   }, [certs]);
 
   const marqueeCerts = useMemo(() => {
@@ -99,7 +99,7 @@ export default function PopCertifications({
 
           <div className="flex flex-wrap items-center gap-3">
             <span className="border-2 border-[#101010] bg-[#FFFFFF] px-3 py-2 text-[10px] font-black uppercase tracking-[0.18em] text-[#101010]">
-              {primaryCerts.length} Featured · {certs.length} Total
+              {primaryCerts.length} Spotlight · {certs.length} Total
             </span>
             <Link
               href="/certifications"
@@ -158,10 +158,20 @@ export default function PopCertifications({
             {siteCopy.certificationsEmpty || "No certifications published yet."}
           </div>
         ) : (
-          /* Asymmetric Bento Grid — #1 Featured Credential Spans 2 Columns with 3D Pointer Tilt */
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+          /* Balanced Asymmetric 3-Spotlight Bento Row (6 / 3 / 3) with 3D Pointer Tilt */
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6">
             {primaryCerts.map((cert, idx) => {
-              const isHeroCert = idx === 0 && primaryCerts.length >= 2;
+              const isHeroCert = idx === 0;
+              const colSpan =
+                primaryCerts.length === 1
+                  ? "lg:col-span-12"
+                  : primaryCerts.length === 2
+                  ? idx === 0
+                    ? "lg:col-span-7"
+                    : "lg:col-span-5"
+                  : idx === 0
+                  ? "md:col-span-2 lg:col-span-6"
+                  : "lg:col-span-3";
               const accent = getPopAccent(idx);
               const shadowClass =
                 idx % 3 === 0
@@ -173,7 +183,7 @@ export default function PopCertifications({
               return (
                 <div
                   key={cert.id}
-                  className={isHeroCert ? "sm:col-span-2 lg:col-span-2" : ""}
+                  className={colSpan}
                 >
                   <PopTiltCard reducedMotion={reducedMotion} className="h-full">
                     <motion.article
@@ -231,12 +241,10 @@ export default function PopCertifications({
                           >
                             {idx < 9 ? `0${idx + 1}` : idx + 1}
                           </span>
-                          {isHeroCert && (
-                            <span className="inline-flex items-center gap-1 border-2 border-[#101010] bg-[#FFD83D] px-2.5 py-0.5 text-[10px] font-black uppercase tracking-[0.16em] text-[#101010]">
-                              <Star className="h-3 w-3 fill-[#101010]" />
-                              Primary Spotlight
-                            </span>
-                          )}
+                          <span className="inline-flex items-center gap-1 border-2 border-[#101010] bg-[#FFD83D] px-2.5 py-0.5 text-[10px] font-black uppercase tracking-[0.16em] text-[#101010]">
+                            <Star className="h-3 w-3 fill-[#101010]" />
+                            {isHeroCert ? "Primary Spotlight" : `Spotlight 0${idx + 1}`}
+                          </span>
                         </div>
                       </Link>
 
