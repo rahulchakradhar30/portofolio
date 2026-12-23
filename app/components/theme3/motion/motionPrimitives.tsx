@@ -339,6 +339,65 @@ interface SectionIndexRuleProps {
   reducedMotion?: boolean;
 }
 
+function OdometerDepth({
+  value,
+  reducedMotion = false,
+}: {
+  value: number;
+  reducedMotion?: boolean;
+}) {
+  const digits = String(value).split("");
+  const strip = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+
+  return (
+    <span
+      className="inline-flex items-center font-mono text-[9px] sm:text-[10px] font-bold tracking-[0.04em] text-[#101010]/75 whitespace-nowrap leading-none"
+      aria-hidden="true"
+    >
+      <span>-</span>
+      {digits.map((ch, idx) => {
+        const d = parseInt(ch, 10) || 0;
+        // Spin past a full 0-9 cycle and lock precisely on the target digit
+        const targetIndex = 10 + d;
+        return (
+          <span
+            key={idx}
+            className="relative inline-block overflow-hidden h-[1.15em] w-[0.62em]"
+          >
+            {reducedMotion ? (
+              <span className="block h-[1.15em] leading-[1.15em] text-center">
+                {d}
+              </span>
+            ) : (
+              <motion.span
+                initial={{ y: "0%" }}
+                whileInView={{ y: `-${(targetIndex / strip.length) * 100}%` }}
+                viewport={{ once: false, amount: 0.4 }}
+                transition={{
+                  duration: 0.9 + idx * 0.22,
+                  delay: idx * 0.08,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                className="flex flex-col will-change-transform"
+              >
+                {strip.map((n, sIdx) => (
+                  <span
+                    key={sIdx}
+                    className="block h-[1.15em] leading-[1.15em] text-center"
+                  >
+                    {n}
+                  </span>
+                ))}
+              </motion.span>
+            )}
+          </span>
+        );
+      })}
+      <span>M</span>
+    </span>
+  );
+}
+
 export function SectionIndexRule({
   index,
   label,
@@ -402,9 +461,7 @@ export function SectionIndexRule({
               );
             })}
           </div>
-          <span className="font-mono text-[9px] sm:text-[10px] font-bold tracking-[0.08em] text-[#101010]/70 whitespace-nowrap">
-            -{depthMeters}M
-          </span>
+          <OdometerDepth value={depthMeters} reducedMotion={reducedMotion} />
         </div>
       </div>
       {reducedMotion ? (
