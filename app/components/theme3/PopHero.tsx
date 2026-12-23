@@ -55,7 +55,7 @@ export default function PopHero({ content, reducedMotion = false }: PopHeroProps
     <section
       id="home"
       ref={heroRef}
-      className="relative w-full bg-[#FFFFFF] border-b-2 border-[#101010] overflow-x-clip"
+      className="relative w-full bg-transparent border-b-2 border-[#101010] overflow-x-clip"
     >
       {/* Swiss architectural grid layer */}
       <div className="popart-swiss-grid pointer-events-none absolute inset-0" />

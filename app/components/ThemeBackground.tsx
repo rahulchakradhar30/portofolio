@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import PaperBackground from "./PaperBackground";
 import { usePortfolioContent } from "./PortfolioContentProvider";
 import { getActiveThemeMode } from "@/app/lib/themeResolver";
+import PopAntigravityCanvas from "./theme3/PopAntigravityCanvas";
 import "./theme3/popart-global.css";
 
 export default function ThemeBackground() {
@@ -27,15 +28,13 @@ export default function ThemeBackground() {
 
   if (!isAdmin && themeMode === "popart") {
     return (
-      <div
-        aria-hidden="true"
-        className="fixed inset-0 z-[-1] pointer-events-none bg-[#FFFFFF]"
-        style={{
-          backgroundImage:
-            "linear-gradient(to right, rgba(16, 16, 16, 0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(16, 16, 16, 0.045) 1px, transparent 1px)",
-          backgroundSize: "96px 96px",
-        }}
-      />
+      <>
+        <div
+          aria-hidden="true"
+          className="fixed inset-0 z-[-1] pointer-events-none bg-[#FFFFFF]"
+        />
+        <PopAntigravityCanvas />
+      </>
     );
   }
 

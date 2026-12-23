@@ -1,7 +1,7 @@
 /* Theme 03 — White Pop Art Scoped Motion & Editorial Utilities */
 
 .popart-root {
-  background-color: #ffffff;
+  background-color: transparent;
   color: #101010;
   font-family: var(--font-pop-body), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   font-feature-settings: "ss01" 1, "cv01" 1;

@@ -38,7 +38,7 @@ export default function PopCertifications({
   return (
     <section
       id="certifications"
-      className="relative w-full bg-[#F3F3F3] py-14 sm:py-20 md:py-28 border-b-2 border-[#101010]"
+      className="relative w-full bg-[#F3F3F3]/75 py-14 sm:py-20 md:py-28 border-b-2 border-[#101010]"
     >
       <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-12">
         <SectionIndexRule

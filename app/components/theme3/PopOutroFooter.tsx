@@ -36,7 +36,7 @@ export default function PopOutroFooter({
   ].filter((s) => Boolean(s.href));
 
   return (
-    <footer className="relative w-full bg-[#FFFFFF] text-[#101010] overflow-x-clip">
+    <footer className="relative w-full bg-transparent text-[#101010] overflow-x-clip">
       {/* Reverse Seamless Outro Marquee */}
       <div className="border-b-2 border-[#101010] bg-[#FFD83D] py-3 text-[#101010]">
         <PopMarquee

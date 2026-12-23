@@ -157,7 +157,7 @@ export default function Theme3Renderer({ initialSections = [] }: Theme3RendererP
   };
 
   return (
-    <div className="popart-root min-h-screen w-full">
+    <div className="popart-root relative z-[1] min-h-screen w-full">
       <PopHeader
         brandName={brandName}
         sections={initialSections}
