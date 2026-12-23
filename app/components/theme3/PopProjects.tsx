@@ -59,7 +59,7 @@ export default function PopProjects({
   return (
     <section
       id="projects"
-      className="relative w-full bg-transparent py-10 sm:py-20 md:py-28 border-b-2 border-[#101010] overflow-x-clip"
+      className="relative w-full bg-transparent py-8 pb-24 sm:py-20 md:py-28 border-b-2 border-[#101010] overflow-x-clip"
     >
       <div className="mx-auto max-w-[1600px] px-3 sm:px-6 lg:px-12">
         <SectionIndexRule
@@ -161,20 +161,20 @@ export default function PopProjects({
             </p>
           </div>
         ) : (
-          /* Balanced Asymmetric 3-Spotlight Bento Row (2-col magazine spread on mobile, 6/3/3 on desktop) */
-          <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-12 gap-3 sm:gap-6">
+          /* Mobile: Left Big Spotlight (7 cols, 2 rows) + Right 2 Stacked Small (5 cols) — Desktop locked: 6/3/3 */
+          <div className="grid grid-cols-12 md:grid-cols-2 lg:grid-cols-12 gap-2 sm:gap-6">
             {primaryProjects.map((project, idx) => {
               const isHeroProject = idx === 0;
               const colSpan =
                 primaryProjects.length === 1
-                  ? "col-span-2 lg:col-span-12"
+                  ? "col-span-12 lg:col-span-12"
                   : primaryProjects.length === 2
                   ? idx === 0
-                    ? "col-span-2 sm:col-span-1 lg:col-span-7"
-                    : "col-span-2 sm:col-span-1 lg:col-span-5"
+                    ? "col-span-7 md:col-span-1 lg:col-span-7"
+                    : "col-span-5 md:col-span-1 lg:col-span-5"
                   : idx === 0
-                  ? "col-span-2 md:col-span-2 lg:col-span-6"
-                  : "col-span-1 lg:col-span-3";
+                  ? "col-span-7 row-span-2 md:col-span-2 md:row-span-1 lg:col-span-6"
+                  : "col-span-5 md:col-span-1 lg:col-span-3";
               const accent = getPopAccent(idx);
               const shadowClass =
                 idx % 3 === 0
@@ -224,7 +224,7 @@ export default function PopProjects({
                         <Link
                           href={`/projects/${project.id}`}
                           className={`relative block w-full overflow-hidden border-b-2 border-[#101010] bg-[#F3F3F3] ${
-                            isHeroProject ? "aspect-[16/9]" : "aspect-[16/10]"
+                            isHeroProject ? "aspect-[4/3] sm:aspect-[16/9]" : "aspect-[16/10]"
                           }`}
                         >
                           {project.image ? (
@@ -271,27 +271,27 @@ export default function PopProjects({
                       </motion.div>
 
                       {/* Editorial Body */}
-                      <div className="flex flex-1 flex-col justify-between p-3 sm:p-7">
+                      <div className="flex flex-1 flex-col justify-between p-2 sm:p-7">
                         <div>
                           <Link href={`/projects/${project.id}`}>
                             <h3
-                              className={`font-bold uppercase leading-[1.05] tracking-[-0.025em] text-[#101010] group-hover:text-[#2457FF] transition-colors ${
-                                isHeroProject ? "text-lg sm:text-4xl" : "text-sm sm:text-2xl"
+                              className={`font-bold uppercase leading-[1.05] tracking-[-0.025em] text-[#101010] group-hover:text-[#2457FF] transition-colors break-words ${
+                                isHeroProject ? "text-sm sm:text-4xl" : "text-[10px] sm:text-2xl"
                               }`}
                             >
                               {project.title}
                             </h3>
                           </Link>
                           <p
-                            className={`mt-3 leading-relaxed text-[#101010]/75 ${
-                              isHeroProject ? "text-sm sm:text-base line-clamp-3 max-w-2xl" : "text-sm line-clamp-2"
+                            className={`mt-1.5 sm:mt-3 leading-snug sm:leading-relaxed text-[#101010]/75 ${
+                              isHeroProject ? "text-[10px] sm:text-base line-clamp-3 max-w-2xl" : "hidden sm:block sm:text-sm sm:line-clamp-2"
                             }`}
                           >
                             {project.description}
                           </p>
 
                           {(project.tech || []).length > 0 && (
-                            <div className="mt-5 flex flex-wrap gap-1.5">
+                            <div className="mt-2 sm:mt-5 hidden sm:flex flex-wrap gap-1.5">
                               {project.tech.slice(0, isHeroProject ? 6 : 4).map((tech) => (
                                 <span
                                   key={tech}

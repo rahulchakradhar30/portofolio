@@ -305,9 +305,9 @@ export function PopRoadmap({
   return (
     <section
       id="roadmap"
-      className="relative w-full bg-[#F3F3F3]/75 py-10 sm:py-20 md:py-28 border-b-2 border-[#101010] overflow-x-clip"
+      className="relative w-full bg-[#F3F3F3]/75 py-8 pb-24 sm:py-20 md:py-28 border-b-2 border-[#101010] overflow-x-clip"
     >
-      <div className="mx-auto max-w-[1600px] px-3 sm:px-6 lg:px-12">
+      <div className="mx-auto w-full max-w-[1600px] px-2.5 sm:px-6 lg:px-12">
         <SectionIndexRule
           index={sectionIndex}
           label="Academic Track"
@@ -315,9 +315,9 @@ export function PopRoadmap({
           reducedMotion={reducedMotion}
         />
 
-        {/* Desktop Paper Rocket & Animated Dashed Flight Path (- - - - >) */}
-        <div className="relative mb-8 hidden md:block">
-          <div className="relative h-16 w-full flex items-center">
+        {/* Paper Rocket & Animated Dashed Flight Path (- - - - >) — visible on BOTH mobile & desktop */}
+        <div className="relative mb-4 sm:mb-8">
+          <div className="relative h-11 sm:h-16 w-full flex items-center">
             {/* Base faint guide line */}
             <div className="absolute left-4 right-4 top-1/2 -translate-y-1/2 border-t-2 border-dashed border-[#101010]/20" />
 
@@ -368,11 +368,11 @@ export function PopRoadmap({
                 <motion.div
                   animate={{ y: [0, -4, 0, 3, 0], rotate: [0, -3, 0, 2, 0] }}
                   transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
-                  className="flex h-12 w-12 items-center justify-center border-2 border-[#101010] bg-[#FFD83D] pop-shadow-sm"
+                  className="flex h-8 w-8 sm:h-12 sm:w-12 items-center justify-center border-2 border-[#101010] bg-[#FFD83D] pop-shadow-sm"
                 >
                   <svg
                     viewBox="0 0 24 24"
-                    className="h-6 w-6 text-[#101010]"
+                    className="h-4 w-4 sm:h-6 sm:w-6 text-[#101010]"
                     fill="#FF3535"
                     stroke="#101010"
                     strokeWidth="2"
@@ -387,12 +387,14 @@ export function PopRoadmap({
 
             {/* Milestone Nodes aligned across columns */}
             <div
-              className={`relative z-10 grid w-full ${gridColsClass} gap-6`}
+              className={`relative z-10 grid w-full ${
+                items.length === 3 ? "grid-cols-3" : items.length === 2 ? "grid-cols-2" : gridColsClass
+              } gap-1.5 sm:gap-6`}
             >
               {items.map((item, idx) => {
                 const accent = getPopAccent(idx);
                 return (
-                  <div key={`node-${item.id}`} className="flex items-center justify-start pl-6">
+                  <div key={`node-${item.id}`} className="flex items-center justify-start pl-2 sm:pl-6">
                     <motion.div
                       initial={reducedMotion ? false : { scale: 0, opacity: 0 }}
                       whileInView={reducedMotion ? undefined : { scale: 1, opacity: 1 }}
@@ -402,7 +404,7 @@ export function PopRoadmap({
                         delay: 0.25 + idx * (1.4 / Math.max(1, items.length)),
                         ease: POP_EASE.editorial,
                       }}
-                      className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#101010] text-[11px] font-black pop-shadow-sm"
+                      className="flex h-6 w-6 sm:h-8 sm:w-8 items-center justify-center rounded-full border-2 border-[#101010] text-[9px] sm:text-[11px] font-black pop-shadow-sm"
                       style={{
                         backgroundColor: accent,
                         color: getPopAccentText(accent),
@@ -417,15 +419,17 @@ export function PopRoadmap({
           </div>
         </div>
 
-        {/* Cards Grid (Dynamic columns — zero empty slot!) */}
+        {/* Cards Grid — Horizontal 3-in-a-row on mobile too (matching PC/Laptop!) */}
         <div className="relative">
-          {/* Mobile Vertical Dashed Flight Line */}
           <div
-            aria-hidden="true"
-            className="pointer-events-none md:hidden absolute top-0 bottom-0 left-5 border-l-2 border-dashed border-[#101010]/40"
-          />
-
-          <div className={`grid grid-cols-1 ${gridColsClass} gap-5 sm:gap-6`}>
+            className={`grid ${
+              items.length === 3
+                ? "grid-cols-3"
+                : items.length === 2
+                ? "grid-cols-2"
+                : `grid-cols-2 ${gridColsClass}`
+            } gap-1.5 sm:gap-6`}
+          >
             {items.map((item, idx) => {
               const metric = metrics.find(
                 (m) => m.roadmapItemId === item.id && m.enabled && m.value
@@ -455,24 +459,12 @@ export function PopRoadmap({
                     delay: 0.15 + idx * 0.22,
                     ease: POP_EASE.editorial,
                   }}
-                  className={`relative ml-9 md:ml-0 flex flex-col justify-between border-2 border-[#101010] bg-[#FFFFFF] p-4 sm:p-7 pop-shadow-sm transition-all duration-300 hover:-translate-y-1 ${hoverShadow}`}
+                  className={`relative flex flex-col justify-between border-[1.5px] sm:border-2 border-[#101010] bg-[#FFFFFF] p-2 sm:p-7 pop-shadow-sm transition-all duration-300 hover:-translate-y-1 ${hoverShadow}`}
                 >
-                  {/* Mobile Connector Node */}
-                  <span
-                    aria-hidden="true"
-                    className="md:hidden absolute -left-[31px] top-6 flex h-6 w-6 items-center justify-center rounded-full border-2 border-[#101010] text-[10px] font-black"
-                    style={{
-                      backgroundColor: accent,
-                      color: getPopAccentText(accent),
-                    }}
-                  >
-                    {idx + 1}
-                  </span>
-
                   <div>
-                    <div className="flex items-center justify-between gap-2 mb-5">
+                    <div className="flex flex-wrap items-center justify-between gap-1 mb-2 sm:mb-5">
                       <span
-                        className="inline-flex h-8 items-center justify-center border-2 border-[#101010] px-2.5 text-xs font-black"
+                        className="inline-flex h-5 sm:h-8 items-center justify-center border border-[#101010] sm:border-2 px-1.5 sm:px-2.5 text-[9px] sm:text-xs font-black"
                         style={{
                           backgroundColor: accent,
                           color: getPopAccentText(accent),
@@ -480,39 +472,39 @@ export function PopRoadmap({
                       >
                         0{idx + 1}
                       </span>
-                      <span className="border border-[#101010]/25 bg-[#F3F3F3] px-2.5 py-0.5 text-[10px] font-black uppercase tracking-[0.16em] text-[#101010]/70">
+                      <span className="border border-[#101010]/25 bg-[#F3F3F3] px-1 sm:px-2.5 py-0.5 text-[7px] sm:text-[10px] font-black uppercase tracking-[0.06em] sm:tracking-[0.16em] text-[#101010]/70 truncate max-w-full">
                         {item.period}
                       </span>
                     </div>
 
-                    <h3 className="text-xl sm:text-2xl font-bold uppercase leading-[1.08] tracking-[-0.025em] text-[#101010]">
+                    <h3 className="text-[10px] sm:text-2xl font-bold uppercase leading-[1.08] tracking-[-0.02em] text-[#101010] break-words">
                       {item.stage}
                     </h3>
-                    <p className="mt-2 flex items-center gap-1.5 text-xs font-extrabold text-[#2457FF]">
-                      <GraduationCap className="h-3.5 w-3.5 shrink-0" />
-                      {item.institution}
+                    <p className="mt-1 sm:mt-2 flex items-start gap-1 text-[8px] sm:text-xs font-extrabold text-[#2457FF] leading-tight">
+                      <GraduationCap className="h-2.5 w-2.5 sm:h-3.5 sm:w-3.5 shrink-0 mt-0.5" />
+                      <span className="line-clamp-2">{item.institution}</span>
                     </p>
-                    <p className="mt-4 text-sm leading-relaxed text-[#101010]/75">
+                    <p className="mt-1.5 sm:mt-4 text-[9px] sm:text-sm leading-snug sm:leading-relaxed text-[#101010]/75 line-clamp-4 sm:line-clamp-none">
                       {item.description}
                     </p>
                   </div>
 
-                  <div className="mt-6 pt-4 border-t-2 border-[#101010]/15">
+                  <div className="mt-2.5 sm:mt-6 pt-2 sm:pt-4 border-t border-[#101010]/15 sm:border-t-2">
                     {metric ? (
-                      <div className="flex items-baseline justify-between">
-                        <span className="text-[10px] font-black uppercase tracking-[0.18em] text-[#101010]/60">
+                      <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-0.5">
+                        <span className="text-[7px] sm:text-[10px] font-black uppercase tracking-[0.08em] sm:tracking-[0.18em] text-[#101010]/60 truncate">
                           {metric.label}
                         </span>
-                        <span className="text-2xl font-bold tracking-[-0.03em] text-[#101010]">
+                        <span className="text-sm sm:text-2xl font-bold tracking-[-0.03em] text-[#101010]">
                           {metric.value}
                         </span>
                       </div>
                     ) : (
-                      <div className="flex flex-wrap gap-1.5">
-                        {(item.tags || []).slice(0, 3).map((t) => (
+                      <div className="flex flex-wrap gap-1">
+                        {(item.tags || []).slice(0, 2).map((t) => (
                           <span
                             key={t}
-                            className="border border-[#101010] bg-[#F3F3F3] px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em]"
+                            className="border border-[#101010] bg-[#F3F3F3] px-1 sm:px-2 py-0.5 text-[7px] sm:text-[10px] font-bold uppercase tracking-[0.06em] sm:tracking-[0.12em] truncate max-w-full"
                           >
                             {t}
                           </span>

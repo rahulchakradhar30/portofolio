@@ -61,7 +61,7 @@ export default function PopCertifications({
   return (
     <section
       id="certifications"
-      className="relative w-full bg-[#F3F3F3]/75 py-10 sm:py-20 md:py-28 border-b-2 border-[#101010] overflow-x-clip"
+      className="relative w-full bg-[#F3F3F3]/75 py-8 pb-24 sm:py-20 md:py-28 border-b-2 border-[#101010] overflow-x-clip"
     >
       <div className="mx-auto max-w-[1600px] px-3 sm:px-6 lg:px-12">
         <SectionIndexRule
@@ -158,20 +158,20 @@ export default function PopCertifications({
             {siteCopy.certificationsEmpty || "No certifications published yet."}
           </div>
         ) : (
-          /* Balanced Asymmetric 3-Spotlight Bento Row (2-col magazine spread on mobile, 6/3/3 on desktop) */
-          <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-12 gap-3 sm:gap-6">
+          /* Mobile: Left Big Spotlight (7 cols, 2 rows) + Right 2 Stacked Small (5 cols) — Desktop locked: 6/3/3 */
+          <div className="grid grid-cols-12 md:grid-cols-2 lg:grid-cols-12 gap-2 sm:gap-6">
             {primaryCerts.map((cert, idx) => {
               const isHeroCert = idx === 0;
               const colSpan =
                 primaryCerts.length === 1
-                  ? "col-span-2 lg:col-span-12"
+                  ? "col-span-12 lg:col-span-12"
                   : primaryCerts.length === 2
                   ? idx === 0
-                    ? "col-span-2 sm:col-span-1 lg:col-span-7"
-                    : "col-span-2 sm:col-span-1 lg:col-span-5"
+                    ? "col-span-7 md:col-span-1 lg:col-span-7"
+                    : "col-span-5 md:col-span-1 lg:col-span-5"
                   : idx === 0
-                  ? "col-span-2 md:col-span-2 lg:col-span-6"
-                  : "col-span-1 lg:col-span-3";
+                  ? "col-span-7 row-span-2 md:col-span-2 md:row-span-1 lg:col-span-6"
+                  : "col-span-5 md:col-span-1 lg:col-span-3";
               const accent = getPopAccent(idx);
               const shadowClass =
                 idx % 3 === 0
@@ -208,7 +208,7 @@ export default function PopCertifications({
                       <Link
                         href={`/certifications/${cert.id}`}
                         className={`relative block w-full overflow-hidden border-b-2 border-[#101010] bg-[#FFFFFF] ${
-                          isHeroCert ? "aspect-[16/9]" : "aspect-[16/10]"
+                          isHeroCert ? "aspect-[4/3] sm:aspect-[16/9]" : "aspect-[16/10]"
                         }`}
                       >
                         {cert.image ? (
@@ -248,10 +248,10 @@ export default function PopCertifications({
                         </div>
                       </Link>
 
-                      <div className="flex flex-1 flex-col justify-between p-3 sm:p-6">
+                      <div className="flex flex-1 flex-col justify-between p-2 sm:p-6">
                         <div>
-                          <div className="flex items-center justify-between gap-2 mb-1.5 sm:mb-2">
-                            <span className="text-[8px] sm:text-[10px] font-black uppercase tracking-[0.14em] sm:tracking-[0.18em] text-[#2457FF] truncate">
+                          <div className="flex items-center justify-between gap-1 sm:gap-2 mb-1 sm:mb-2">
+                            <span className="text-[7px] sm:text-[10px] font-black uppercase tracking-[0.1em] sm:tracking-[0.18em] text-[#2457FF] truncate">
                               {cert.issuer}
                             </span>
                             <span className="hidden sm:inline text-[10px] font-bold text-[#101010]/55 shrink-0">
@@ -259,8 +259,8 @@ export default function PopCertifications({
                             </span>
                           </div>
                           <h3
-                            className={`font-bold uppercase leading-snug tracking-[-0.02em] text-[#101010] group-hover:text-[#2457FF] transition-colors ${
-                              isHeroCert ? "text-lg sm:text-3xl" : "text-xs sm:text-xl"
+                            className={`font-bold uppercase leading-snug tracking-[-0.02em] text-[#101010] group-hover:text-[#2457FF] transition-colors break-words ${
+                              isHeroCert ? "text-xs sm:text-3xl" : "text-[9px] sm:text-xl line-clamp-2"
                             }`}
                           >
                             {cert.title}

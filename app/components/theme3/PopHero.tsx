@@ -62,7 +62,7 @@ export default function PopHero({ content, reducedMotion = false }: PopHeroProps
       className="relative w-full bg-transparent border-b-2 border-[#101010] overflow-x-clip"
     >
       {/* Main Asymmetric Hero Canvas */}
-      <div className="relative z-10 mx-auto max-w-[1600px] px-3 sm:px-6 lg:px-12 pt-4 pb-8 sm:pt-6 sm:pb-10 md:pt-14 md:pb-20 lg:pt-16">
+      <div className="relative z-10 w-full mx-auto max-w-[1600px] px-3 sm:px-6 lg:px-12 pt-5 pb-4 sm:pt-6 sm:pb-10 md:pt-14 md:pb-20 lg:pt-16 my-auto md:my-0">
         {/* Top Metadata Strip — single compact horizontal row on mobile */}
         <div className="mb-5 sm:mb-6 md:mb-12 flex flex-nowrap sm:flex-wrap items-center justify-between gap-1.5 sm:gap-4 border-b border-[#101010] sm:border-b-2 pb-2.5 sm:pb-4">
           <div className="flex flex-nowrap sm:flex-wrap items-center gap-1.5 sm:gap-3 min-w-0">
