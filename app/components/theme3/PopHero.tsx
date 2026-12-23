@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
@@ -23,6 +23,15 @@ interface PopHeroProps {
 
 export default function PopHero({ content, reducedMotion = false }: PopHeroProps) {
   const heroRef = useRef<HTMLElement>(null);
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    const check = () => setIsDesktop(window.innerWidth >= 1024);
+    check();
+    window.addEventListener("resize", check, { passive: true });
+    return () => window.removeEventListener("resize", check);
+  }, []);
+
   const { scrollYProgress } = useScroll({
     target: heroRef,
     offset: ["start start", "end start"],
@@ -159,8 +168,8 @@ export default function PopHero({ content, reducedMotion = false }: PopHeroProps
 
           {/* Right Graphic Art & Portrait Frame (4 cols) */}
           <motion.div
-            style={reducedMotion ? undefined : { y: portraitY }}
-            className="lg:col-span-4 relative flex justify-center lg:justify-end pt-2 sm:pt-0"
+            style={isDesktop && !reducedMotion ? { y: portraitY } : undefined}
+            className="lg:col-span-4 relative flex justify-center lg:justify-end pt-3 sm:pt-0"
           >
             <div className="relative w-[58vw] max-w-[260px] sm:w-full sm:max-w-[380px]">
               {/* Rotating Pop Art Starburst / Seal (scroll + ambient loop) */}
@@ -182,15 +191,11 @@ export default function PopHero({ content, reducedMotion = false }: PopHeroProps
                 <div className="popart-halftone-black h-full w-full opacity-20" />
               </ParallaxLayer>
 
-              {/* Framed Portrait Card */}
+              {/* Framed Portrait Card — clean fade-in so mobile never glitches/jumps onto hero text */}
               <motion.div
-                initial={
-                  reducedMotion
-                    ? false
-                    : { clipPath: "inset(0% 0% 100% 0%)", scale: 1.04 }
-                }
-                animate={{ clipPath: "inset(0% 0% 0% 0%)", scale: 1 }}
-                transition={{ duration: 0.9, delay: 0.2, ease: POP_EASE.kinetic }}
+                initial={reducedMotion ? false : { opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.65, delay: 0.12, ease: POP_EASE.editorial }}
                 className="relative z-10 aspect-[4/5] w-full overflow-hidden border-2 sm:border-3 border-[#101010] bg-[#F3F3F3] pop-shadow-blue"
               >
                 {profileImage ? (
@@ -225,10 +230,10 @@ export default function PopHero({ content, reducedMotion = false }: PopHeroProps
         </div>
       </div>
 
-      {/* Criss-Cross Crime-Scene Tape Marquee Dividers */}
-      <div className="relative z-20 my-5 sm:my-8">
-        {/* Band 1: Black, angled down-right, scrolling left */}
-        <div className="relative z-20 -mx-8 sm:-mx-12 w-[calc(100%+4rem)] sm:w-[calc(100%+6rem)] -rotate-[1.9deg] border-y-2 border-[#101010] bg-[#101010] py-2 sm:py-3.5 text-[#FFFFFF] pop-shadow-sm">
+      {/* Criss-Cross Crime-Scene Tape Marquee Dividers — clearly spaced & calm speed */}
+      <div className="relative z-20 my-6 sm:my-10">
+        {/* Band 1: Black, angled slightly, scrolling left slowly */}
+        <div className="relative z-20 -mx-8 sm:-mx-12 w-[calc(100%+4rem)] sm:w-[calc(100%+6rem)] -rotate-[1.6deg] border-y-2 border-[#101010] bg-[#101010] py-2 sm:py-3.5 text-[#FFFFFF] pop-shadow-sm">
           <PopMarquee
             items={[
               "AI / ML SYSTEMS",
@@ -239,14 +244,14 @@ export default function PopHero({ content, reducedMotion = false }: PopHeroProps
               "PRODUCT STRATEGY",
             ]}
             direction="left"
-            durationSeconds={52}
+            durationSeconds={82}
             accentColor="#FFD83D"
             className="text-xs sm:text-sm font-black uppercase tracking-[0.24em]"
           />
         </div>
 
-        {/* Band 2: Sunshine Yellow, crossing opposite direction, scrolling right */}
-        <div className="relative z-10 -mx-8 sm:-mx-12 -mt-4 sm:-mt-6 w-[calc(100%+4rem)] sm:w-[calc(100%+6rem)] rotate-[1.9deg] border-y-2 border-[#101010] bg-[#FFD83D] py-2 sm:py-3.5 text-[#101010] pop-shadow-sm">
+        {/* Band 2: Sunshine Yellow, spaced clearly below so all text stays 100% legible */}
+        <div className="relative z-10 -mx-8 sm:-mx-12 mt-3 sm:mt-4 w-[calc(100%+4rem)] sm:w-[calc(100%+6rem)] rotate-[1.5deg] border-y-2 border-[#101010] bg-[#FFD83D] py-2 sm:py-3.5 text-[#101010] pop-shadow-sm">
           <PopMarquee
             items={[
               "BUILD. SHIP. ITERATE.",
@@ -257,7 +262,7 @@ export default function PopHero({ content, reducedMotion = false }: PopHeroProps
               "DESIGN + CODE",
             ]}
             direction="right"
-            durationSeconds={56}
+            durationSeconds={88}
             accentColor="#FF3535"
             className="text-xs sm:text-sm font-black uppercase tracking-[0.24em]"
           />

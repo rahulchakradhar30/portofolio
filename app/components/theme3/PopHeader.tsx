@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion, useScroll, useSpring } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import type { HomepageSectionConfig } from "@/app/lib/types";
+import { usePortfolioContent } from "../PortfolioContentProvider";
 import { POP_EASE } from "./motion/transitions";
 import { MagneticButton } from "./motion/motionPrimitives";
 
@@ -34,6 +35,8 @@ export default function PopHeader({
   sections,
   reducedMotion = false,
 }: PopHeaderProps) {
+  const { content } = usePortfolioContent();
+  const isNavbarEnabled = content?.mobileDockConfig?.enabled === true;
   const [activeId, setActiveId] = useState("hero");
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -62,6 +65,8 @@ export default function PopHeader({
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, [navSections]);
+
+  if (!isNavbarEnabled) return null;
 
   return (
     <header className="hidden lg:block sticky top-0 z-50 w-full bg-[#FFFFFF] border-b-2 border-[#101010]">

@@ -204,14 +204,3 @@
   animation: pop-pulse-scale 2.8s ease-in-out infinite;
   will-change: transform, opacity;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .pop-marquee-track-left,
-  .pop-marquee-track-right,
-  .pop-spin-slow,
-  .pop-float-y,
-  .pop-drift-x,
-  .pop-pulse-scale {
-    animation: none !important;
-  }
-}

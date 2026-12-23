@@ -140,20 +140,24 @@ export default function PopMobileDock({ sections = [] }: PopMobileDockProps) {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.25 }}
               onClick={() => setMenuOpen(false)}
-              className="fixed inset-0 z-40 bg-[#101010]/45 backdrop-blur-[2px] lg:hidden"
+              className={`fixed inset-0 z-40 bg-[#101010]/45 backdrop-blur-[2px] ${isEnabled ? "lg:hidden" : ""}`}
             />
             <motion.div
               key="dock-menu-sheet"
-              initial={isEnabled ? { y: "100%", opacity: 0 } : { y: -24, opacity: 0 }}
+              initial={isEnabled ? { y: "100%", opacity: 0 } : { y: -20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
-              exit={isEnabled ? { y: "100%", opacity: 0 } : { y: -24, opacity: 0 }}
+              exit={isEnabled ? { y: "100%", opacity: 0 } : { y: -20, opacity: 0 }}
               transition={{ duration: 0.32, ease: POP_EASE.kinetic }}
               style={
                 isEnabled
                   ? { bottom: "calc(max(16px, env(safe-area-inset-bottom)) + 74px)" }
-                  : { top: "max(52px, calc(env(safe-area-inset-top) + 46px))" }
+                  : { top: "max(54px, calc(env(safe-area-inset-top) + 46px))" }
               }
-              className="fixed left-3 right-3 z-50 lg:hidden flex justify-center pointer-events-none"
+              className={`fixed z-50 flex pointer-events-none ${
+                isEnabled
+                  ? "left-3 right-3 justify-center lg:hidden"
+                  : "left-3 right-3 sm:left-auto sm:right-6 lg:right-8 sm:w-[380px] justify-center sm:justify-end"
+              }`}
             >
               <div className="pointer-events-auto w-full max-w-[420px] max-h-[68vh] overflow-y-auto border-2 border-[#101010] bg-[#FFFFFF] pop-shadow-blue">
                 {/* Drawer Header */}
@@ -223,7 +227,7 @@ export default function PopMobileDock({ sections = [] }: PopMobileDockProps) {
         )}
       </AnimatePresence>
 
-      {/* Minimal Frameless 3-Line Menu Trigger (Top-Right) when Bottom Dock is Hidden */}
+      {/* Minimal Frameless 3-Line Menu Trigger (Top-Right, BOTH Mobile & PC) when Dock/Navbar is Hidden */}
       {!isEnabled && (
         <motion.button
           type="button"
@@ -232,7 +236,7 @@ export default function PopMobileDock({ sections = [] }: PopMobileDockProps) {
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
           style={{ top: "max(16px, env(safe-area-inset-top))" }}
-          className="fixed right-4 z-50 lg:hidden flex h-8 w-8 items-center justify-center bg-transparent border-0 p-0 text-[#101010] cursor-pointer"
+          className="fixed right-4 sm:right-6 lg:right-8 z-50 flex h-8 w-8 items-center justify-center bg-transparent border-0 p-0 text-[#101010] cursor-pointer"
         >
           {menuOpen ? (
             <X className="h-6 w-6 text-[#FF3535]" strokeWidth={3.2} />

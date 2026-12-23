@@ -29,11 +29,6 @@ export default function PopAntigravityCanvas() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const prefersReduced =
-      window.matchMedia &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced) return;
-
     const isTouch =
       window.matchMedia &&
       window.matchMedia("(pointer: coarse)").matches;

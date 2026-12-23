@@ -5,7 +5,6 @@ import Link from "next/link";
 import { ArrowUpRight, Sparkles } from "lucide-react";
 import type { HomepageSectionConfig } from "@/app/lib/types";
 import { usePortfolioContent } from "../PortfolioContentProvider";
-import { useMotionPreferences } from "../MotionProvider";
 import SectionErrorBoundary from "../SectionErrorBoundary";
 import CustomSectionRenderer from "../blocks/CustomSectionRenderer";
 import PopHeader from "./PopHeader";
@@ -27,7 +26,8 @@ interface Theme3RendererProps {
 
 export default function Theme3Renderer({ initialSections = [] }: Theme3RendererProps) {
   const { content } = usePortfolioContent();
-  const { reducedMotion } = useMotionPreferences();
+  // Always run Theme 03 animations regardless of OS reduced-motion setting
+  const reducedMotion = false;
 
   const brandName = content?.siteCopy?.headerBrand || content?.heroTitle || "Rahul Chakradhar";
 

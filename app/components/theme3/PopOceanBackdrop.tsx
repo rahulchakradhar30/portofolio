@@ -49,11 +49,6 @@ export default function PopOceanBackdrop() {
 
   // ONLY 2 curious companion fish that follow & gently orbit the cursor dots
   useEffect(() => {
-    const prefersReduced =
-      window.matchMedia &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced) return;
-
     const pointer = { x: -9999, y: -9999, active: false, lastMove: 0 };
     const handleMove = (e: PointerEvent) => {
       pointer.x = e.clientX;
@@ -257,7 +252,7 @@ export default function PopOceanBackdrop() {
   return (
     <div
       aria-hidden="true"
-      className="pop-ocean fixed inset-0 z-[-1] pointer-events-none overflow-hidden select-none"
+      className="pop-ocean fixed top-0 left-0 right-0 h-[100lvh] z-[-1] pointer-events-none overflow-hidden select-none"
     >
       {/* ─── 31 GLOSSY RISING BUBBLES (bottom rocks → past top navbar!) ─── */}
       {BUBBLES.map((b, i) => (
