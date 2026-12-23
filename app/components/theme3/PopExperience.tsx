@@ -1,11 +1,25 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { motion } from "framer-motion";
-import { ArrowUpRight, MapPin } from "lucide-react";
+import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Briefcase,
+  Building2,
+  Calendar,
+  ChevronDown,
+  ChevronUp,
+  MapPin,
+} from "lucide-react";
 import type { ExperienceItem } from "@/app/lib/types";
 import { POP_EASE, POP_VIEWPORT } from "./motion/transitions";
-import { PopTypewriterText, SectionIndexRule } from "./motion/motionPrimitives";
+import {
+  PopTiltCard,
+  PopTypewriterText,
+  SectionIndexRule,
+} from "./motion/motionPrimitives";
 import { getPopAccent, getPopAccentText } from "./popArtTokens";
 
 interface PopExperienceProps {
@@ -19,13 +33,17 @@ export default function PopExperience({
 }: PopExperienceProps) {
   const [items, setItems] = useState<ExperienceItem[]>([]);
   const [loading, setLoading] = useState(true);
+  const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     fetch("/api/experiences")
       .then((res) => (res.ok ? res.json() : { experiences: [] }))
       .then((data) => {
         const list = Array.isArray(data.experiences) ? data.experiences : [];
-        setItems(list.filter((e: ExperienceItem) => e.visible !== false));
+        const visible = list
+          .filter((e: ExperienceItem) => e.visible !== false)
+          .sort((a: ExperienceItem, b: ExperienceItem) => (a.order ?? 0) - (b.order ?? 0));
+        setItems(visible);
       })
       .catch(() => setItems([]))
       .finally(() => setLoading(false));
@@ -33,128 +51,301 @@ export default function PopExperience({
 
   if (!loading && items.length === 0) return null;
 
+  const toggleExpand = (id: string) => {
+    setExpandedIds((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
   return (
     <section
       id="experience"
-      className="relative w-full bg-transparent py-14 sm:py-20 md:py-28 border-b-2 border-[#101010]"
+      className="relative w-full bg-transparent py-14 sm:py-20 md:py-28 border-b-2 border-[#101010] overflow-x-clip"
     >
       <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-12">
         <SectionIndexRule
           index={sectionIndex}
-          label="Experience / Roles"
+          label="Experience / Career Log"
           accent="#2457FF"
           reducedMotion={reducedMotion}
         />
 
-        <h2
-          id="experience-heading"
-          className="mb-12 font-bold uppercase leading-[0.9] tracking-[-0.035em] text-[#101010] text-[clamp(2.2rem,5vw,4.5rem)]"
-        >
-          <span>TRACK </span>
-          <span className="text-[#FF3535]">
-            <PopTypewriterText
-              text="RECORD"
-              cursorColor="#2457FF"
-              speedMs={65}
-              reducedMotion={reducedMotion}
-            />
-          </span>
-        </h2>
+        {/* Editorial Header */}
+        <div className="mb-10 md:mb-14 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+          <div>
+            <h2
+              id="experience-heading"
+              className="font-bold uppercase leading-[0.9] tracking-[-0.035em] text-[#101010] text-[clamp(2.2rem,5.2vw,4.8rem)]"
+            >
+              <span>CAREER </span>
+              <span className="text-[#FF3535]">
+                <PopTypewriterText
+                  text="TIMELINE"
+                  cursorColor="#2457FF"
+                  speedMs={62}
+                  reducedMotion={reducedMotion}
+                />
+              </span>
+            </h2>
+            <p className="mt-3 max-w-xl text-sm sm:text-base font-medium text-[#101010]/70">
+              Roles, engineering ownership, and impact across organizations and projects.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="inline-flex items-center gap-2 border-2 border-[#101010] bg-[#FFFFFF] px-3.5 py-2 text-[10px] font-black uppercase tracking-[0.18em] pop-shadow-sm">
+              <Briefcase className="h-3.5 w-3.5 text-[#2457FF]" />
+              {items.length} {items.length === 1 ? "Role" : "Roles"}
+            </span>
+          </div>
+        </div>
 
         {loading ? (
-          <div className="space-y-4">
+          <div className="space-y-6">
             {[0, 1].map((n) => (
               <div
                 key={n}
-                className="h-32 border-2 border-[#101010] bg-[#F3F3F3] animate-pulse"
+                className="h-44 border-2 border-[#101010] bg-[#F3F3F3] animate-pulse"
               />
             ))}
           </div>
         ) : (
-          <div className="border-t-2 border-[#101010]">
-            {items.map((item, idx) => {
-              const accent = getPopAccent(idx);
-              const dateRange = `${item.startDate} — ${
-                item.isCurrent ? "PRESENT" : item.endDate || ""
-              }`;
+          <div className="relative pl-8 sm:pl-12 md:pl-16">
+            {/* Animated Vertical Ink Timeline Spine */}
+            <motion.div
+              aria-hidden="true"
+              initial={reducedMotion ? { scaleY: 1 } : { scaleY: 0 }}
+              whileInView={{ scaleY: 1 }}
+              viewport={POP_VIEWPORT}
+              transition={{ duration: 1.1, ease: POP_EASE.editorial }}
+              style={{ transformOrigin: "top center" }}
+              className="pointer-events-none absolute top-2 bottom-2 left-3 sm:left-4 md:left-5 w-[3px] bg-[#101010]"
+            />
 
-              return (
-                <motion.article
-                  key={item.id}
-                  initial={reducedMotion ? false : { opacity: 0, x: -36 }}
-                  whileInView={reducedMotion ? undefined : { opacity: 1, x: 0 }}
-                  viewport={POP_VIEWPORT}
-                  transition={{
-                    duration: 0.62,
-                    delay: idx * 0.09,
-                    ease: POP_EASE.editorial,
-                  }}
-                  className="grid grid-cols-1 lg:grid-cols-12 gap-6 py-8 md:py-10 border-b-2 border-[#101010] hover:bg-[#F3F3F3]/60 transition-colors px-2 sm:px-4"
-                >
-                  <div className="lg:col-span-3 flex flex-col gap-2">
-                    <span
-                      className="inline-flex w-fit border-2 border-[#101010] px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.18em]"
+            <div className="space-y-6 sm:space-y-8">
+              {items.map((item, idx) => {
+                const accent = getPopAccent(idx);
+                const isExpanded = Boolean(expandedIds[item.id]);
+                const dateRange = `${item.startDate} — ${
+                  item.isCurrent ? "PRESENT" : item.endDate || ""
+                }`;
+                const hasMore =
+                  Boolean(item.detailedDescription && item.detailedDescription !== item.shortDescription) ||
+                  Boolean(item.achievements && item.achievements.length > 0);
+                const hoverShadow =
+                  idx % 3 === 0
+                    ? "hover:shadow-[9px_9px_0px_#2457FF]"
+                    : idx % 3 === 1
+                    ? "hover:shadow-[9px_9px_0px_#FF3535]"
+                    : "hover:shadow-[9px_9px_0px_#FFD83D]";
+
+                return (
+                  <div key={item.id} className="relative">
+                    {/* Timeline Node Dot */}
+                    <motion.div
+                      initial={reducedMotion ? false : { scale: 0 }}
+                      whileInView={reducedMotion ? undefined : { scale: 1 }}
+                      viewport={POP_VIEWPORT}
+                      transition={{ duration: 0.4, delay: idx * 0.1, ease: POP_EASE.editorial }}
+                      className="absolute -left-8 sm:-left-12 md:-left-16 top-6 flex h-7 w-7 sm:h-9 sm:w-9 items-center justify-center rounded-full border-2 border-[#101010] text-[10px] sm:text-xs font-black pop-shadow-sm"
                       style={{
-                        backgroundColor: accent,
-                        color: getPopAccentText(accent),
+                        backgroundColor: item.isCurrent ? "#FF3535" : accent,
+                        color: item.isCurrent ? "#FFFFFF" : getPopAccentText(accent),
                       }}
                     >
-                      {dateRange}
-                    </span>
-                    {item.location && (
-                      <span className="inline-flex items-center gap-1 text-xs font-bold text-[#101010]/65">
-                        <MapPin className="h-3.5 w-3.5" />
-                        {item.location}
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="lg:col-span-9">
-                    <div className="flex flex-wrap items-start justify-between gap-3">
-                      <div>
-                        <h3 className="text-2xl sm:text-3xl font-black uppercase tracking-[-0.025em] text-[#101010]">
-                          {item.role}
-                        </h3>
-                        <p className="mt-1 text-sm font-black uppercase tracking-[0.14em] text-[#2457FF]">
-                          {item.companyName}
-                          {item.employmentType ? ` · ${item.employmentType}` : ""}
-                        </p>
-                      </div>
-
-                      {item.companyUrl && (
-                        <a
-                          href={item.companyUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 border-2 border-[#101010] bg-[#FFFFFF] px-3 py-1.5 text-[10px] font-black uppercase tracking-[0.16em] hover:bg-[#FFD83D] transition-colors"
-                        >
-                          Company <ArrowUpRight className="h-3.5 w-3.5" />
-                        </a>
+                      {item.isCurrent ? (
+                        <span className="h-2.5 w-2.5 rounded-full bg-[#FFD83D] pop-pulse-scale" />
+                      ) : (
+                        `0${idx + 1}`
                       )}
-                    </div>
+                    </motion.div>
 
-                    {(item.shortDescription || item.detailedDescription) && (
-                      <p className="mt-4 max-w-3xl text-sm sm:text-base leading-relaxed text-[#101010]/75">
-                        {item.shortDescription || item.detailedDescription}
-                      </p>
-                    )}
+                    <PopTiltCard reducedMotion={reducedMotion}>
+                      <motion.article
+                        initial={reducedMotion ? false : { opacity: 0, x: -24, y: 12 }}
+                        whileInView={reducedMotion ? undefined : { opacity: 1, x: 0, y: 0 }}
+                        viewport={POP_VIEWPORT}
+                        transition={{
+                          duration: 0.58,
+                          delay: idx * 0.08,
+                          ease: POP_EASE.editorial,
+                        }}
+                        className={`group border-2 border-[#101010] bg-[#FFFFFF] p-5 sm:p-7 md:p-8 pop-shadow-sm transition-shadow duration-300 ${hoverShadow}`}
+                      >
+                        {/* Card Top Meta Row */}
+                        <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 pb-5 border-b-2 border-[#101010]/15">
+                          <div className="flex items-start gap-4">
+                            {/* Company Logo or Monogram Box */}
+                            <div
+                              className="flex h-12 w-12 sm:h-14 sm:w-14 shrink-0 items-center justify-center overflow-hidden border-2 border-[#101010] bg-[#F3F3F3] p-1"
+                              style={{ boxShadow: `4px 4px 0px ${accent}` }}
+                            >
+                              {item.companyLogo ? (
+                                // eslint-disable-next-line @next/next/no-img-element
+                                <img
+                                  src={item.companyLogo}
+                                  alt={item.companyName}
+                                  className="h-full w-full object-contain"
+                                />
+                              ) : (
+                                <Building2 className="h-6 w-6 text-[#101010]" />
+                              )}
+                            </div>
 
-                    {(item.technologies || []).length > 0 && (
-                      <div className="mt-4 flex flex-wrap gap-1.5">
-                        {item.technologies!.slice(0, 6).map((tech) => (
-                          <span
-                            key={tech}
-                            className="border border-[#101010]/40 bg-[#FFFFFF] px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-[0.12em]"
-                          >
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-                    )}
+                            <div>
+                              <div className="flex flex-wrap items-center gap-2">
+                                <h3 className="text-xl sm:text-2xl md:text-3xl font-bold uppercase leading-tight tracking-[-0.025em] text-[#101010] group-hover:text-[#2457FF] transition-colors">
+                                  {item.role}
+                                </h3>
+                                {item.isCurrent && (
+                                  <span className="inline-flex items-center gap-1.5 border-2 border-[#101010] bg-[#FFD83D] px-2.5 py-0.5 text-[9px] font-black uppercase tracking-[0.2em] text-[#101010]">
+                                    <span className="h-1.5 w-1.5 rounded-full bg-[#FF3535] pop-pulse-scale" />
+                                    Current
+                                  </span>
+                                )}
+                              </div>
+
+                              <p className="mt-1 text-xs sm:text-sm font-black uppercase tracking-[0.14em] text-[#2457FF]">
+                                {item.companyName}
+                                {item.employmentType ? ` · ${item.employmentType}` : ""}
+                                {item.workMode ? ` · ${item.workMode}` : ""}
+                              </p>
+                            </div>
+                          </div>
+
+                          {/* Date & Location Cluster */}
+                          <div className="flex flex-wrap md:flex-col md:items-end gap-2 shrink-0">
+                            <span
+                              className="inline-flex items-center gap-1.5 border-2 border-[#101010] px-3 py-1 text-[10px] font-black uppercase tracking-[0.16em]"
+                              style={{
+                                backgroundColor: accent,
+                                color: getPopAccentText(accent),
+                              }}
+                            >
+                              <Calendar className="h-3 w-3 shrink-0" />
+                              {dateRange}
+                            </span>
+                            {item.location && (
+                              <span className="inline-flex items-center gap-1 text-xs font-bold text-[#101010]/65">
+                                <MapPin className="h-3.5 w-3.5 text-[#FF3535]" />
+                                {item.location}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+
+                        {/* Short Description */}
+                        {item.shortDescription && (
+                          <p className="mt-5 max-w-4xl text-sm sm:text-base font-medium leading-relaxed text-[#101010]/80">
+                            {item.shortDescription}
+                          </p>
+                        )}
+
+                        {/* Expandable Details & Achievements */}
+                        <AnimatePresence initial={false}>
+                          {isExpanded && hasMore && (
+                            <motion.div
+                              initial={{ opacity: 0, height: 0 }}
+                              animate={{ opacity: 1, height: "auto" }}
+                              exit={{ opacity: 0, height: 0 }}
+                              transition={{ duration: 0.35, ease: POP_EASE.editorial }}
+                              className="overflow-hidden"
+                            >
+                              <div className="mt-5 space-y-4 border-l-4 border-[#2457FF] bg-[#F3F3F3] p-4 sm:p-5">
+                                {item.detailedDescription &&
+                                  item.detailedDescription !== item.shortDescription && (
+                                    <p className="text-sm leading-relaxed text-[#101010]/80">
+                                      {item.detailedDescription}
+                                    </p>
+                                  )}
+
+                                {item.achievements && item.achievements.length > 0 && (
+                                  <div>
+                                    <p className="mb-2 text-[10px] font-black uppercase tracking-[0.2em] text-[#101010]/60">
+                                      Key Achievements
+                                    </p>
+                                    <ul className="space-y-1.5">
+                                      {item.achievements.map((ach, aIdx) => (
+                                        <li
+                                          key={aIdx}
+                                          className="flex items-start gap-2.5 text-sm font-medium text-[#101010]"
+                                        >
+                                          <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-[#FF3535]" />
+                                          <span>{ach}</span>
+                                        </li>
+                                      ))}
+                                    </ul>
+                                  </div>
+                                )}
+                              </div>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+
+                        {/* Tech Chips */}
+                        {(item.technologies || []).length > 0 && (
+                          <div className="mt-5 flex flex-wrap gap-1.5">
+                            {item.technologies!.map((tech) => (
+                              <span
+                                key={tech}
+                                className="border border-[#101010] bg-[#F3F3F3] px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.14em]"
+                              >
+                                {tech}
+                              </span>
+                            ))}
+                          </div>
+                        )}
+
+                        {/* Card Footer Actions */}
+                        {(hasMore || item.companyUrl || item.relatedProjectId) && (
+                          <div className="mt-6 pt-4 border-t-2 border-[#101010]/15 flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                              {hasMore && (
+                                <button
+                                  type="button"
+                                  onClick={() => toggleExpand(item.id)}
+                                  className="inline-flex items-center gap-1.5 border-2 border-[#101010] bg-[#F3F3F3] px-3.5 py-1.5 text-[10px] font-black uppercase tracking-[0.16em] hover:bg-[#FFD83D] transition-colors cursor-pointer"
+                                >
+                                  {isExpanded ? (
+                                    <>
+                                      Hide Details <ChevronUp className="h-3.5 w-3.5" />
+                                    </>
+                                  ) : (
+                                    <>
+                                      Role Details <ChevronDown className="h-3.5 w-3.5" />
+                                    </>
+                                  )}
+                                </button>
+                              )}
+                            </div>
+
+                            <div className="flex flex-wrap items-center gap-2">
+                              {item.relatedProjectId && (
+                                <Link
+                                  href={`/projects/${item.relatedProjectId}`}
+                                  className="inline-flex items-center gap-1.5 border-2 border-[#101010] bg-[#101010] px-3.5 py-1.5 text-[10px] font-black uppercase tracking-[0.16em] text-[#FFFFFF] hover:bg-[#2457FF] transition-colors"
+                                >
+                                  Related Project
+                                  <ArrowRight className="h-3.5 w-3.5" />
+                                </Link>
+                              )}
+                              {item.companyUrl && (
+                                <a
+                                  href={item.companyUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex items-center gap-1 border-2 border-[#101010] bg-[#FFFFFF] px-3.5 py-1.5 text-[10px] font-black uppercase tracking-[0.16em] hover:bg-[#FFD83D] transition-colors"
+                                >
+                                  Company <ArrowUpRight className="h-3.5 w-3.5" />
+                                </a>
+                              )}
+                            </div>
+                          </div>
+                        )}
+                      </motion.article>
+                    </PopTiltCard>
                   </div>
-                </motion.article>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
         )}
       </div>
