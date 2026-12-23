@@ -136,10 +136,19 @@ export function PopRoadmap({
 
   if (!items.length) return null;
 
+  const gridColsClass =
+    items.length === 1
+      ? "md:grid-cols-1"
+      : items.length === 2
+      ? "md:grid-cols-2"
+      : items.length === 3
+      ? "md:grid-cols-3"
+      : "md:grid-cols-2 lg:grid-cols-4";
+
   return (
     <section
       id="roadmap"
-      className="relative w-full bg-[#F3F3F3] py-14 sm:py-20 md:py-28 border-b-2 border-[#101010]"
+      className="relative w-full bg-[#F3F3F3] py-14 sm:py-20 md:py-28 border-b-2 border-[#101010] overflow-x-clip"
     >
       <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-12">
         <SectionIndexRule
@@ -149,92 +158,215 @@ export function PopRoadmap({
           reducedMotion={reducedMotion}
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-0 border-2 border-[#101010] bg-[#FFFFFF]">
-          {items.map((item, idx) => {
-            const metric = metrics.find(
-              (m) => m.roadmapItemId === item.id && m.enabled && m.value
-            );
-            const accent = getPopAccent(idx);
+        {/* Desktop Paper Rocket & Animated Dashed Flight Path (- - - - >) */}
+        <div className="relative mb-8 hidden md:block">
+          <div className="relative h-16 w-full flex items-center">
+            {/* Base faint guide line */}
+            <div className="absolute left-4 right-4 top-1/2 -translate-y-1/2 border-t-2 border-dashed border-[#101010]/20" />
 
-            return (
-              <motion.article
-                key={item.id}
-                initial={
-                  reducedMotion
-                    ? false
-                    : { opacity: 0, x: idx % 2 === 0 ? -28 : 28, y: 16 }
-                }
-                whileInView={
-                  reducedMotion ? undefined : { opacity: 1, x: 0, y: 0 }
-                }
+            {/* Animated drawing dashed path (- - - - >) */}
+            <svg
+              className="absolute inset-0 h-full w-full overflow-visible"
+              viewBox="0 0 1000 64"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <motion.path
+                d="M 20 32 L 972 32"
+                fill="none"
+                stroke="#101010"
+                strokeWidth="3"
+                strokeDasharray="12 10"
+                strokeLinecap="round"
+                initial={reducedMotion ? { pathLength: 1 } : { pathLength: 0 }}
+                whileInView={{ pathLength: 1 }}
                 viewport={POP_VIEWPORT}
-                transition={{
-                  duration: 0.62,
-                  delay: idx * 0.08,
-                  ease: POP_EASE.editorial,
-                }}
-                className={`flex flex-col justify-between p-6 sm:p-7 transition-colors hover:bg-[#FFD83D]/15 ${
-                  idx !== 0
-                    ? "border-t-2 md:border-t-0 md:border-l-2 border-[#101010]"
-                    : ""
-                } ${idx === 2 ? "md:border-t-2 lg:border-t-0 md:border-l-0 lg:border-l-2" : ""} ${
-                  idx === 3 ? "md:border-t-2 lg:border-t-0" : ""
-                }`}
+                transition={{ duration: 1.9, ease: POP_EASE.editorial }}
+              />
+              {/* Arrowhead at destination */}
+              <motion.path
+                d="M 960 22 L 978 32 L 960 42"
+                fill="none"
+                stroke="#FF3535"
+                strokeWidth="4"
+                strokeLinecap="square"
+                strokeLinejoin="miter"
+                initial={reducedMotion ? { opacity: 1 } : { opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={POP_VIEWPORT}
+                transition={{ duration: 0.35, delay: 1.75 }}
+              />
+            </svg>
+
+            {/* Flying Pop Art Paper Rocket */}
+            {!reducedMotion && (
+              <motion.div
+                aria-hidden="true"
+                initial={{ left: "1%", opacity: 0, rotate: -6, scale: 0.85 }}
+                whileInView={{ left: "96%", opacity: 1, rotate: 0, scale: 1 }}
+                viewport={POP_VIEWPORT}
+                transition={{ duration: 1.95, ease: POP_EASE.editorial }}
+                className="pointer-events-none absolute top-1/2 z-20 -translate-x-1/2 -translate-y-1/2"
               >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-5">
-                    <span
-                      className="inline-flex h-8 w-8 items-center justify-center border-2 border-[#101010] text-xs font-black"
+                <motion.div
+                  animate={{ y: [0, -4, 0, 3, 0], rotate: [0, -3, 0, 2, 0] }}
+                  transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
+                  className="flex h-12 w-12 items-center justify-center border-2 border-[#101010] bg-[#FFD83D] pop-shadow-sm"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="h-6 w-6 text-[#101010]"
+                    fill="#FF3535"
+                    stroke="#101010"
+                    strokeWidth="2"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M22 12L3 3l4 9-4 9 19-9z" />
+                    <path d="M7 12h15" fill="none" />
+                  </svg>
+                </motion.div>
+              </motion.div>
+            )}
+
+            {/* Milestone Nodes aligned across columns */}
+            <div
+              className={`relative z-10 grid w-full ${gridColsClass} gap-6`}
+            >
+              {items.map((item, idx) => {
+                const accent = getPopAccent(idx);
+                return (
+                  <div key={`node-${item.id}`} className="flex items-center justify-start pl-6">
+                    <motion.div
+                      initial={reducedMotion ? false : { scale: 0, opacity: 0 }}
+                      whileInView={reducedMotion ? undefined : { scale: 1, opacity: 1 }}
+                      viewport={POP_VIEWPORT}
+                      transition={{
+                        duration: 0.45,
+                        delay: 0.25 + idx * (1.4 / Math.max(1, items.length)),
+                        ease: POP_EASE.editorial,
+                      }}
+                      className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#101010] text-[11px] font-black pop-shadow-sm"
                       style={{
                         backgroundColor: accent,
                         color: getPopAccentText(accent),
                       }}
                     >
-                      0{idx + 1}
-                    </span>
-                    <span className="text-[10px] font-black uppercase tracking-[0.18em] text-[#101010]/60">
-                      {item.period}
-                    </span>
+                      {idx + 1}
+                    </motion.div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        {/* Cards Grid (Dynamic columns — zero empty slot!) */}
+        <div className="relative">
+          {/* Mobile Vertical Dashed Flight Line */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none md:hidden absolute top-0 bottom-0 left-5 border-l-2 border-dashed border-[#101010]/40"
+          />
+
+          <div className={`grid grid-cols-1 ${gridColsClass} gap-5 sm:gap-6`}>
+            {items.map((item, idx) => {
+              const metric = metrics.find(
+                (m) => m.roadmapItemId === item.id && m.enabled && m.value
+              );
+              const accent = getPopAccent(idx);
+              const hoverShadow =
+                idx % 3 === 0
+                  ? "hover:shadow-[8px_8px_0px_#2457FF]"
+                  : idx % 3 === 1
+                  ? "hover:shadow-[8px_8px_0px_#FF3535]"
+                  : "hover:shadow-[8px_8px_0px_#FFD83D]";
+
+              return (
+                <motion.article
+                  key={item.id}
+                  initial={
+                    reducedMotion
+                      ? false
+                      : { opacity: 0, y: 28, scale: 0.96 }
+                  }
+                  whileInView={
+                    reducedMotion ? undefined : { opacity: 1, y: 0, scale: 1 }
+                  }
+                  viewport={POP_VIEWPORT}
+                  transition={{
+                    duration: 0.58,
+                    delay: 0.15 + idx * 0.22,
+                    ease: POP_EASE.editorial,
+                  }}
+                  className={`relative ml-10 md:ml-0 flex flex-col justify-between border-2 border-[#101010] bg-[#FFFFFF] p-5 sm:p-7 pop-shadow-sm transition-all duration-300 hover:-translate-y-1 ${hoverShadow}`}
+                >
+                  {/* Mobile Connector Node */}
+                  <span
+                    aria-hidden="true"
+                    className="md:hidden absolute -left-[31px] top-6 flex h-6 w-6 items-center justify-center rounded-full border-2 border-[#101010] text-[10px] font-black"
+                    style={{
+                      backgroundColor: accent,
+                      color: getPopAccentText(accent),
+                    }}
+                  >
+                    {idx + 1}
+                  </span>
+
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-5">
+                      <span
+                        className="inline-flex h-8 items-center justify-center border-2 border-[#101010] px-2.5 text-xs font-black"
+                        style={{
+                          backgroundColor: accent,
+                          color: getPopAccentText(accent),
+                        }}
+                      >
+                        0{idx + 1}
+                      </span>
+                      <span className="border border-[#101010]/25 bg-[#F3F3F3] px-2.5 py-0.5 text-[10px] font-black uppercase tracking-[0.16em] text-[#101010]/70">
+                        {item.period}
+                      </span>
+                    </div>
+
+                    <h3 className="text-xl sm:text-2xl font-bold uppercase leading-[1.08] tracking-[-0.025em] text-[#101010]">
+                      {item.stage}
+                    </h3>
+                    <p className="mt-2 flex items-center gap-1.5 text-xs font-extrabold text-[#2457FF]">
+                      <GraduationCap className="h-3.5 w-3.5 shrink-0" />
+                      {item.institution}
+                    </p>
+                    <p className="mt-4 text-sm leading-relaxed text-[#101010]/75">
+                      {item.description}
+                    </p>
                   </div>
 
-                  <h3 className="text-xl font-black uppercase tracking-[-0.02em] text-[#101010]">
-                    {item.stage}
-                  </h3>
-                  <p className="mt-1 flex items-center gap-1.5 text-xs font-extrabold text-[#2457FF]">
-                    <GraduationCap className="h-3.5 w-3.5 shrink-0" />
-                    {item.institution}
-                  </p>
-                  <p className="mt-4 text-sm leading-relaxed text-[#101010]/75">
-                    {item.description}
-                  </p>
-                </div>
-
-                <div className="mt-6 pt-4 border-t border-[#101010]/20">
-                  {metric ? (
-                    <div className="flex items-baseline justify-between">
-                      <span className="text-[10px] font-black uppercase tracking-[0.18em] text-[#101010]/60">
-                        {metric.label}
-                      </span>
-                      <span className="text-xl font-black text-[#101010]">
-                        {metric.value}
-                      </span>
-                    </div>
-                  ) : (
-                    <div className="flex flex-wrap gap-1.5">
-                      {(item.tags || []).slice(0, 3).map((t) => (
-                        <span
-                          key={t}
-                          className="border border-[#101010]/30 bg-[#F3F3F3] px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em]"
-                        >
-                          {t}
+                  <div className="mt-6 pt-4 border-t-2 border-[#101010]/15">
+                    {metric ? (
+                      <div className="flex items-baseline justify-between">
+                        <span className="text-[10px] font-black uppercase tracking-[0.18em] text-[#101010]/60">
+                          {metric.label}
                         </span>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </motion.article>
-            );
-          })}
+                        <span className="text-2xl font-bold tracking-[-0.03em] text-[#101010]">
+                          {metric.value}
+                        </span>
+                      </div>
+                    ) : (
+                      <div className="flex flex-wrap gap-1.5">
+                        {(item.tags || []).slice(0, 3).map((t) => (
+                          <span
+                            key={t}
+                            className="border border-[#101010] bg-[#F3F3F3] px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em]"
+                          >
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </motion.article>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
