@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
@@ -21,6 +21,9 @@ import type { Project } from "@/app/lib/types";
 import ImageLightbox from "@/app/components/ImageLightbox";
 import { getYouTubeEmbedUrl } from "@/app/lib/youtube";
 import { BackButton } from "@/app/components/NavigationContext";
+import { usePortfolioContent } from "@/app/components/PortfolioContentProvider";
+import { getActiveThemeMode } from "@/app/lib/themeResolver";
+import { sanitizeRichHtml, stripRichHtml } from "@/app/lib/sanitizeRichHtml";
 import { getPopAccent, getPopAccentText } from "@/app/components/theme3/popArtTokens";
 
 interface ProjectDetailClientProps {
@@ -34,11 +37,22 @@ export default function ProjectDetailClient({
   project,
   nextProject = null,
 }: ProjectDetailClientProps) {
+  const { content } = usePortfolioContent();
+  const isTheme3 = getActiveThemeMode(content?.themeConfig) === "popart";
   const defaultTab = project.showDetails || project.longDescription ? "details" : "code";
   const [activeTab, setActiveTab] = useState<"details" | "code">(defaultTab);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxImages, setLightboxImages] = useState<string[]>([]);
   const [lightboxIndex, setLightboxIndex] = useState(0);
+
+  const safeLongHtml = useMemo(
+    () => (isTheme3 ? sanitizeRichHtml(project.longDescription || "") : ""),
+    [isTheme3, project.longDescription]
+  );
+  const plainLongText = useMemo(
+    () => stripRichHtml(project.longDescription || ""),
+    [project.longDescription]
+  );
 
   const openLightbox = (images: string[], index: number) => {
     setLightboxImages(images.filter(Boolean));
@@ -548,9 +562,16 @@ export default function ProjectDetailClient({
                       exit={{ opacity: 0, y: -14 }}
                       transition={{ duration: 0.25 }}
                     >
-                      <p className="whitespace-pre-line max-w-4xl text-sm sm:text-base md:text-lg leading-relaxed text-[#101010]/85">
-                        {project.longDescription}
-                      </p>
+                      {isTheme3 ? (
+                        <div
+                          className="pop-rich-content max-w-4xl text-sm sm:text-base md:text-lg leading-relaxed text-[#101010]/88"
+                          dangerouslySetInnerHTML={{ __html: safeLongHtml }}
+                        />
+                      ) : (
+                        <p className="whitespace-pre-line max-w-4xl text-sm sm:text-base md:text-lg leading-relaxed text-[#101010]/85">
+                          {plainLongText}
+                        </p>
+                      )}
                     </motion.div>
                   )}
 

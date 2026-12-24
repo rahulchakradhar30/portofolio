@@ -9,6 +9,7 @@ import { normalizeYouTubeUrl, normalizeYouTubeUrlList } from "@/app/lib/youtube"
 import type { Project, ProjectMetric } from "@/app/lib/types";
 import { LocalInput } from "@/app/components/LocalInput";
 import ImageCropModal from "./ImageCropModal";
+import RichTextEditor from "./RichTextEditor";
 
 const parseUrlList = (input: string) => {
   const values = input
@@ -514,12 +515,10 @@ export default function ProjectsTab() {
               </div>
             )}
           </div>
-          <textarea
-            placeholder="Long Description (full details)"
+          <RichTextEditor
+            label="Detailed Description (Case Study Notes)"
             value={formData.longDescription}
-            onChange={(e) => setFormData({ ...formData, longDescription: e.target.value })}
-            rows={3}
-            className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg bg-white text-black placeholder-gray-400 focus:border-[#8d6b4e] focus:outline-none focus:ring-2 focus:ring-[#c4a884]/20 transition resize-none"
+            onChange={(html) => setFormData((prev) => ({ ...prev, longDescription: html }))}
           />
           <input
             type="text"

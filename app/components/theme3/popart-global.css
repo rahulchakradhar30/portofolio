@@ -857,6 +857,52 @@ html[data-theme-mode="popart"] .pop-fish-shy {
   animation: pop-dolphin-leap-b 22s cubic-bezier(0.32, 0.04, 0.68, 0.96) infinite;
 }
 
+/* Rich Text Case Study Content (Theme 3 Ocean UI only) */
+.pop-rich-content p {
+  margin-bottom: 0.75em;
+}
+.pop-rich-content p:last-child {
+  margin-bottom: 0;
+}
+.pop-rich-content ul {
+  list-style-type: disc;
+  padding-left: 1.45rem;
+  margin: 0.75rem 0;
+}
+.pop-rich-content ol {
+  list-style-type: decimal;
+  padding-left: 1.45rem;
+  margin: 0.75rem 0;
+}
+.pop-rich-content li {
+  margin-bottom: 0.35rem;
+}
+.pop-rich-content ul li::marker {
+  color: #2457ff;
+}
+.pop-rich-content ol li::marker {
+  color: #ff3535;
+  font-weight: 800;
+}
+.pop-rich-content strong,
+.pop-rich-content b {
+  font-weight: 800;
+  color: #101010;
+}
+.pop-rich-content mark {
+  background-color: #ffd83d;
+  color: #101010;
+  padding: 0.05em 0.28em;
+  border-bottom: 2px solid #101010;
+}
+.pop-rich-content blockquote {
+  border-left: 4px solid #2457ff;
+  background-color: rgba(36, 87, 255, 0.06);
+  padding: 0.65rem 1rem;
+  margin: 0.9rem 0;
+  font-style: italic;
+}
+
 /* Keep decorative spheres, badges, rings & boxes gently alive across the page */
 html[data-theme-mode="popart"] main [class*="rounded-full"][class*="border-"]:not(input),
 html[data-theme-mode="popart"] footer [class*="rounded-full"][class*="border-"],
