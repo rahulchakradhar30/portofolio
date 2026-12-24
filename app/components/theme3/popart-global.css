@@ -241,7 +241,7 @@ html[data-theme-mode="popart"] .bg-\[\#eadbbf\]\/45 {
      conflicts with Framer Motion's `transform` animations or 3D pointer tilt.
    ========================================================================== */
 
-:root {
+html[data-theme-mode="popart"] {
   --zg-y: 8px;
   --zg-x: 4px;
   --zg-rot: 0.85deg;
@@ -250,7 +250,7 @@ html[data-theme-mode="popart"] .bg-\[\#eadbbf\]\/45 {
 }
 
 @media (max-width: 767px) {
-  :root {
+  html[data-theme-mode="popart"] {
     --zg-y: 5.5px;
     --zg-x: 2.5px;
     --zg-rot: 0.55deg;

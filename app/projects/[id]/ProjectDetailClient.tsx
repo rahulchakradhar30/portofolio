@@ -23,8 +23,9 @@ import { getYouTubeEmbedUrl } from "@/app/lib/youtube";
 import { BackButton } from "@/app/components/NavigationContext";
 import { usePortfolioContent } from "@/app/components/PortfolioContentProvider";
 import { getActiveThemeMode } from "@/app/lib/themeResolver";
-import { sanitizeRichHtml, stripRichHtml } from "@/app/lib/sanitizeRichHtml";
+import { sanitizeRichHtml } from "@/app/lib/sanitizeRichHtml";
 import { getPopAccent, getPopAccentText } from "@/app/components/theme3/popArtTokens";
+import ProjectDetailClassic from "./ProjectDetailClassic";
 
 interface ProjectDetailClientProps {
   project: Project;
@@ -49,10 +50,12 @@ export default function ProjectDetailClient({
     () => (isTheme3 ? sanitizeRichHtml(project.longDescription || "") : ""),
     [isTheme3, project.longDescription]
   );
-  const plainLongText = useMemo(
-    () => stripRichHtml(project.longDescription || ""),
-    [project.longDescription]
-  );
+
+  // Strictly isolate the redesigned Ocean / White Pop Art project page to Theme 3 only.
+  // Themes 01 ("paper") and 02 ("spatial") render the exact original ProjectDetailClassic view.
+  if (!isTheme3) {
+    return <ProjectDetailClassic project={project} />;
+  }
 
   const openLightbox = (images: string[], index: number) => {
     setLightboxImages(images.filter(Boolean));
@@ -562,16 +565,10 @@ export default function ProjectDetailClient({
                       exit={{ opacity: 0, y: -14 }}
                       transition={{ duration: 0.25 }}
                     >
-                      {isTheme3 ? (
-                        <div
-                          className="pop-rich-content max-w-4xl text-sm sm:text-base md:text-lg leading-relaxed text-[#101010]/88"
-                          dangerouslySetInnerHTML={{ __html: safeLongHtml }}
-                        />
-                      ) : (
-                        <p className="whitespace-pre-line max-w-4xl text-sm sm:text-base md:text-lg leading-relaxed text-[#101010]/85">
-                          {plainLongText}
-                        </p>
-                      )}
+                      <div
+                        className="pop-rich-content max-w-4xl text-sm sm:text-base md:text-lg leading-relaxed text-[#101010]/88"
+                        dangerouslySetInnerHTML={{ __html: safeLongHtml }}
+                      />
                     </motion.div>
                   )}
 
