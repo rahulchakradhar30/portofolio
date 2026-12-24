@@ -49,20 +49,36 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 
 export default async function ProjectDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const project = (await serverFirebaseHelpers.getProjectById(id)) as Project | null;
+  const [project, allProjects] = await Promise.all([
+    serverFirebaseHelpers.getProjectById(id) as Promise<Project | null>,
+    serverFirebaseHelpers.getAllProjects() as Promise<Project[]>,
+  ]);
 
   if (!project) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-center">
-          <h1 className="text-4xl font-bold text-gray-800 mb-4">Project Not Found</h1>
-          <Link href="/projects" className="font-semibold text-[#8d6b4e] hover:text-[#7a5f47]">
+      <div className="min-h-screen flex items-center justify-center bg-transparent px-4">
+        <div className="border-2 border-[#101010] bg-[#FFFFFF] p-8 sm:p-12 text-center shadow-[7px_7px_0px_#2457FF]">
+          <p className="text-[10px] font-black uppercase tracking-[0.24em] text-[#FF3535] mb-2">404 / Not Found</p>
+          <h1 className="text-3xl sm:text-4xl font-bold uppercase tracking-[-0.03em] text-[#101010] mb-5">
+            Project Not Found
+          </h1>
+          <Link
+            href="/projects"
+            className="inline-flex items-center gap-2 border-2 border-[#101010] bg-[#FFD83D] px-5 py-2.5 text-xs font-black uppercase tracking-[0.18em] text-[#101010] hover:bg-[#101010] hover:text-[#FFFFFF] transition-colors"
+          >
             ← Back to Projects
           </Link>
         </div>
       </div>
     );
   }
+
+  const ordered = Array.isArray(allProjects) ? allProjects : [];
+  const currentIdx = ordered.findIndex((p) => p.id === project.id);
+  const nextProject =
+    ordered.length > 1
+      ? ordered[(currentIdx >= 0 ? currentIdx + 1 : 0) % ordered.length]
+      : null;
 
   const jsonLd = getProjectJsonLd(project);
 
@@ -72,7 +88,10 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <ProjectDetailClient project={project} />
+      <ProjectDetailClient
+        project={project}
+        nextProject={nextProject && nextProject.id !== project.id ? nextProject : null}
+      />
     </>
   );
 }

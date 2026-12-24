@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 import { Plus, Edit2, Trash2 } from "lucide-react";
 import { adminAPI } from "@/app/lib/adminAPI";
 import { normalizeYouTubeUrl, normalizeYouTubeUrlList } from "@/app/lib/youtube";
-import type { Project } from "@/app/lib/types";
+import type { Project, ProjectMetric } from "@/app/lib/types";
 import { LocalInput } from "@/app/components/LocalInput";
 import ImageCropModal from "./ImageCropModal";
 
@@ -34,6 +34,13 @@ export default function ProjectsTab() {
     demo: "",
     featured: false,
     category: "",
+    role: "",
+    timeline: "",
+    status: "",
+    problem: "",
+    solution: "",
+    highlightsText: "",
+    metrics: [] as ProjectMetric[],
     imageUrl: "",
     youtubeUrl: "",
     youtubeTitle: "",
@@ -58,6 +65,13 @@ export default function ProjectsTab() {
       demo: "",
       featured: false,
       category: "",
+      role: "",
+      timeline: "",
+      status: "",
+      problem: "",
+      solution: "",
+      highlightsText: "",
+      metrics: [] as ProjectMetric[],
       imageUrl: "",
       youtubeUrl: "",
       youtubeTitle: "",
@@ -102,6 +116,13 @@ export default function ProjectsTab() {
     const galleryImages = parseUrlList(formData.galleryImagesText);
     const youtubeLinks = normalizeYouTubeUrlList(parseUrlList(formData.youtubeLinksText));
     const youtubeUrl = normalizeYouTubeUrl(formData.youtubeUrl);
+    const highlights = formData.highlightsText
+      .split(/\r?\n/)
+      .map((h) => h.trim())
+      .filter(Boolean);
+    const metrics = formData.metrics.filter(
+      (m) => m.label.trim() || m.value.trim()
+    );
 
     const newProject = {
       title: formData.title,
@@ -112,6 +133,13 @@ export default function ProjectsTab() {
       demo: formData.demo,
       featured: formData.featured,
       category: formData.category,
+      role: formData.role,
+      timeline: formData.timeline,
+      status: formData.status,
+      problem: formData.problem,
+      solution: formData.solution,
+      highlights,
+      metrics,
       image: formData.imageUrl,
       youtubeUrl,
       youtubeTitle: formData.youtubeTitle,
@@ -135,6 +163,13 @@ export default function ProjectsTab() {
             githubUrl: formData.github,
             demoUrl: formData.demo,
             category: formData.category,
+            role: formData.role,
+            timeline: formData.timeline,
+            status: formData.status,
+            problem: formData.problem,
+            solution: formData.solution,
+            highlights,
+            metrics,
             featured: formData.featured,
             youtubeUrl,
             youtubeTitle: formData.youtubeTitle,
@@ -173,6 +208,13 @@ export default function ProjectsTab() {
       demo: project.demo || "",
       featured: Boolean(project.featured),
       category: project.category || "",
+      role: project.role || "",
+      timeline: project.timeline || "",
+      status: project.status || "",
+      problem: project.problem || "",
+      solution: project.solution || "",
+      highlightsText: Array.isArray(project.highlights) ? project.highlights.join("\n") : "",
+      metrics: Array.isArray(project.metrics) ? project.metrics : [],
       imageUrl: project.image || "",
       youtubeUrl: project.youtubeUrl || "",
       youtubeTitle: project.youtubeTitle || "",
@@ -326,6 +368,125 @@ export default function ProjectsTab() {
             value={formData.order}
             onChange={(val) => setFormData((prev) => ({ ...prev, order: val }))}
           />
+
+          {/* Case Study Details (shown on the redesigned /projects/[id] page) */}
+          <div className="space-y-4 border-2 border-[#101010] bg-[#F3F3F3]/60 p-4">
+            <div>
+              <h3 className="text-xs font-black uppercase tracking-[0.18em] text-[#101010]">
+                Case Study Content (Optional)
+              </h3>
+              <p className="text-xs text-[#101010]/60">
+                Powers the rich spec sheet, challenge/solution spread, highlights, and impact KPIs on the project page.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <LocalInput
+                placeholder="Role (e.g., Lead AI Engineer)"
+                value={formData.role}
+                onChange={(val) => setFormData((prev) => ({ ...prev, role: val }))}
+              />
+              <LocalInput
+                placeholder="Timeline (e.g., Oct 2025 – Jan 2026)"
+                value={formData.timeline}
+                onChange={(val) => setFormData((prev) => ({ ...prev, timeline: val }))}
+              />
+              <LocalInput
+                placeholder="Status (e.g., Shipped / Live)"
+                value={formData.status}
+                onChange={(val) => setFormData((prev) => ({ ...prev, status: val }))}
+              />
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <LocalInput
+                isTextarea
+                rows={3}
+                placeholder="The Challenge / Problem Statement"
+                value={formData.problem}
+                onChange={(val) => setFormData((prev) => ({ ...prev, problem: val }))}
+              />
+              <LocalInput
+                isTextarea
+                rows={3}
+                placeholder="The Solution / Architecture Approach"
+                value={formData.solution}
+                onChange={(val) => setFormData((prev) => ({ ...prev, solution: val }))}
+              />
+            </div>
+            <LocalInput
+              isTextarea
+              rows={3}
+              placeholder="Key Highlights (one bullet per line)"
+              value={formData.highlightsText}
+              onChange={(val) => setFormData((prev) => ({ ...prev, highlightsText: val }))}
+            />
+
+            {/* Impact KPI Metrics CRUD */}
+            <div className="space-y-2">
+              <div className="flex items-center justify-between">
+                <label className="text-xs font-bold uppercase tracking-[0.14em] text-[#101010]">
+                  Impact Metrics (KPI Strip)
+                </label>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setFormData((prev) => ({
+                      ...prev,
+                      metrics: [...prev.metrics, { value: "", label: "" }],
+                    }))
+                  }
+                  className="inline-flex items-center gap-1 border-2 border-[#101010] bg-[#FFD83D] px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.12em] text-[#101010] hover:bg-[#101010] hover:text-[#FFFFFF] transition-colors cursor-pointer"
+                >
+                  <Plus className="h-3 w-3" />
+                  Add Metric
+                </button>
+              </div>
+              {formData.metrics.map((m, idx) => (
+                <div key={idx} className="flex items-center gap-2">
+                  <input
+                    type="text"
+                    placeholder="Value (e.g., 94%)"
+                    value={m.value}
+                    onChange={(e) =>
+                      setFormData((prev) => ({
+                        ...prev,
+                        metrics: prev.metrics.map((item, i) =>
+                          i === idx ? { ...item, value: e.target.value } : item
+                        ),
+                      }))
+                    }
+                    className="w-32 sm:w-40 border-2 border-[#101010] bg-white px-3 py-2 text-sm font-bold text-[#101010]"
+                  />
+                  <input
+                    type="text"
+                    placeholder="Label (e.g., Accuracy)"
+                    value={m.label}
+                    onChange={(e) =>
+                      setFormData((prev) => ({
+                        ...prev,
+                        metrics: prev.metrics.map((item, i) =>
+                          i === idx ? { ...item, label: e.target.value } : item
+                        ),
+                      }))
+                    }
+                    className="flex-1 border-2 border-[#101010] bg-white px-3 py-2 text-sm text-[#101010]"
+                  />
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setFormData((prev) => ({
+                        ...prev,
+                        metrics: prev.metrics.filter((_, i) => i !== idx),
+                      }))
+                    }
+                    className="flex h-9 w-9 items-center justify-center border-2 border-[#101010] bg-white text-[#FF3535] hover:bg-[#FF3535] hover:text-white transition-colors cursor-pointer"
+                    aria-label="Remove metric"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">Project Image</label>
             <div className="flex items-center gap-2">

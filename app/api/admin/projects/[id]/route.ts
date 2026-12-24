@@ -43,8 +43,33 @@ export async function PUT(
     if (!auth.ok) return auth.response;
 
     const { id } = await params;
-    const { title, description, longDescription, imageUrl, techStack, githubUrl, demoUrl, category, featured, youtubeUrl, youtubeTitle, codeUrl, codeName, showCode, showDetails, galleryImages, youtubeLinks } =
-      await request.json();
+    const {
+      title,
+      description,
+      longDescription,
+      imageUrl,
+      techStack,
+      githubUrl,
+      demoUrl,
+      category,
+      featured,
+      order,
+      role,
+      timeline,
+      status,
+      problem,
+      solution,
+      highlights,
+      metrics,
+      youtubeUrl,
+      youtubeTitle,
+      codeUrl,
+      codeName,
+      showCode,
+      showDetails,
+      galleryImages,
+      youtubeLinks,
+    } = await request.json();
 
     const updatedProject = await serverFirebaseHelpers.updateProject(id, {
       title,
@@ -56,6 +81,16 @@ export async function PUT(
       demo: demoUrl,
       category,
       featured,
+      order: order ?? null,
+      role: typeof role === 'string' ? role : '',
+      timeline: typeof timeline === 'string' ? timeline : '',
+      status: typeof status === 'string' ? status : '',
+      problem: typeof problem === 'string' ? problem : '',
+      solution: typeof solution === 'string' ? solution : '',
+      highlights: Array.isArray(highlights) ? highlights.filter(Boolean) : [],
+      metrics: Array.isArray(metrics)
+        ? metrics.filter((m) => m && typeof m.label === 'string' && typeof m.value === 'string' && (m.label.trim() || m.value.trim()))
+        : [],
       youtubeUrl,
       youtubeTitle,
       codeUrl,

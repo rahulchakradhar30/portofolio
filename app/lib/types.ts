@@ -6,6 +6,11 @@ export interface FirestoreTimestamp {
   toMillis(): number;
 }
 
+export interface ProjectMetric {
+  label: string;
+  value: string;
+}
+
 export interface Project {
   id: string;
   title: string;
@@ -20,6 +25,14 @@ export interface Project {
   featured: boolean;
   order?: number;
   category: string;
+  // Case Study fields (full CRUD in Admin → Projects)
+  role?: string;
+  timeline?: string;
+  status?: string;
+  problem?: string;
+  solution?: string;
+  highlights?: string[];
+  metrics?: ProjectMetric[];
   youtubeUrl?: string;
   youtubeTitle?: string;
   codeUrl?: string;

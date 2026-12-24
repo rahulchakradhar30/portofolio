@@ -50,7 +50,33 @@ export async function POST(request: NextRequest) {
 
     console.log('[API] Creating new project...');
     const body = await request.json();
-    const { title, description, longDescription, tech, github, demo, image, category, featured, youtubeUrl, youtubeTitle, codeUrl, codeName, showCode, showDetails, galleryImages, youtubeLinks } = body;
+    const {
+      title,
+      description,
+      longDescription,
+      tech,
+      github,
+      demo,
+      image,
+      category,
+      featured,
+      order,
+      role,
+      timeline,
+      status,
+      problem,
+      solution,
+      highlights,
+      metrics,
+      youtubeUrl,
+      youtubeTitle,
+      codeUrl,
+      codeName,
+      showCode,
+      showDetails,
+      galleryImages,
+      youtubeLinks,
+    } = body;
 
     if (!title || !description) {
       console.warn('[API] Missing required fields: title or description');
@@ -71,6 +97,16 @@ export async function POST(request: NextRequest) {
       demo: demo || '',
       category: category || 'Other',
       featured: featured || false,
+      order: order ?? null,
+      role: typeof role === 'string' ? role : '',
+      timeline: typeof timeline === 'string' ? timeline : '',
+      status: typeof status === 'string' ? status : '',
+      problem: typeof problem === 'string' ? problem : '',
+      solution: typeof solution === 'string' ? solution : '',
+      highlights: Array.isArray(highlights) ? highlights.filter(Boolean) : [],
+      metrics: Array.isArray(metrics)
+        ? metrics.filter((m) => m && typeof m.label === 'string' && typeof m.value === 'string' && (m.label.trim() || m.value.trim()))
+        : [],
       youtubeUrl: youtubeUrl || '',
       youtubeTitle: youtubeTitle || '',
       codeUrl: codeUrl || '',
